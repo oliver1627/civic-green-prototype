@@ -277,12 +277,15 @@
               <button type="button" data-variant="momentum" class="variant-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-800 border border-slatex-200" data-i18n="tabMomentum">02 · Local Momentum</button>
               <button type="button" data-variant="contrast" class="variant-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-800 border border-slatex-200" data-i18n="tabContrast">03 · Credibility</button>
             </div>
-            <button type="button" data-open-riding class="text-xs font-semibold text-civic-800 hover:underline" data-i18n="lookupRidingBtn">Find Your Riding →</button>
+            <button type="button" data-open-riding class="glass-pill px-4 py-2 rounded-full text-xs font-bold text-civic-950 hover:bg-white transition-all inline-flex items-center gap-1.5 shadow-sm">
+              <span data-i18n="lookupRidingBtn">Find Your Riding</span>
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
 
           <div class="bg-white rounded-3xl border border-slatex-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             <div class="lg:col-span-7 p-7 sm:p-12 flex flex-col justify-center">
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-civic-50 border border-civic-100 text-civic-800 text-xs font-semibold w-fit mb-4" data-i18n="heroEyebrow">Canada Federal Platform</span>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-civic-50 border border-civic-100 text-civic-800 text-xs font-semibold w-fit mb-4" data-i18n="heroEyebrow">New leader of the Green Party of Canada</span>
               <h1 id="hero-headline" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950 leading-[1.08]"></h1>
               <p id="hero-subhead" class="mt-4 text-base sm:text-lg text-slatex-600 leading-relaxed"></p>
               <div class="mt-7 flex flex-wrap gap-3">
@@ -291,22 +294,38 @@
               </div>
               <p id="hero-trust" class="mt-5 text-xs sm:text-sm text-slatex-600"></p>
             </div>
-            <div class="lg:col-span-5 bg-civic-900 text-white p-7 sm:p-10 space-y-4">
-              <div class="text-xs font-semibold uppercase tracking-wider text-civic-100" data-i18n="briefsHeading">30-Second Policy Briefs</div>
-              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                <div class="text-xs font-semibold text-civic-100" data-i18n="plankHousingTitle">Non-Market Housing & Renter Shield</div>
-                <p class="text-xs text-white/85 mt-1" data-i18n="plankHousingSummary">Federal co-op capital, public land lock-ins, and tenant protection standards.</p>
-                <button type="button" data-open-brief="housing" class="mt-2 text-xs font-semibold text-civic-100 underline" data-i18n="readBriefBtn">Read policy brief →</button>
+            <div class="lg:col-span-5 bg-civic-900 text-white p-7 sm:p-10 flex flex-col justify-between gap-6">
+              <div class="flex items-center gap-4">
+                <img
+                  src="https://cdn.greenparty.ca/wp-content/uploads/2026/11/mike-morrice-leader-hero-1001x1024.webp"
+                  alt="Mike Morrice, Leader of the Green Party of Canada"
+                  class="w-20 h-20 rounded-2xl object-cover border border-white/15 shrink-0"
+                  loading="eager"
+                  onerror="this.style.display='none'"
+                />
+                <div>
+                  <div class="text-xs font-semibold uppercase tracking-wider text-civic-100" data-i18n="leaderBadge">Federal Leader</div>
+                  <div class="text-xl font-extrabold tracking-tight text-white">Mike Morrice</div>
+                  <p class="text-xs text-white/80 mt-0.5" data-i18n="leaderSummary">Ontario’s first elected Green MP leading our movement.</p>
+                </div>
               </div>
-              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                <div class="text-xs font-semibold text-civic-100" data-i18n="plankGridTitle">East-West Clean Grid & Heat-Pump Parity</div>
-                <p class="text-xs text-white/85 mt-1" data-i18n="plankGridSummary">Inter-provincial transmission corridors and upfront rebates for winter bills.</p>
-                <button type="button" data-open-brief="grid" class="mt-2 text-xs font-semibold text-civic-100 underline" data-i18n="readBriefBtn">Read policy brief →</button>
-              </div>
-              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                <div class="text-xs font-semibold text-civic-100" data-i18n="plankTaxTitle">Fair Taxation & Offshore Enforcement</div>
-                <p class="text-xs text-white/85 mt-1" data-i18n="plankTaxSummary">Close loopholes and fund housing, pharmacare, and clean-grid offsets.</p>
-                <button type="button" data-open-brief="taxation" class="mt-2 text-xs font-semibold text-civic-100 underline" data-i18n="readBriefBtn">Read policy brief →</button>
+              <div class="space-y-3">
+                <div class="text-xs font-semibold uppercase tracking-wider text-civic-100" data-i18n="briefsHeading">30-Second Policy Briefs</div>
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                  <div class="text-xs font-semibold text-civic-100" data-i18n="plankHousingTitle">Non-Market Housing & Renter Shield</div>
+                  <p class="text-xs text-white/85 mt-1" data-i18n="plankHousingSummary">Federal co-op capital, public land lock-ins, and tenant protection standards.</p>
+                  <button type="button" data-open-brief="housing" class="mt-2 text-xs font-semibold text-civic-100 underline" data-i18n="readBriefBtn">Read policy brief →</button>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                  <div class="text-xs font-semibold text-civic-100" data-i18n="plankGridTitle">East-West Clean Grid & Heat-Pump Parity</div>
+                  <p class="text-xs text-white/85 mt-1" data-i18n="plankGridSummary">Inter-provincial transmission corridors and upfront rebates for winter bills.</p>
+                  <button type="button" data-open-brief="grid" class="mt-2 text-xs font-semibold text-civic-100 underline" data-i18n="readBriefBtn">Read policy brief →</button>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                  <div class="text-xs font-semibold text-civic-100" data-i18n="plankTaxTitle">Fair Taxation & Offshore Enforcement</div>
+                  <p class="text-xs text-white/85 mt-1" data-i18n="plankTaxSummary">Close loopholes and fund housing, pharmacare, and clean-grid offsets.</p>
+                  <button type="button" data-open-brief="taxation" class="mt-2 text-xs font-semibold text-civic-100 underline" data-i18n="readBriefBtn">Read policy brief →</button>
+                </div>
               </div>
             </div>
           </div>
@@ -626,19 +645,74 @@
   </section>
 
   <!-- Minimal Bottom Footer -->
-  <footer class="mt-8 border-t border-slatex-200 bg-white/80 backdrop-blur">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slatex-500">
-      <div class="space-y-1">
-        <p class="text-slatex-600 font-medium" data-i18n="landAck">The Green Party of Canada is located within the shared, unceded, ancestral territories of the First Nations, Inuit and Métis peoples.</p>
+  <footer class="mt-12 border-t border-white/70 bg-white/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
+        <!-- Brand & Land Acknowledgment -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-civic-800 text-white shadow-xs">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3C7.5 7.2 5 11.2 5 14.5a7 7 0 0014 0C19 11.2 16.5 7.2 12 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v11M12 15l3.5-3.5M12 13l-3-3" />
+              </svg>
+            </span>
+            <div>
+              <div class="text-sm font-bold text-slatex-950" data-i18n="brandName">Civic Green Party</div>
+              <div class="text-[11px] text-slatex-500">PO Box 997, Station B, Ottawa, ON K1P 5R1</div>
+            </div>
+          </div>
+          <p class="text-xs text-slatex-600 leading-relaxed" data-i18n="landAck">
+            The Green Party of Canada is located within the shared, unceded, ancestral territories of the First Nations, Inuit and Métis peoples.
+          </p>
+        </div>
+
+        <!-- Platform Links -->
+        <div class="lg:col-span-2 space-y-2.5 text-xs">
+          <div class="font-bold uppercase tracking-wider text-civic-800" data-i18n="routePlan">Our Plan</div>
+          <ul class="space-y-1.5 text-slatex-600 font-medium">
+            <li><button type="button" data-route="home" class="hover:text-civic-800 transition-colors" data-i18n="routeHome">Home</button></li>
+            <li><button type="button" data-route="plan" class="hover:text-civic-800 transition-colors" data-i18n="routePlan">Our Plan</button></li>
+            <li><button type="button" data-route="movement" class="hover:text-civic-800 transition-colors" data-i18n="routeMovement">The Movement</button></li>
+            <li><button type="button" data-route="news" class="hover:text-civic-800 transition-colors" data-i18n="routeNews">News</button></li>
+            <li><button type="button" data-route="events" class="hover:text-civic-800 transition-colors" data-i18n="routeEvents">Events</button></li>
+          </ul>
+        </div>
+
+        <!-- Take Action Links -->
+        <div class="lg:col-span-2 space-y-2.5 text-xs">
+          <div class="font-bold uppercase tracking-wider text-civic-800" data-i18n="routeAction">Take Action</div>
+          <ul class="space-y-1.5 text-slatex-600 font-medium">
+            <li><button type="button" data-open-contrib class="hover:text-civic-800 transition-colors" data-i18n="donateBtn">Donate</button></li>
+            <li><button type="button" data-route="action" class="hover:text-civic-800 transition-colors" data-i18n="actionPetitions">Sign Our Petitions</button></li>
+            <li><button type="button" data-route="volunteer" class="hover:text-civic-800 transition-colors" data-i18n="routeVolunteer">Volunteer</button></li>
+            <li><button type="button" data-open-riding class="hover:text-civic-800 transition-colors" data-i18n="lookupRidingBtn">Find Your Riding</button></li>
+          </ul>
+        </div>
+
+        <!-- Connect & Quick Controls -->
+        <div class="lg:col-span-3 space-y-3 text-xs">
+          <div class="font-bold uppercase tracking-wider text-civic-800" data-i18n="navConnect">Let's Connect</div>
+          <ul class="space-y-1.5 text-slatex-600 font-medium">
+            <li><a href="https://www.greenparty.ca/en/membership" target="_blank" rel="noopener noreferrer" class="hover:text-civic-800 transition-colors" data-i18n="connectMembership">Membership and Donation Check</a></li>
+            <li><a href="https://www.greenparty.ca/en/jobs" target="_blank" rel="noopener noreferrer" class="hover:text-civic-800 transition-colors" data-i18n="connectCareers">Careers</a></li>
+            <li><a href="https://www.greenparty.ca/en/contact" target="_blank" rel="noopener noreferrer" class="hover:text-civic-800 transition-colors" data-i18n="connectContact">Contact Us</a></li>
+          </ul>
+          <div class="pt-1 flex items-center gap-2">
+            <button type="button" data-open-contrib class="px-3.5 py-2 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold transition-colors" data-i18n="donateBtn">Donate</button>
+            <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="px-3 py-2 rounded-xl glass-pill text-slatex-800 font-semibold hover:bg-white transition-colors">↑ Top</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-slatex-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slatex-500">
         <p>
           <span data-i18n="footerLegal">Authorized by the Green Party of Canada Fund, Chief Agent for the Green Party of Canada.</span>
           <span class="mx-2 text-slatex-300">|</span>
           <a href="https://www.greenparty.ca" target="_blank" rel="noopener noreferrer" class="font-semibold text-civic-800 hover:underline">www.greenparty.ca</a>
-          <span class="mx-2 text-slatex-300">|</span>
-          <span>PO Box 997, Station B, Ottawa, ON K1P 5R1, Canada</span>
         </p>
+        <p class="shrink-0" data-i18n="footerCopyright">© 2026 Green Party of Canada</p>
       </div>
-      <p class="shrink-0" data-i18n="footerCopyright">© 2025 Green Party of Canada</p>
     </div>
   </footer>
 
@@ -896,106 +970,157 @@
       ];
 
       const NEWS_ITEMS = [
-        { id: 'n1', cat: 'policy', date: 'Jan 12', title: { en: 'Costed Housing Note Releases Co-Op Land Guardrails', fr: 'Note sur le logement : garde-fous fonciers' }, briefId: 'housing' },
-        { id: 'n2', cat: 'statements', date: 'Jan 09', title: { en: 'Statement on Winter Grid Reliability & Rebates', fr: 'Déclaration sur la fiabilité du réseau hivernal' }, briefId: 'grid' },
-        { id: 'n3', cat: 'caucus', date: 'Jan 05', title: { en: 'Caucus Calls for Offshore Tax Transparency Audit', fr: 'Le caucus demande un audit fiscal extraterritorial' }, briefId: 'taxation' },
-      ];
-
-      const EVENTS = [
-        { id: 'ev-1', fmt: 'virtual', date: { en: 'Jan 14 · 7:00 PM ET', fr: '14 janv. · 19 h HE' }, host: { en: 'Federal Housing Caucus', fr: 'Caucus logement' }, title: { en: 'Co-Op Land Trusts & Renter Shield Briefing', fr: 'Fiducies foncières et loyers' }, briefId: 'housing', rsvps: 312 },
-        { id: 'ev-2', fmt: 'eda', date: { en: 'Jan 18 · 10:30 AM PT', fr: '18 janv. · 10 h 30 HP' }, host: { en: 'Saanich—Gulf Islands EDA', fr: 'ADC Saanich—Gulf Islands' }, title: { en: 'Neighbourhood Heat-Pump & Grid Clinic', fr: 'Clinique thermopompes et réseau' }, briefId: 'grid', rsvps: 84 },
-        { id: 'ev-3', fmt: 'calls', date: { en: 'Jan 22 · 6:00 PM ET', fr: '22 janv. · 18 h HE' }, host: { en: 'Bilingual Mobilization Hub', fr: 'Hub bilingue' }, title: { en: 'Off-Cycle Tax-Offset Call Party', fr: 'Appel sur la fiscalité équitable' }, briefId: 'taxation', rsvps: 146 },
+        {
+          id: 'n1',
+          cat: 'statements',
+          date: 'Dec 16, 2026',
+          location: 'Ottawa',
+          title: { en: 'Greens denounce Senate passage of Bill C-39', fr: 'Les Verts dénoncent l’adoption du projet de loi C-39 au Sénat' },
+          url: 'https://www.greenparty.ca/en/news/greens-denounce-senate-passage-of-bill-c-39',
+          briefId: 'grid'
+        },
+        {
+          id: 'n2',
+          cat: 'policy',
+          date: 'Dec 3, 2026',
+          location: 'Ottawa',
+          title: { en: 'Carney’s climate video is a distraction from Bill C-39, says Greens', fr: 'La vidéo climatique de Carney détourne l’attention du projet de loi C-39' },
+          url: 'https://www.greenparty.ca/en/news/carneys-climate-video-is-a-distraction-from-bill-c-39-says-greens',
+          briefId: 'grid'
+        },
+        {
+          id: 'n3',
+          cat: 'caucus',
+          date: 'Nov 27, 2026',
+          location: 'Ottawa',
+          title: { en: 'Supreme Court ruling underscores the vulnerability of Charter rights, say Greens', fr: 'La décision de la Cour suprême souligne la vulnérabilité des droits de la Charte' },
+          url: 'https://www.greenparty.ca/en/news/ruling-underscores-the-vulnerability-of-charter-rights',
+          briefId: 'taxation'
+        },
+        {
+          id: 'n4',
+          cat: 'statements',
+          date: 'Nov 23, 2026',
+          location: 'Ottawa',
+          title: { en: 'Greens call out Canada’s role in failed COP31 negotiations', fr: 'Les Verts dénoncent le rôle du Canada à la COP31' },
+          url: 'https://www.greenparty.ca/en/news/greens-call-out-canadas-role-in-failed-cop31-negotiations',
+          briefId: 'grid'
+        },
       ];
 
       const PETITIONS = [
         {
-          id: 'p-housing',
-          target: { en: 'Housing Petition', fr: 'Pétition logement' },
-          title: { en: 'Homes for people, not profit', fr: 'Des logements pour les gens, pas le profit' },
+          id: 'pet-housing',
+          target: { en: 'Federal Housing Minister', fr: 'Ministre fédéral du Logement' },
+          title: { en: 'Public Housing & Renter Protection Act', fr: 'Loi sur le logement public et les locataires' },
           summary: {
-            en: 'Housing should be a source of stability — not a source of stress. Rents have skyrocketed and corporate landlords are cashing in.',
-            fr: 'Le logement devrait être une source de stabilité, pas de stress face à la hausse des loyers.'
+            en: 'Scale non-market co-op financing and curb speculative investor roll-ups.',
+            fr: 'Accroître le financement des coopératives et freiner la spéculation.'
           },
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/housing_human_right_bg.jpg',
-          url: 'https://www.greenparty.ca/en/petitions/housing-affordability-and-homelessness-emergency',
-          briefId: 'housing',
-          count: 14280
+          count: 14280,
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Livello_11.svg',
+          url: 'https://www.greenparty.ca/en/our-plans/affordable-housing'
         },
         {
-          id: 'p-animals',
-          target: { en: 'Animal Welfare', fr: 'Bien-être animal' },
-          title: { en: 'Support Better Protections for Animals in Canadian Law', fr: 'Mieux protéger les animaux dans la loi canadienne' },
+          id: 'pet-grid',
+          target: { en: 'Minister of Energy & Natural Resources', fr: 'Ministre de l’Énergie' },
+          title: { en: 'East-West Clean Grid & Heat-Pump Parity', fr: 'Réseau propre est-ouest et thermopompes' },
           summary: {
-            en: 'Animals are sentient beings capable of feeling pain, suffering, and emotional distress.',
-            fr: 'Les animaux sont des êtres sensibles capables de ressentir la douleur et la détresse.'
+            en: 'Redirect fossil-fuel subsidies into inter-provincial transmission and winter rebates.',
+            fr: 'Réorienter les subventions fossiles vers le transport d’électricité propre.'
           },
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/bg-app-action-campaign.jpg',
-          url: 'https://www.greenparty.ca/en/petitions/support-better-protections-for-animals-in-canadian-law',
-          briefId: 'housing',
-          count: 8420
+          count: 11640,
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1-3.svg',
+          url: 'https://www.greenparty.ca/en/our-plans/climate-action'
         },
         {
-          id: 'p-water',
-          target: { en: 'Clean Water', fr: 'Eau potable' },
-          title: { en: 'Protect Our Drinking Water: Stop Asbestos Contamination Now', fr: 'Protégeons notre eau potable contre l’amiante' },
+          id: 'pet-tax',
+          target: { en: 'Department of Finance Canada', fr: 'Ministère des Finances' },
+          title: { en: 'Close Offshore Loopholes & Billionaire Tax', fr: 'Fermer les échappatoires fiscales' },
           summary: {
-            en: 'Despite a national ban on asbestos, countless water pipes made from asbestos cement still deliver water to communities.',
-            fr: 'Malgré l’interdiction nationale, de nombreuses conduites en amiante-ciment distribuent encore notre eau.'
+            en: 'Enforce minimum corporate taxation to fund health care, disability justice, and relief.',
+            fr: 'Appliquer un impôt minimum pour financer les services publics.'
           },
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2024/06/bg-protect-drinking-water-v2.jpg',
-          url: 'https://www.greenparty.ca/en/petitions/protect-our-drinking-water-stop-asbestos-contamination-now',
-          briefId: 'grid',
-          count: 9840
+          count: 15920,
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Fair-Taxation.svg',
+          url: 'https://www.greenparty.ca/en/our-plans/fair-taxation'
         },
         {
-          id: 'p-oil',
-          target: { en: 'Windfall Tax', fr: 'Impôt sur les superprofits' },
-          title: { en: 'Make Big Oil Pay: Support a Windfall Tax', fr: 'Taxe sur les superprofits pétroliers' },
+          id: 'pet-disability',
+          target: { en: 'Parliament of Canada', fr: 'Parlement du Canada' },
+          title: { en: 'Lift People With Disabilities Out of Poverty', fr: 'Mettre fin à la pauvreté des personnes handicapées' },
           summary: {
-            en: 'Oil and gas companies were reaping record profits. Support a windfall tax to fund climate action and affordability.',
-            fr: 'Les pétrolières récoltent des profits records : appuyez une taxe sur les superprofits.'
+            en: 'Guarantee an adequate, indexed federal benefit without clawbacks.',
+            fr: 'Garantir une prestation fédérale indexée sans récupération.'
           },
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2024/03/Make-Big-Oil-Pay.png',
-          url: 'https://www.greenparty.ca/en/petitions/make-big-oil-pay-support-the-windfall-tax',
-          briefId: 'taxation',
-          count: 11520
+          count: 9850,
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Layer_1-2.svg',
+          url: 'https://www.greenparty.ca/en/our-plans/disability-justice'
         },
         {
-          id: 'p-disability',
-          target: { en: 'Disability Justice', fr: 'Justice handicap' },
-          title: { en: 'It’s time to lift people with disabilities out of poverty', fr: 'Sortir les personnes handicapées de la pauvreté' },
+          id: 'pet-coal',
+          target: { en: 'Environment & Climate Change Canada', fr: 'Environnement et Changement climatique' },
+          title: { en: 'Ban Thermal Coal Exports & Protect Coasts', fr: 'Interdire l’exportation de charbon thermique' },
           summary: {
-            en: 'One in five people in Canada has a disability and more than a million Canadians with disabilities live in poverty.',
-            fr: 'Une personne sur cinq au Canada a un handicap et plus d’un million vivent dans la pauvreté.'
+            en: 'Pair maritime protection with just-transition supports for workers.',
+            fr: 'Protéger les côtes tout en soutenant la transition des travailleurs.'
           },
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2022/03/bg-lift-people-out-of-poverty-v2.jpg',
-          url: 'https://www.greenparty.ca/en/petitions/its-time-to-lift-people-with-disabilities-out-of-poverty',
-          briefId: 'housing',
-          count: 10340
+          count: 8410,
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Layer_1-1.svg',
+          url: 'https://www.greenparty.ca/en/our-plans/emergency-preparedness'
         },
         {
-          id: 'p-coal',
-          target: { en: 'Climate Action', fr: 'Action climatique' },
-          title: { en: 'Speak up to ban thermal coal now!', fr: 'Interdire le charbon thermique dès maintenant' },
+          id: 'pet-democracy',
+          target: { en: 'House of Commons', fr: 'Chambre des communes' },
+          title: { en: 'Proportional Representation So Every Vote Counts', fr: 'Représentation proportionnelle' },
           summary: {
-            en: 'It’s time to get rid of this climate killer. Thermal coal – the kind burned to make electricity – is the world’s dirtiest fossil fuel.',
-            fr: 'Le charbon thermique, brûlé pour produire de l’électricité, est le combustible fossile le plus polluant.'
+            en: 'Replace winner-take-all ballots with fairer electoral representation.',
+            fr: 'Remplacer le scrutin uninominal par une représentation équitable.'
           },
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2022/02/bg-campaign-thermal-coal.jpg',
-          url: 'https://www.greenparty.ca/en/petitions/speak-up-to-ban-thermal-coal-now',
-          briefId: 'grid',
-          count: 12760
+          count: 12310,
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/whne-to-vote.svg',
+          url: 'https://www.greenparty.ca/en/our-plans/strong-democracy'
+        }
+      ];
+
+      const EVENTS = [
+        {
+          id: 'ev-1',
+          fmt: 'virtual',
+          date: { en: 'Jan 14 · 7:00 PM ET', fr: '14 janv. · 19 h HE' },
+          host: { en: 'National Policy Team', fr: 'Équipe politique nationale' },
+          title: { en: 'Clean Grid & Winter Affordability Town Hall', fr: 'Assemblée sur le réseau propre et l’abordabilité' },
+          rsvps: 318,
+          briefId: 'grid'
         },
+        {
+          id: 'ev-2',
+          fmt: 'eda',
+          date: { en: 'Jan 18 · 2:00 PM PT', fr: '18 janv. · 14 h HP' },
+          host: { en: 'Saanich—Gulf Islands EDA', fr: 'ADC Saanich—Gulf Islands' },
+          title: { en: 'Co-op Housing & Renter Clinic', fr: 'Clinique logement coopératif et locataires' },
+          rsvps: 94,
+          briefId: 'housing'
+        },
+        {
+          id: 'ev-3',
+          fmt: 'calls',
+          date: { en: 'Jan 22 · 6:30 PM ET', fr: '22 janv. · 18 h 30 HE' },
+          host: { en: 'Bilingual Organizer Hub', fr: 'Hub bilingue d’organisation' },
+          title: { en: 'Petition & Riding Call Party (EN/FR)', fr: 'Soirée d’appels pétitions et circonscriptions' },
+          rsvps: 156,
+          briefId: 'taxation'
+        }
       ];
 
       const HERO_COPY = {
         en: {
-          value: { headline: 'Lower bills today. Cleaner power for good.', subhead: 'Practical federal action on housing, grid modernization, and fair taxation.', trust: 'Eligible for federal political tax credits — up to 75% back on the first $400.' },
+          value: { headline: 'Mike Morrice: Fight for everyday Canadians.', subhead: 'Ontario’s first elected Green MP is now leading our movement—taking on the billionaire class with costed action.', trust: 'Eligible for federal political tax credits — up to 75% back on the first $400.' },
           momentum: { headline: 'A Canada you can afford to build a life in.', subhead: 'Organize in your riding with costed planks, bilingual briefs, and local EDAs.', trust: 'Postal-code riding lookup connects you directly with local organizers.' },
           contrast: { headline: 'Climate leadership that lowers household costs.', subhead: 'Replace fossil subsidies with co-op housing, clean transmission, and offsets.', trust: 'Jurisdiction levers and funding guardrails published on every brief.' },
         },
         fr: {
-          value: { headline: 'Des factures plus basses. Une énergie propre durable.', subhead: 'Action fédérale concrète sur le logement, le réseau propre et la fiscalité.', trust: 'Admissible au crédit d’impôt fédéral — jusqu’à 75 % sur les premiers 400 $.' },
+          value: { headline: 'Mike Morrice : défendre les gens d’ici.', subhead: 'Premier député vert élu en Ontario, il mène notre mouvement face aux milliardaires.', trust: 'Admissible au crédit d’impôt fédéral — jusqu’à 75 % sur les premiers 400 $.' },
           momentum: { headline: 'Un Canada où bâtir sa vie reste abordable.', subhead: 'Mobilisez-vous avec des notes chiffrées, des fiches bilingues et les ADC.', trust: 'La recherche par code postal vous relie aux équipes locales.' },
           contrast: { headline: 'Un leadership climatique qui allège les ménages.', subhead: 'Réorienter les subventions vers les coopératives, le réseau et l’équité.', trust: 'Compétences et garde-fous budgétaires affichés sur chaque fiche.' },
         },
@@ -1016,7 +1141,7 @@
           dashOpenEvents: 'Open Events →',
           donateBtn: 'Donate', lookupRidingBtn: 'Find Your Riding', lookupBtn: 'Look Up',
           tabValue: '01 · Value & Relief', tabMomentum: '02 · Local Momentum', tabContrast: '03 · Credibility',
-          heroEyebrow: 'Canada Federal Platform', explorePlanBtn: 'Explore Our Plan', briefsHeading: '30-Second Policy Briefs',
+          heroEyebrow: 'New leader of the Green Party of Canada', leaderBadge: 'Federal Leader', leaderSummary: 'Ontario’s first elected Green MP leading our movement.', explorePlanBtn: 'Explore Our Plan', briefsHeading: '30-Second Policy Briefs',
           plankHousingTitle: 'Non-Market Housing & Renter Shield', plankHousingSummary: 'Federal co-op capital, public land lock-ins, and tenant protection standards.',
           plankGridTitle: 'East-West Clean Grid & Heat-Pump Parity', plankGridSummary: 'Inter-provincial transmission corridors and upfront rebates for winter bills.',
           plankTaxTitle: 'Fair Taxation & Offshore Enforcement', plankTaxSummary: 'Close loopholes and fund housing, pharmacare, and clean-grid offsets.',
@@ -1055,7 +1180,7 @@
           dashOpenEvents: 'Ouvrir Événements →',
           donateBtn: 'Donner', lookupRidingBtn: 'Circonscription', lookupBtn: 'Rechercher',
           tabValue: '01 · Valeur et soulagement', tabMomentum: '02 · Élan local', tabContrast: '03 · Crédibilité',
-          heroEyebrow: 'Plateforme fédérale', explorePlanBtn: 'Voir Notre plan', briefsHeading: 'Aperçus en 30 secondes',
+          heroEyebrow: 'Nouveau chef du Parti vert du Canada', leaderBadge: 'Chef fédéral', leaderSummary: 'Premier député vert élu en Ontario à la tête du mouvement.', explorePlanBtn: 'Voir Notre plan', briefsHeading: 'Aperçus en 30 secondes',
           plankHousingTitle: 'Logement hors marché et protection locative', plankHousingSummary: 'Capitaux fédéraux dédiés aux coopératives, verrouillage foncier public et protection des locataires.',
           plankGridTitle: 'Réseau propre est-ouest et parité thermopompes', plankGridSummary: 'Corridors de transport interprovinciaux et remises directes pour l’hiver.',
           plankTaxTitle: 'Fiscalité équitable et lutte extraterritoriale', plankTaxSummary: 'Fermer les échappatoires et financer logement, assurance-médicaments et réseau.',
@@ -1253,12 +1378,12 @@
         grid.innerHTML = items.map((n) => `
           <article class="bg-white rounded-3xl border border-slatex-200 p-6 flex flex-col justify-between">
             <div>
-              <span class="text-[11px] font-semibold text-civic-800">${n.date} · ${n.cat.toUpperCase()}</span>
-              <h2 class="text-lg font-bold text-slatex-950 mt-2">${n.title[lang]}</h2>
+              <span class="text-[11px] font-semibold text-civic-800">${n.date} · ${n.location || 'Ottawa'} · ${n.cat.toUpperCase()}</span>
+              <h2 class="text-lg font-bold text-slatex-950 mt-2"><a href="${n.url || 'https://www.greenparty.ca/en/news'}" target="_blank" rel="noopener noreferrer" class="hover:underline">${n.title[lang]}</a></h2>
             </div>
-            <div class="mt-6 flex items-center justify-between">
+            <div class="mt-6 flex items-center justify-between gap-3">
               <button type="button" data-open-brief="${n.briefId}" class="text-xs font-semibold text-civic-800 hover:underline">${lang === 'en' ? 'Related Plank →' : 'Fiche liée →'}</button>
-              <button type="button" data-route="action" class="text-xs font-semibold text-slatex-700 hover:underline">${lang === 'en' ? 'Sign Brief' : 'Signer'}</button>
+              <a href="${n.url || 'https://www.greenparty.ca/en/news'}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slatex-700 hover:underline">${lang === 'en' ? 'Read Release ↗' : 'Lire ↗'}</a>
             </div>
           </article>
         `).join('');
@@ -1341,7 +1466,7 @@
         const kpisEl = document.getElementById('dash-kpis');
         if (kpisEl) {
           const cards = [
-            { label: lang === 'en' ? 'Petition Signatures' : 'Signatures', value: totalSigs.toLocaleString(), sub: lang === 'en' ? '3 active briefs' : '3 notes actives' },
+            { label: lang === 'en' ? 'Petition Signatures' : 'Signatures', value: totalSigs.toLocaleString(), sub: lang === 'en' ? `${PETITIONS.length} active briefs` : `${PETITIONS.length} notes actives` },
             { label: lang === 'en' ? 'Event RSVPs' : 'Inscriptions', value: totalRsvps.toLocaleString(), sub: lang === 'en' ? 'Virtual, EDA & calls' : 'Virtuel, ADC et appels' },
             { label: lang === 'en' ? 'Volunteers Registered' : 'Bénévoles inscrits', value: simulatedVolunteers.toLocaleString(), sub: lang === 'en' ? 'Riding-routed' : 'Par circonscription' },
             { label: lang === 'en' ? 'CiviCRM Contributions' : 'Contributions CiviCRM', value: `$${simulatedRaised.toLocaleString()}`, sub: lang === 'en' ? 'Simulated prototype' : 'Prototype simulé' },
