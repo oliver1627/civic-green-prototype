@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Our Plan & Connected Hub — Civic Green Party</title>
+  <title>Civic Green Party — Platform, Action & Movement</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,7 +12,9 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
           colors: {
             civic: {
               950: '#0b1d17',
@@ -24,136 +26,55 @@
               100: '#e5f3ed',
               50: '#f3faf7',
             },
-            slatex: {
-              950: '#020617',
-              900: '#0f172a',
-              800: '#1e293b',
-              700: '#334155',
-              600: '#475569',
-              500: '#64748b',
-              300: '#cbd5e1',
-              200: '#e2e8f0',
-              100: '#f1f5f9',
-            },
           },
         },
       },
     };
   </script>
   <style>
-    /* Modernized ambient civic mesh + subtle architectural grid */
-    body {
-      background-color: #edf4f1;
-      background-image:
-        radial-gradient(at 10% 0%, rgba(46, 133, 104, 0.16) 0px, transparent 52%),
-        radial-gradient(at 92% 8%, rgba(16, 42, 33, 0.12) 0px, transparent 48%),
-        radial-gradient(at 78% 82%, rgba(36, 107, 83, 0.13) 0px, transparent 55%),
-        linear-gradient(180deg, #f5faf8 0%, #edf4f1 55%, #e6efe9 100%);
-      background-attachment: fixed;
-    }
+    /* Modernized multi-layered civic ambient mesh + dot matrix */
     .civic-grid {
-      position: relative;
-      background-color: rgba(255, 255, 255, 0.45);
+      background-color: #f3faf7;
       background-image:
-        radial-gradient(circle at 86% 14%, rgba(46, 133, 104, 0.22), transparent 46%),
-        radial-gradient(circle at 14% 86%, rgba(29, 81, 64, 0.12), transparent 42%),
-        radial-gradient(rgba(16, 42, 33, 0.11) 1px, transparent 1px);
+        radial-gradient(circle at 15% 15%, rgba(46, 133, 104, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(22, 59, 47, 0.12), transparent 46%),
+        radial-gradient(rgba(11, 29, 23, 0.12) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 24px 24px;
     }
-    /* Frosted glass navigation surface */
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.62);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
-      backdrop-filter: blur(18px) saturate(165%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.55);
-      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
-    }
+
+    /* Frosted glass pill & card tokens */
     .glass-pill {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 100%);
-      -webkit-backdrop-filter: blur(20px) saturate(185%);
-      backdrop-filter: blur(20px) saturate(185%);
+      background: rgba(255, 255, 255, 0.72);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(160%);
       border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow:
-        0 10px 30px -10px rgba(15, 23, 42, 0.14),
-        0 2px 6px rgba(15, 23, 42, 0.05),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.14);
     }
     .glass-active {
       background: linear-gradient(180deg, #1d5140 0%, #102a21 100%);
-      box-shadow:
-        0 6px 16px -4px rgba(16, 42, 33, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-    .glass-drawer {
-      background: rgba(255, 255, 255, 0.82);
-      -webkit-backdrop-filter: blur(22px) saturate(170%);
-      backdrop-filter: blur(22px) saturate(170%);
-      border-left: 1px solid rgba(255, 255, 255, 0.7);
-    }
-    /* Smooth page navigation transition */
-    @keyframes viewEnter {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.992);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-    .view-animate {
-      animation: viewEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .view-animate {
-        animation: none;
-      }
-      .float-card {
-        animation: none;
-      }
-    }
-    /* Compact floating sign-up dock */
-    @keyframes gentleFloat {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-5px);
-      }
+      color: #ffffff;
     }
     .float-card {
-      animation: gentleFloat 6s ease-in-out infinite;
-      box-shadow:
-        0 20px 40px -18px rgba(11, 29, 23, 0.55),
-        0 8px 18px -10px rgba(15, 23, 42, 0.25),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 36px -16px rgba(11, 29, 23, 0.25);
     }
   </style>
 </head>
-<body class="bg-slatex-100 text-slatex-900 font-sans antialiased selection:bg-civic-600 selection:text-white">
-
-  <!-- Sticky Frosted Glass Header with Unified Route Switcher & EN/FR Toggle -->
-  <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <button type="button" data-route="home" class="flex items-center gap-3 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-civic-600 rounded-lg">
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-civic-800/95 text-white shadow-sm group-hover:bg-civic-700 transition-colors">
+<body class="bg-slate-100 text-slate-900 font-sans antialiased selection:bg-civic-600 selection:text-white">
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <button type="button" data-route="home" class="flex items-center gap-3 text-left">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-civic-800 text-white">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3C7.5 7.2 5 11.2 5 14.5a7 7 0 0014 0C19 11.2 16.5 7.2 12 3z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v11M12 15l3.5-3.5M12 13l-3-3" />
           </svg>
         </span>
-        <div class="leading-tight">
-          <div class="text-sm sm:text-base font-bold tracking-tight text-slatex-900" data-i18n="brandName">Civic Green Party</div>
-          <div id="header-sub" class="text-[11px] font-medium text-slatex-600 hidden sm:block">/en/ · Connected Hub</div>
-        </div>
+        <span class="font-bold text-slate-900">Civic Green Party</span>
       </button>
 
-      <!-- Desktop Glass Route Switcher -->
-      <nav class="hidden lg:flex items-center gap-1 glass-pill p-1.5 rounded-full" aria-label="Routes">
-        <button type="button" data-route="home" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routeHome">Home</button>
-        <button type="button" data-route="plan" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routePlan">Our Plan</button>
-        <button type="button" data-route="movement" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routeMovement">The Movement</button>
+      <nav class="hidden lg:flex items-center gap-1 glass-pill p-1.5 rounded-full" aria-label="Main Navigation">
+        <button type="button" data-route="home" class="nav-btn px-3.5 py-2 rounded-full text-xs font-semibold text-slate-700 hover:bg-white/70 transition-all">Home</button>
+        <button type="button" data-route="plan" class="nav-btn px-3.5 py-2 rounded-full text-xs font-semibold text-slate-700 hover:bg-white/70 transition-all">Our Plan</button>
+        <button type="button" data-route="movement" class="nav-btn px-3.5 py-2 rounded-full text-xs font-semibold text-slate-700 hover:bg-white/70 transition-all">The Movement</button>
 
         <!-- Take Action Dropdown -->
         <div class="relative" id="action-dropdown">
@@ -162,9 +83,9 @@
             id="action-dropdown-btn"
             aria-expanded="false"
             aria-haspopup="true"
-            class="px-3.5 py-2 rounded-full text-xs font-semibold text-slatex-700 hover:text-slatex-950 hover:bg-white/60 transition-all inline-flex items-center gap-1"
+            class="px-3.5 py-2 rounded-full text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-white/70 transition-all inline-flex items-center gap-1"
           >
-            <span data-i18n="routeAction">Take Action</span>
+            <span>Take Action</span>
             <svg class="w-3.5 h-3.5 transition-transform duration-200" id="action-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
             </svg>
@@ -172,15 +93,15 @@
           <div
             id="action-dropdown-menu"
             role="menu"
-            class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white/95 backdrop-blur-xl border border-white/80 shadow-xl p-2 z-50"
+            class="hidden absolute left-0 mt-2 w-60 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-xl p-2 z-50"
           >
-            <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-civic-700" data-i18n="routeAction">Take Action</div>
-            <button type="button" role="menuitem" data-open-contrib class="action-item w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="donateBtn">Donate</button>
-            <button type="button" role="menuitem" data-route="action" class="action-item w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="actionPetitions">Sign Our Petitions</button>
-            <button type="button" role="menuitem" data-route="volunteer" class="action-item w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="routeVolunteer">Volunteer</button>
-            <a role="menuitem" href="https://www.greenparty.ca/en/membership" target="_blank" rel="noopener noreferrer" class="action-item block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="actionMember">Become a Member</a>
-            <button type="button" role="menuitem" data-open-riding class="action-item w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="lookupRidingBtn">Find Your Riding</button>
-            <a role="menuitem" href="https://www.greenparty.ca/en/become-a-candidate" target="_blank" rel="noopener noreferrer" class="action-item block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="actionCandidate">Become a Candidate</a>
+            <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-civic-700">Take Action</div>
+            <button type="button" role="menuitem" data-open-contrib class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-civic-50 hover:text-civic-900 transition-colors">Donate</button>
+            <button type="button" role="menuitem" data-route="action" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-civic-50 hover:text-civic-900 transition-colors">Sign Our Petitions</button>
+            <button type="button" role="menuitem" data-route="dashboard" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-civic-50 hover:text-civic-900 transition-colors">Volunteer Hub</button>
+            <a role="menuitem" href="https://www.greenparty.ca/en/membership" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-civic-50 hover:text-civic-900 transition-colors">Become a Member</a>
+            <button type="button" role="menuitem" data-open-riding class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-civic-50 hover:text-civic-900 transition-colors">Find Your Riding</button>
+            <a role="menuitem" href="https://www.greenparty.ca/en/become-a-candidate" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-civic-50 hover:text-civic-900 transition-colors">Become a Candidate</a>
           </div>
         </div>
 
@@ -191,9 +112,9 @@
             id="connect-dropdown-btn"
             aria-expanded="false"
             aria-haspopup="true"
-            class="px-3.5 py-2 rounded-full text-xs font-semibold text-slatex-700 hover:text-slatex-950 hover:bg-white/60 transition-all inline-flex items-center gap-1"
+            class="px-3.5 py-2 rounded-full text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-white/70 transition-all inline-flex items-center gap-1"
           >
-            <span data-i18n="navConnect">Let's Connect</span>
+            <span>Let's Connect</span>
             <svg class="w-3.5 h-3.5 transition-transform duration-200" id="connect-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
             </svg>
@@ -201,1515 +122,1063 @@
           <div
             id="connect-dropdown-menu"
             role="menu"
-            class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white/95 backdrop-blur-xl border border-white/80 shadow-xl p-2 z-50"
+            class="hidden absolute right-0 mt-2 w-60 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/80 shadow-xl p-2 z-50"
           >
-            <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-civic-700" data-i18n="navConnect">Let's Connect</div>
-            <button type="button" role="menuitem" data-route="news" class="connect-item w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="routeNews">News</button>
-            <button type="button" role="menuitem" data-route="events" class="connect-item w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="routeEvents">Events</button>
-            <a role="menuitem" href="https://www.greenparty.ca/en/membership" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="connectMembership">Membership and Donation Check</a>
-            <a role="menuitem" href="https://www.greenparty.ca/en/jobs" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="connectCareers">Careers</a>
-            <a role="menuitem" href="https://www.greenparty.ca/en/policy" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="connectSocialPolicy">Social Policy</a>
-            <a role="menuitem" href="https://www.greenparty.ca/en/contact" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="connectContact">Contact Us</a>
+            <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-civic-700">Let's Connect</div>
+            <button type="button" role="menuitem" data-route="news" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-civic-50 hover:text-civic-900 transition-colors">News</button>
+            <button type="button" role="menuitem" data-route="events" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-civic-50 hover:text-civic-900 transition-colors">Events</button>
+            <a role="menuitem" href="https://www.greenparty.ca/en/membership" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-civic-50 hover:text-civic-900 transition-colors">Membership and Donation Check</a>
+            <a role="menuitem" href="https://www.greenparty.ca/en/jobs" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-civic-50 hover:text-civic-900 transition-colors">Careers</a>
+            <a role="menuitem" href="https://www.greenparty.ca/en/policy" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-civic-50 hover:text-civic-900 transition-colors">Social Policy</a>
+            <a role="menuitem" href="https://www.greenparty.ca/en/contact" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-civic-50 hover:text-civic-900 transition-colors">Contact Us</a>
           </div>
         </div>
       </nav>
 
-      <!-- Right Controls: Donate + EN/FR + Mobile Drawer -->
       <div class="flex items-center gap-2">
-        <button type="button" data-open-contrib class="px-3.5 py-2 rounded-xl bg-civic-700/95 hover:bg-civic-800 text-white text-xs font-semibold shadow-sm transition-colors" data-i18n="donateBtn">Donate</button>
-        <div class="inline-flex items-center rounded-xl glass-pill p-1" role="group" aria-label="Language toggle">
-          <button type="button" data-lang="en" aria-pressed="true" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white/90 text-civic-900 shadow-sm">EN</button>
-          <button type="button" data-lang="fr" aria-pressed="false" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slatex-600 hover:text-slatex-900">FR</button>
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Language">
+          <button type="button" id="lang-en" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-white text-civic-900 shadow-xs">EN</button>
+          <button type="button" id="lang-fr" class="px-2.5 py-1 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900">FR</button>
         </div>
-        <button type="button" id="open-drawer-btn" aria-expanded="false" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl glass-pill text-slatex-800 hover:bg-white/70 transition-colors">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
+        <button type="button" data-open-contrib class="px-4 py-2 rounded-xl bg-civic-800 hover:bg-civic-900 text-white text-xs sm:text-sm font-semibold transition-colors">
+          Donate
+        </button>
+        <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation" class="lg:hidden w-10 h-10 rounded-xl border border-slate-200 bg-white inline-flex items-center justify-center text-slate-800">
+          ☰
         </button>
       </div>
     </div>
+
+    <!-- Mobile Route Bar -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 flex flex-wrap gap-1.5">
+      <button type="button" data-route="home" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800">Home</button>
+      <button type="button" data-route="plan" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800">Our Plan</button>
+      <button type="button" data-route="action" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800">Take Action</button>
+      <button type="button" data-route="movement" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800">The Movement</button>
+      <button type="button" data-route="dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800">Dashboard</button>
+      <button type="button" data-route="news" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800">News</button>
+      <button type="button" data-route="events" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800">Events</button>
+    </div>
   </header>
 
-  <!-- Mobile Frosted Glass Navigation Drawer -->
-  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-    <div id="drawer-backdrop" class="fixed inset-0 bg-slatex-900/40 backdrop-blur-xs"></div>
-    <aside class="relative ml-auto w-full max-w-xs h-full glass-drawer shadow-2xl p-6 flex flex-col justify-between">
-      <div>
-        <div class="flex items-center justify-between pb-5 border-b border-slatex-200/70">
-          <span class="font-bold text-slatex-900" data-i18n="brandName">Civic Green Party</span>
-          <button type="button" id="close-drawer-btn" aria-label="Close menu" class="w-10 h-10 rounded-xl text-slatex-600 hover:bg-white/60 inline-flex items-center justify-center">✕</button>
-        </div>
-        <nav class="mt-6 flex flex-col gap-1.5 text-sm font-semibold text-slatex-800" aria-label="Mobile Routes">
-          <button type="button" data-route="home" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeHome">Home</button>
-          <button type="button" data-route="plan" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routePlan">Our Plan</button>
-          <button type="button" data-route="movement" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeMovement">The Movement</button>
-          <div class="pt-3 mt-2 border-t border-slatex-200/70">
-            <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-civic-700" data-i18n="routeAction">Take Action</div>
-            <button type="button" data-open-contrib class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="donateBtn">Donate</button>
-            <button type="button" data-route="action" class="route-btn w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="actionPetitions">Sign Our Petitions</button>
-            <button type="button" data-route="volunteer" class="route-btn w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="routeVolunteer">Volunteer</button>
-            <a href="https://www.greenparty.ca/en/membership" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="actionMember">Become a Member</a>
-            <button type="button" data-open-riding class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="lookupRidingBtn">Find Your Riding</button>
-            <a href="https://www.greenparty.ca/en/become-a-candidate" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="actionCandidate">Become a Candidate</a>
-          </div>
-          <div class="pt-3 mt-2 border-t border-slatex-200/70">
-            <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-civic-700" data-i18n="navConnect">Let's Connect</div>
-            <button type="button" data-route="news" class="route-btn w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="routeNews">News</button>
-            <button type="button" data-route="events" class="route-btn w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="routeEvents">Events</button>
-            <a href="https://www.greenparty.ca/en/membership" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="connectMembership">Membership and Donation Check</a>
-            <a href="https://www.greenparty.ca/en/jobs" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="connectCareers">Careers</a>
-            <a href="https://www.greenparty.ca/en/policy" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="connectSocialPolicy">Social Policy</a>
-            <a href="https://www.greenparty.ca/en/contact" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="connectContact">Contact Us</a>
-          </div>
-        </nav>
+  <main id="mainContent">
+    <!-- Toast Status Banner -->
+    <div id="app-toast" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-civic-900 text-white text-sm shadow-sm">
+        <span id="app-toast-msg"></span>
+        <button type="button" id="app-toast-close" class="text-xs font-semibold underline">Dismiss</button>
       </div>
-      <div class="pt-4 border-t border-slatex-200/70 space-y-2.5">
-        <button type="button" data-open-contrib class="w-full py-2.5 rounded-xl bg-civic-700 text-white font-semibold text-sm" data-i18n="donateBtn">Donate</button>
-        <button type="button" data-open-riding class="w-full py-2.5 rounded-xl border border-slatex-300 bg-white/70 text-slatex-900 font-semibold text-sm" data-i18n="lookupRidingBtn">Find Your Riding</button>
-      </div>
-    </aside>
-  </div>
-
-  <!-- Inline Status Banner -->
-  <div id="status-banner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-    <div class="flex items-center justify-between gap-4 px-4 py-3 rounded-2xl bg-civic-50 border border-civic-200 text-civic-950 text-sm">
-      <span id="status-message"></span>
-      <button type="button" id="dismiss-status" class="text-xs font-semibold text-civic-800 hover:underline">Dismiss</button>
     </div>
-  </div>
 
-  <main>
-    <!-- VIEW 1 (DEFAULT): HOME + EMBEDDED LIVE DASHBOARD -->
+    <!-- VIEW 1: HOME -->
     <section id="view-home" class="view-section">
-      <div class="civic-grid border-b border-slatex-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Hero variants">
-              <button type="button" data-variant="value" class="variant-tab px-4 py-2 rounded-xl text-xs font-semibold bg-civic-800 text-white" data-i18n="tabValue">01 · Value & Relief</button>
-              <button type="button" data-variant="momentum" class="variant-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-800 border border-slatex-200" data-i18n="tabMomentum">02 · Local Momentum</button>
-              <button type="button" data-variant="contrast" class="variant-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-800 border border-slatex-200" data-i18n="tabContrast">03 · Credibility</button>
+      <div class="civic-grid border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-civic-900 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-civic-600"></span>
+              New leader of the Green Party of Canada
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-950 leading-[1.04]">
+              Mike Morrice
+            </h1>
+            <p class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
+              Ontario’s first elected Green MP is now leading our movement — to fight for everyday Canadians and take on the billionaire class.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" data-route="plan" class="px-6 py-3 rounded-xl bg-civic-800 hover:bg-civic-900 text-white text-sm font-semibold transition-colors">
+                Explore Our Plan
+              </button>
+              <button type="button" data-open-riding class="glass-pill px-5 py-3 rounded-xl text-civic-950 hover:bg-white text-sm font-semibold inline-flex items-center gap-2 transition-all">
+                <span>Find Your Riding</span>
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
-            <button type="button" data-open-riding class="glass-pill px-4 py-2 rounded-full text-xs font-bold text-civic-950 hover:bg-white transition-all inline-flex items-center gap-1.5 shadow-sm">
-              <span data-i18n="lookupRidingBtn">Find Your Riding</span>
-              <span aria-hidden="true">→</span>
-            </button>
           </div>
 
-          <div class="bg-white rounded-3xl border border-slatex-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            <div class="lg:col-span-7 p-7 sm:p-12 flex flex-col justify-center">
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-civic-50 border border-civic-100 text-civic-800 text-xs font-semibold w-fit mb-4" data-i18n="heroEyebrow">New leader of the Green Party of Canada</span>
-              <h1 id="hero-headline" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950 leading-[1.08]"></h1>
-              <p id="hero-subhead" class="mt-4 text-base sm:text-lg text-slatex-600 leading-relaxed"></p>
-              <div class="mt-7 flex flex-wrap gap-3">
-                <button type="button" data-open-contrib class="px-6 py-3.5 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold text-sm" data-i18n="donateBtn">Donate</button>
-                <button type="button" data-route="plan" class="px-6 py-3.5 rounded-xl border border-slatex-300 bg-white hover:bg-slatex-100 text-slatex-900 font-semibold text-sm" data-i18n="explorePlanBtn">Explore Our Plan</button>
-              </div>
-              <p id="hero-trust" class="mt-5 text-xs sm:text-sm text-slatex-600"></p>
-            </div>
-            <div class="lg:col-span-5 bg-civic-900 text-white p-7 sm:p-10 flex flex-col justify-between gap-6">
-              <div class="flex items-center gap-4">
-                <img
-                  src="https://cdn.greenparty.ca/wp-content/uploads/2026/11/mike-morrice-leader-hero-1001x1024.webp"
-                  alt="Mike Morrice, Leader of the Green Party of Canada"
-                  class="w-20 h-20 rounded-2xl object-cover border border-white/15 shrink-0"
-                  loading="eager"
-                  onerror="this.style.display='none'"
-                />
-                <div>
-                  <div class="text-xs font-semibold uppercase tracking-wider text-civic-100" data-i18n="leaderBadge">Federal Leader</div>
-                  <div class="text-xl font-extrabold tracking-tight text-white">Mike Morrice</div>
-                  <p class="text-xs text-white/80 mt-0.5" data-i18n="leaderSummary">Ontario’s first elected Green MP leading our movement.</p>
-                </div>
-              </div>
-              <div class="space-y-3">
-                <div class="text-xs font-semibold uppercase tracking-wider text-civic-100" data-i18n="briefsHeading">30-Second Policy Briefs</div>
-                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                  <div class="text-xs font-semibold text-civic-100" data-i18n="plankHousingTitle">Non-Market Housing & Renter Shield</div>
-                  <p class="text-xs text-white/85 mt-1" data-i18n="plankHousingSummary">Federal co-op capital, public land lock-ins, and tenant protection standards.</p>
-                  <button type="button" data-open-brief="housing" class="mt-2 text-xs font-semibold text-civic-100 underline" data-i18n="readBriefBtn">Read policy brief →</button>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                  <div class="text-xs font-semibold text-civic-100" data-i18n="plankGridTitle">East-West Clean Grid & Heat-Pump Parity</div>
-                  <p class="text-xs text-white/85 mt-1" data-i18n="plankGridSummary">Inter-provincial transmission corridors and upfront rebates for winter bills.</p>
-                  <button type="button" data-open-brief="grid" class="mt-2 text-xs font-semibold text-civic-100 underline" data-i18n="readBriefBtn">Read policy brief →</button>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                  <div class="text-xs font-semibold text-civic-100" data-i18n="plankTaxTitle">Fair Taxation & Offshore Enforcement</div>
-                  <p class="text-xs text-white/85 mt-1" data-i18n="plankTaxSummary">Close loopholes and fund housing, pharmacare, and clean-grid offsets.</p>
-                  <button type="button" data-open-brief="taxation" class="mt-2 text-xs font-semibold text-civic-100 underline" data-i18n="readBriefBtn">Read policy brief →</button>
-                </div>
-              </div>
+          <div class="lg:col-span-5">
+            <div class="glass-pill rounded-3xl p-4 sm:p-5">
+              <img
+                src="https://cdn.greenparty.ca/wp-content/uploads/2026/11/mike-morrice-leader-hero-1001x1024.webp"
+                alt="Mike Morrice, leader of the Green Party of Canada"
+                class="w-full max-h-[430px] object-cover rounded-2xl"
+                onerror="this.src='https://placehold.co/600x640/163b2f/ffffff?text=Mike+Morrice'"
+              />
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Embedded Live Dashboard inside Home -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-civic-50 border border-civic-100 text-civic-800 text-xs font-semibold mb-3" data-i18n="dashKicker">Live Hub Snapshot · EN/FR</div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slatex-950" data-i18n="dashTitle">Campaign & EDA Dashboard</h2>
-          <p class="mt-2 text-sm sm:text-base text-slatex-600 max-w-3xl" data-i18n="dashSubhead">Track live petition signatures, event RSVPs, policy briefs, and simulated CiviCRM contributions across the connected hub.</p>
-        </div>
-
-        <!-- KPI Row -->
-        <div id="dash-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-
-        <!-- Activity Breakdown -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-7 bg-white rounded-3xl border border-slatex-200 p-6 sm:p-8 space-y-5">
-            <div class="flex items-center justify-between">
-              <h3 class="text-lg font-bold text-slatex-950" data-i18n="dashMomentumTitle">Petition Momentum</h3>
-              <button type="button" data-route="action" class="text-xs font-semibold text-civic-800 hover:underline" data-i18n="dashOpenActions">Open Take Action →</button>
-            </div>
-            <div id="dash-petition-bars" class="space-y-4"></div>
+      <!-- Quick Highlights + Live Dashboard Strip -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div class="glass-pill rounded-2xl p-6">
+            <div class="text-xs font-semibold uppercase tracking-wider text-civic-700">Petitions Signed</div>
+            <div id="home-kpi-petitions" class="text-3xl font-extrabold text-slate-950 mt-1">18,420</div>
+            <button type="button" data-route="action" class="mt-3 text-xs font-semibold text-civic-800 hover:underline">Go to Take Action →</button>
           </div>
-
-          <div class="lg:col-span-5 bg-white rounded-3xl border border-slatex-200 p-6 sm:p-8 space-y-5">
-            <div class="flex items-center justify-between">
-              <h3 class="text-lg font-bold text-slatex-950" data-i18n="dashEventsTitle">Upcoming Event RSVPs</h3>
-              <button type="button" data-route="events" class="text-xs font-semibold text-civic-800 hover:underline" data-i18n="dashOpenEvents">Open Events →</button>
-            </div>
-            <div id="dash-events-list" class="space-y-3"></div>
+          <div class="glass-pill rounded-2xl p-6">
+            <div class="text-xs font-semibold uppercase tracking-wider text-civic-700">Upcoming Town Halls</div>
+            <div id="home-kpi-events" class="text-3xl font-extrabold text-slate-950 mt-1">3</div>
+            <button type="button" data-route="events" class="mt-3 text-xs font-semibold text-civic-800 hover:underline">View Events →</button>
+          </div>
+          <div class="glass-pill rounded-2xl p-6">
+            <div class="text-xs font-semibold uppercase tracking-wider text-civic-700">Latest Dispatches</div>
+            <div class="text-3xl font-extrabold text-slate-950 mt-1">4</div>
+            <button type="button" data-route="news" class="mt-3 text-xs font-semibold text-civic-800 hover:underline">Open Newsroom →</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 2: OUR PLAN (Filters + Cards + Expandable Policy Briefs) -->
+    <!-- VIEW 2: OUR PLAN -->
     <section id="view-plan" class="view-section hidden">
-      <div class="civic-grid border-b border-slatex-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="planTitle">Our Plan</h1>
-          <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-3xl" data-i18n="planSubhead">All 12 federal platform planks from greenparty.ca — filter by pillar or open any brief for details.</p>
+      <div class="civic-grid border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-3">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-950">
+            Our Plan: Costed, scannable federal commitments.
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 max-w-3xl">
+            Filter by pillar, open any plank brief for audience callouts and funding guardrails, or switch to EN/FR.
+          </p>
         </div>
       </div>
+
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-        <div class="flex flex-wrap gap-2">
-          <button type="button" data-filter="all" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-civic-800 text-white" data-i18n="filterAll">All Pillars (12)</button>
-          <button type="button" data-filter="housing" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="filterHousing">Housing & Care</button>
-          <button type="button" data-filter="climate" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="filterClimate">Climate & Economy</button>
-          <button type="button" data-filter="tax" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="filterTax">Justice & Democracy</button>
+        <!-- Pillar Filter Pills -->
+        <div id="plan-filter-bar" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter platform planks">
+          <button type="button" data-plan-filter="all" class="plan-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-active text-white">All Pillars</button>
+          <button type="button" data-plan-filter="housing" class="plan-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-pill text-slate-800 hover:bg-white">Housing</button>
+          <button type="button" data-plan-filter="climate" class="plan-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-pill text-slate-800 hover:bg-white">Clean Grid</button>
+          <button type="button" data-plan-filter="tax" class="plan-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-pill text-slate-800 hover:bg-white">Fair Taxation</button>
         </div>
 
-        <div id="planks-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        <!-- 12 Federal Planks Grid -->
+        <div id="plan-planks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
         <!-- Expandable Policy Brief Drawer -->
-        <div id="policy-brief-drawer" class="hidden rounded-3xl bg-white border-2 border-civic-600 shadow-lg p-6 sm:p-8 space-y-6">
-          <div class="flex items-start justify-between gap-4 pb-4 border-b border-slatex-200">
+        <div id="plan-brief-drawer" class="hidden rounded-3xl bg-white border-2 border-civic-700 shadow-lg p-6 sm:p-8 space-y-6">
+          <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
             <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-civic-700" id="brief-kicker"></span>
-              <h2 class="text-2xl font-bold text-slatex-950 mt-1" id="brief-title"></h2>
+              <span id="plan-brief-kicker" class="text-xs font-semibold uppercase tracking-wider text-civic-700"></span>
+              <h2 id="plan-brief-title" class="text-2xl font-bold text-slate-950 mt-1"></h2>
             </div>
-            <button type="button" id="close-brief-drawer" class="px-3.5 py-2 rounded-xl border border-slatex-300 text-xs font-semibold text-slatex-800 hover:bg-slatex-100" data-i18n="closeBriefBtn">Collapse Brief</button>
+            <button type="button" id="close-plan-brief" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-100">
+              Collapse Brief
+            </button>
           </div>
-          <div id="brief-audiences" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          <div id="plan-brief-audiences" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="rounded-2xl bg-slatex-100 p-5">
-              <div class="text-xs font-semibold uppercase tracking-wider text-slatex-700" data-i18n="briefJurisdictionLabel">Jurisdiction & Levers</div>
-              <ul id="brief-jurisdiction" class="mt-2.5 space-y-2 text-sm text-slatex-800 list-disc pl-5"></ul>
+            <div class="rounded-2xl bg-slate-100 p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-700">Jurisdiction &amp; Levers</div>
+              <ul id="plan-brief-levers" class="mt-2.5 space-y-2 text-sm text-slate-800 list-disc pl-5"></ul>
             </div>
             <div class="rounded-2xl bg-civic-50 border border-civic-200 p-5">
-              <div class="text-xs font-semibold uppercase tracking-wider text-civic-800" data-i18n="briefGuardrailsLabel">Funding & Guardrails</div>
-              <ul id="brief-guardrails" class="mt-2.5 space-y-2 text-sm text-slatex-800 list-disc pl-5"></ul>
+              <div class="text-xs font-semibold uppercase tracking-wider text-civic-800">Funding &amp; Guardrails</div>
+              <ul id="plan-brief-guardrails" class="mt-2.5 space-y-2 text-sm text-slate-800 list-disc pl-5"></ul>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: TAKE ACTION -->
+    <section id="view-action" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950">Take Action</h2>
+          <p class="text-slate-600 mt-2">Sign active petitions and record your commitment in the live dashboard.</p>
+        </div>
+        <div id="petitions-list" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
     <!-- VIEW 4: THE MOVEMENT -->
     <section id="view-movement" class="view-section hidden">
-      <div class="civic-grid border-b border-slatex-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="movementTitle">The Movement: Charter values backed by proof.</h1>
-          <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-3xl" data-i18n="movementSubhead">Every principle connects to a concrete legislative lever, a riding hub, or a 60-second action.</p>
-        </div>
-      </div>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-        <div id="movement-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-        <div class="rounded-3xl bg-civic-950 text-white p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-civic-100" data-i18n="movementBridgeKicker">Turn Values Into Organizing</div>
-            <p class="text-sm text-white/85 mt-1" data-i18n="movementBridgeCopy">Sign an active brief, join a riding EDA, or pitch in with a tax-credited contribution.</p>
+      <div class="civic-grid border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-civic-900 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-civic-600 animate-pulse"></span>
+            <span data-i18n="movementEyebrow">Six Global Pillars · Grassroots Canada</span>
           </div>
-          <div class="flex flex-wrap gap-3">
-            <button type="button" data-route="action" class="px-4 py-2.5 rounded-xl bg-white text-civic-950 text-xs font-semibold" data-i18n="routeAction">Take Action</button>
-            <button type="button" data-route="volunteer" class="px-4 py-2.5 rounded-xl bg-civic-700 text-white text-xs font-semibold" data-i18n="routeVolunteer">Volunteer</button>
+          <div class="float-card w-32 h-40 mx-auto rounded-3xl glass-pill p-4 flex items-center justify-center">
+            <img src="https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1.svg" alt="Green Party emblem" class="w-full h-full object-contain" onerror="this.style.display='none'" />
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 5: NEWS -->
-    <section id="view-news" class="view-section hidden">
-      <div class="civic-grid border-b border-slatex-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="newsTitle">Newsroom: Statements & policy dispatches.</h1>
-          <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-3xl" data-i18n="newsSubhead">Filter by category or search headlines, then jump straight into the related plank or petition.</p>
-        </div>
-      </div>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-news-cat="all" class="news-pill px-4 py-2 rounded-xl text-xs font-semibold bg-civic-800 text-white" data-i18n="newsCatAll">All Releases</button>
-            <button type="button" data-news-cat="statements" class="news-pill px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="newsCatStatements">Statements</button>
-            <button type="button" data-news-cat="policy" class="news-pill px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="newsCatPolicy">Policy Briefs</button>
-            <button type="button" data-news-cat="caucus" class="news-pill px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="newsCatCaucus">Caucus</button>
-          </div>
-          <input type="search" id="news-search" placeholder="Search news..." class="px-4 py-2.5 rounded-xl border border-slatex-300 bg-white text-sm w-full sm:w-64" />
-        </div>
-        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- VIEW 6: EVENTS (Format Filters + Inline RSVP Drawer) -->
-    <section id="view-events" class="view-section hidden">
-      <div class="civic-grid border-b border-slatex-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="eventsTitle">Organize in your riding and online.</h1>
-          <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-3xl" data-i18n="eventsSubhead">Filter upcoming sessions by format, RSVP inline with a bilingual reminder, and connect each event to a plank.</p>
-        </div>
-      </div>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-        <div class="flex flex-wrap gap-2">
-          <button type="button" data-event-fmt="all" class="event-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-civic-800 text-white" data-i18n="eventFmtAll">All Formats</button>
-          <button type="button" data-event-fmt="virtual" class="event-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="eventFmtVirtual">Virtual</button>
-          <button type="button" data-event-fmt="eda" class="event-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="eventFmtEda">EDA / In-Person</button>
-          <button type="button" data-event-fmt="calls" class="event-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="eventFmtCalls">Call Parties</button>
-        </div>
-        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-
-        <div id="rsvp-drawer" class="hidden rounded-3xl bg-white border-2 border-civic-600 shadow-lg p-6 sm:p-8 max-w-3xl">
-          <div class="flex items-start justify-between gap-4 pb-4 border-b border-slatex-200">
-            <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-civic-700" id="rsvp-event-meta"></span>
-              <h2 class="text-xl sm:text-2xl font-bold text-slatex-950 mt-1" id="rsvp-event-heading"></h2>
-            </div>
-            <button type="button" id="close-rsvp-drawer" class="px-3.5 py-2 rounded-xl border border-slatex-300 text-xs font-semibold text-slatex-800 hover:bg-slatex-100" data-i18n="closeBriefBtn">Collapse Brief</button>
-          </div>
-          <form id="rsvp-form" class="mt-5 space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="rsvp-name" class="block text-sm font-semibold text-slatex-900" data-i18n="petNameLabel">Full Name</label>
-                <input type="text" id="rsvp-name" required placeholder="Samira Haddad" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
-              </div>
-              <div>
-                <label for="rsvp-postal" class="block text-sm font-semibold text-slatex-900" data-i18n="petPostalLabel">Postal Code</label>
-                <input type="text" id="rsvp-postal" maxlength="7" required placeholder="V8P 1A1" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 uppercase font-semibold text-sm" />
-              </div>
-            </div>
-            <div>
-              <label for="rsvp-email" class="block text-sm font-semibold text-slatex-900" data-i18n="petEmailLabel">Email for Receipt</label>
-              <input type="email" id="rsvp-email" required placeholder="samira@example.ca" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
-            </div>
-            <label class="flex items-center justify-between p-3.5 rounded-2xl border border-slatex-200 cursor-pointer text-sm text-slatex-800">
-              <span data-i18n="rsvpReminderLabel">Send EN/FR calendar & SMS reminder</span>
-              <input type="checkbox" id="rsvp-reminder" checked class="h-5 w-5 accent-civic-700" />
-            </label>
-            <div id="rsvp-feedback" class="hidden rounded-xl px-4 py-3 text-sm"></div>
-            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold text-sm" data-i18n="rsvpSubmitBtn">Confirm Inline RSVP</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 7: TAKE ACTION (Mirrored from greenparty.ca/en/take-action) -->
-    <section id="view-action" class="view-section hidden">
-      <div class="civic-grid border-b border-slatex-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-6">
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="actionTitle">Take Action</h1>
-            <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-2xl" data-i18n="actionSubhead">Vote with your wallet, step up as a candidate, volunteer locally, or sign our active petitions.</p>
-          </div>
-          <div class="lg:col-span-6 flex justify-center lg:justify-end">
-            <img src="https://cdn.greenparty.ca/wp-content/uploads/2025/01/Layer_1-1.svg" alt="Six people of diverse backgrounds in a collaborative protest, surrounding a green circle." class="w-full max-w-md h-auto" loading="lazy" onerror="this.style.display='none'" />
-          </div>
+          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-950">The Movement</h1>
+          <p class="text-base sm:text-lg text-slate-700 max-w-2xl mx-auto">
+            We are more than a political party—we are a movement powered by people like you, working together to build a better Canada for people and the planet.
+          </p>
         </div>
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-        <!-- Make A Difference / Donate Today -->
-        <div class="rounded-3xl bg-civic-50 border border-civic-200 p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-4">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slatex-950">Make A Difference — Donate Today</h2>
-            <p class="text-sm sm:text-base text-slatex-700">Vote with your wallet for bold climate action, social justice, and a fair economy where everyone thrives.</p>
-            <div class="flex flex-wrap gap-2.5 pt-2">
-              <button type="button" data-quick-amt="5" class="px-4 py-2.5 rounded-xl bg-white border border-civic-300 text-civic-900 font-semibold text-sm hover:bg-civic-100">$5</button>
-              <button type="button" data-quick-amt="15" class="px-4 py-2.5 rounded-xl bg-white border border-civic-300 text-civic-900 font-semibold text-sm hover:bg-civic-100">$15</button>
-              <button type="button" data-quick-amt="25" class="px-4 py-2.5 rounded-xl bg-white border border-civic-300 text-civic-900 font-semibold text-sm hover:bg-civic-100">$25</button>
-              <button type="button" data-quick-amt="50" class="px-4 py-2.5 rounded-xl bg-white border border-civic-300 text-civic-900 font-semibold text-sm hover:bg-civic-100">$50</button>
-              <button type="button" data-open-contrib class="px-5 py-2.5 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold text-sm">Donate Today</button>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 glass-pill rounded-3xl p-8 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center gap-3.5">
+                <img
+                  src="https://cdn.greenparty.ca/wp-content/uploads/2025/02/Untitled.png"
+                  alt="Archival portrait from Green Party grassroots beginnings"
+                  class="w-16 h-16 rounded-full object-cover grayscale border-2 border-white shadow-sm shrink-0"
+                  onerror="this.src='https://placehold.co/128x128/163b2f/ffffff?text=GPC'"
+                />
+                <span class="px-3 py-1 rounded-full bg-civic-100 text-civic-900 text-xs font-bold">40+ Years</span>
+              </div>
+              <h2 class="text-2xl font-bold text-slate-950">Grassroots Beginnings</h2>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Four decades ago, the Green movement took root in Canadian federal politics, sparking a revolution in leadership, democracy, and environmental stewardship.
+              </p>
             </div>
+            <a href="https://www.greenparty.ca/en/our-history" target="_blank" rel="noopener noreferrer" class="w-fit px-5 py-2.5 rounded-full bg-civic-800 text-white text-xs sm:text-sm font-semibold">
+              Our History ↗
+            </a>
           </div>
-          <div class="lg:col-span-5 flex justify-center">
-            <img src="https://cdn.greenparty.ca/wp-content/uploads/2025/01/ART-1.svg" alt="People of varied backgrounds holding up a green circle together." class="max-h-64 w-auto" loading="lazy" onerror="this.style.display='none'" />
+
+          <div class="lg:col-span-6 float-card rounded-3xl bg-gradient-to-br from-civic-900 via-civic-800 to-civic-950 text-white p-8 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <span class="inline-flex px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold uppercase tracking-wider text-civic-100">People-Powered</span>
+              <h2 class="text-2xl font-bold text-white">Meet Our Team</h2>
+              <p class="text-sm sm:text-base text-white/85">We’re fighting for a greener, fairer and more inclusive Canada.</p>
+            </div>
+            <a href="https://www.greenparty.ca/en/our-team" target="_blank" rel="noopener noreferrer" class="w-fit px-5 py-2.5 rounded-full bg-white text-civic-950 text-xs sm:text-sm font-semibold">
+              Our Team ↗
+            </a>
           </div>
         </div>
 
-        <!-- Become A Candidate & Get Involved Split -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="rounded-3xl bg-white border border-slatex-200 p-7 flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <img src="https://cdn.greenparty.ca/wp-content/uploads/2025/01/Layer_1-2.svg" alt="" class="h-28 w-auto" loading="lazy" onerror="this.style.display='none'" />
-              <h2 class="text-2xl font-bold text-slatex-950">Become A Candidate</h2>
-              <p class="text-sm text-slatex-600">Step up for your community, inspire a greener future, and help create a Parliament that truly reflects our diversity.</p>
-            </div>
-            <a href="https://www.greenparty.ca/en/become-a-candidate" target="_blank" rel="noopener noreferrer" class="w-fit px-5 py-2.5 rounded-xl bg-civic-800 hover:bg-civic-900 text-white font-semibold text-sm">Apply Now ↗</a>
+        <div class="glass-pill rounded-3xl p-7 sm:p-10 space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-950">Our Values</h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-600">Green Parties around the world share six common values and our policies are based on these fundamental principles.</p>
           </div>
-          <div class="rounded-3xl bg-white border border-slatex-200 p-7 flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <img src="https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1-2.svg" alt="" class="h-28 w-auto" loading="lazy" onerror="this.style.display='none'" />
-              <h2 class="text-2xl font-bold text-slatex-950">Get Involved — Volunteer Today</h2>
-              <p class="text-sm text-slatex-600">When we come together, there is nothing we can’t achieve. Get involved in your local Green association.</p>
-            </div>
-            <button type="button" data-route="volunteer" class="w-fit px-5 py-2.5 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold text-sm">Volunteer Today →</button>
-          </div>
+          <div id="movement-filter-bar" class="flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Filter movement pillars"></div>
+          <div id="movement-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
 
-        <!-- Sign Our Petitions -->
-        <div class="space-y-5">
-          <h2 class="text-2xl sm:text-3xl font-bold text-slatex-950 text-center">Sign Our Petitions</h2>
-          <div id="actions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-        </div>
-        <div id="petition-drawer" class="hidden rounded-3xl bg-white border-2 border-civic-600 shadow-lg p-6 sm:p-8 max-w-3xl mx-auto">
-          <div class="flex items-start justify-between gap-4 pb-4 border-b border-slatex-200">
-            <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-civic-700" id="pet-target-label"></span>
-              <h2 class="text-xl sm:text-2xl font-bold text-slatex-950 mt-1" id="pet-heading"></h2>
-            </div>
-            <button type="button" id="close-petition-drawer" class="px-3.5 py-2 rounded-xl border border-slatex-300 text-xs font-semibold text-slatex-800 hover:bg-slatex-100" data-i18n="closeBriefBtn">Collapse Brief</button>
+        <!-- Movement Donate Strip -->
+        <div class="glass-pill rounded-3xl p-7 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+          <div class="space-y-1">
+            <h3 class="text-xl font-bold text-slate-950">Make A Difference — Donate Today</h3>
+            <p class="text-sm text-slate-600">Vote with your wallet for bold climate action, social justice, and a fair economy.</p>
           </div>
-          <form id="petition-form" class="mt-5 space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="pet-name" class="block text-sm font-semibold text-slatex-900" data-i18n="petNameLabel">Full Name</label>
-                <input type="text" id="pet-name" required placeholder="Jordan Patel" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
-              </div>
-              <div>
-                <label for="pet-postal" class="block text-sm font-semibold text-slatex-900" data-i18n="petPostalLabel">Postal Code</label>
-                <input type="text" id="pet-postal" maxlength="7" required placeholder="V8P 1A1" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 uppercase font-semibold text-sm" />
-              </div>
-            </div>
-            <div>
-              <label for="pet-email" class="block text-sm font-semibold text-slatex-900" data-i18n="petEmailLabel">Email for Receipt</label>
-              <input type="email" id="pet-email" required placeholder="jordan@example.ca" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
-            </div>
-            <div id="petition-feedback" class="hidden rounded-xl px-4 py-3 text-sm"></div>
-            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold text-sm" data-i18n="petSubmitBtn">Sign 60-Second Brief</button>
-          </form>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-open-contrib class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-900 hover:border-civic-700">$5</button>
+            <button type="button" data-open-contrib class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-900 hover:border-civic-700">$15</button>
+            <button type="button" data-open-contrib class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-900 hover:border-civic-700">$25</button>
+            <button type="button" data-open-contrib class="px-4 py-2 rounded-xl bg-civic-800 hover:bg-civic-900 text-white text-xs font-semibold">Donate Today</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 8: VOLUNTEER -->
-    <section id="view-volunteer" class="view-section hidden">
-      <div class="civic-grid border-b border-slatex-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="volTitle">Volunteer: Organizing doesn’t wait for the writ.</h1>
-          <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-3xl" data-i18n="volSubhead">Check your riding EDA status first, then complete a two-step sign-up with granular consent.</p>
+    <!-- VIEW 5: DASHBOARD -->
+    <section id="view-dashboard" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950">Live Organizing Dashboard</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div class="glass-pill rounded-2xl p-6">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Total Signatures</div>
+            <div id="dash-signatures" class="text-3xl font-extrabold text-civic-800 mt-1">18,420</div>
+          </div>
+          <div class="glass-pill rounded-2xl p-6">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Event RSVPs</div>
+            <div id="dash-rsvps" class="text-3xl font-extrabold text-civic-800 mt-1">0</div>
+          </div>
+          <div class="glass-pill rounded-2xl p-6">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Saved Riding</div>
+            <div id="dash-riding" class="text-lg font-bold text-slate-900 mt-2">Not set yet</div>
+          </div>
         </div>
       </div>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="bg-white rounded-3xl border border-slatex-200 p-6 sm:p-8 max-w-3xl space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="sm:col-span-2">
-              <label for="vol-postal" class="block text-sm font-semibold text-slatex-900" data-i18n="petPostalLabel">Postal Code</label>
-              <input type="text" id="vol-postal" maxlength="7" placeholder="V8P 1A1" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 uppercase font-semibold text-sm" />
-            </div>
-            <div class="flex items-end">
-              <button type="button" id="vol-lookup-btn" class="w-full py-3 px-4 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold text-sm" data-i18n="volLookupBtn">Check EDA</button>
-            </div>
-          </div>
-          <div id="vol-eda-result" class="hidden rounded-2xl bg-civic-50 border border-civic-200 p-4 text-sm text-civic-950"></div>
-          <form id="vol-form" class="space-y-4 pt-2 border-t border-slatex-100">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input type="text" id="vol-name" required placeholder="Alex Mercer" class="px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
-              <input type="email" id="vol-email" required placeholder="alex@example.ca" class="px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
-            </div>
-            <label class="flex items-center justify-between p-3.5 rounded-2xl border border-slatex-200 text-sm text-slatex-800">
-              <span data-i18n="volConsentCoord">Volunteer coordination emails (required for onboarding)</span>
-              <input type="checkbox" id="vol-consent-coord" checked class="h-5 w-5 accent-civic-700" />
-            </label>
-            <div id="vol-feedback" class="hidden rounded-xl px-4 py-3 text-sm"></div>
-            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-civic-900 hover:bg-civic-800 text-white font-semibold text-sm" data-i18n="volSubmitBtn">Complete Volunteer Sign-Up</button>
-          </form>
+    </section>
+
+    <!-- VIEW 6: NEWSROOM -->
+    <section id="view-news" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950">News and Press Releases</h2>
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: EVENTS -->
+    <section id="view-events" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-950">Events &amp; Town Halls</h2>
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- FLOATING MID-SIZED PRE-FOOTER SIGN-UP CARD -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="float-card rounded-3xl bg-gradient-to-r from-civic-950 via-civic-900 to-civic-800 text-white px-6 py-6 sm:px-8 sm:py-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-1 max-w-md">
+          <div class="text-[11px] font-semibold uppercase tracking-widest text-civic-100">Stay Updated · EN/FR</div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Sign up for riding &amp; platform updates</h2>
+          <p class="text-xs sm:text-sm text-white/80">Get concise policy dispatches, town-hall invites, and action alerts—no clutter.</p>
         </div>
+        <form id="prefooter-signup-form" class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+          <input type="email" required placeholder="Email Address" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 text-sm w-full sm:w-52 focus:outline-none" />
+          <input type="text" maxlength="7" placeholder="Postal Code" class="px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-sm uppercase w-full sm:w-28 focus:outline-none" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-civic-500 hover:bg-civic-600 text-white text-sm font-semibold shrink-0 transition-colors">
+            Sign Up
+          </button>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- Quick Sign-Up Section Before Footer -->
-  <section class="mt-14 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="float-card rounded-2xl bg-civic-950/95 border border-white/15 text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-      <div class="max-w-md">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-civic-100" data-i18n="signupKicker">● Green Party · EN/FR</div>
-        <h2 class="text-lg sm:text-xl font-bold mt-0.5 leading-snug" data-i18n="signupTitle">Do you share the same values?</h2>
-        <p class="text-xs text-white/80 mt-1" data-i18n="signupSubhead">When we come together, there is nothing we can’t achieve. Join the movement.</p>
-      </div>
-      <form id="footer-signup-form" class="w-full lg:w-auto flex flex-col sm:flex-row gap-2.5">
-        <input type="email" id="footer-signup-email" required placeholder="Email Address" class="px-3.5 py-2.5 rounded-xl bg-white text-slatex-900 text-xs sm:text-sm w-full sm:w-52 focus:outline-none focus:ring-2 focus:ring-civic-500" />
-        <input type="text" id="footer-signup-postal" maxlength="7" placeholder="Postal Code" class="px-3.5 py-2.5 rounded-xl bg-white text-slatex-900 text-xs sm:text-sm uppercase font-semibold w-full sm:w-28 focus:outline-none focus:ring-2 focus:ring-civic-500" />
-        <button type="submit" class="px-5 py-2.5 rounded-xl bg-civic-500 hover:bg-civic-600 text-white font-semibold text-xs sm:text-sm transition-colors shrink-0" data-i18n="signupBtn">Support This</button>
-      </form>
-    </div>
-    <div id="footer-signup-feedback" class="hidden mt-3 rounded-xl bg-civic-50 border border-civic-200 px-4 py-3 text-sm text-civic-950"></div>
-  </section>
-
-  <!-- Minimal Bottom Footer -->
-  <footer class="mt-12 border-t border-white/70 bg-white/80 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
-        <!-- Brand & Land Acknowledgment -->
-        <div class="lg:col-span-5 space-y-3">
-          <div class="flex items-center gap-2.5">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-civic-800 text-white shadow-xs">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3C7.5 7.2 5 11.2 5 14.5a7 7 0 0014 0C19 11.2 16.5 7.2 12 3z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v11M12 15l3.5-3.5M12 13l-3-3" />
-              </svg>
-            </span>
-            <div>
-              <div class="text-sm font-bold text-slatex-950" data-i18n="brandName">Civic Green Party</div>
-              <div class="text-[11px] text-slatex-500">PO Box 997, Station B, Ottawa, ON K1P 5R1</div>
-            </div>
-          </div>
-          <p class="text-xs text-slatex-600 leading-relaxed" data-i18n="landAck">
-            The Green Party of Canada is located within the shared, unceded, ancestral territories of the First Nations, Inuit and Métis peoples.
-          </p>
+  <!-- FOOTER with centered stacked authorization, www, and copyright -->
+  <footer class="border-t border-slate-200/80 bg-white/80 backdrop-blur-sm mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+        <div class="space-y-2.5">
+          <h3 class="font-bold text-slate-950">Platform</h3>
+          <button type="button" data-route="home" class="block text-slate-600 hover:text-civic-800">Home</button>
+          <button type="button" data-route="plan" class="block text-slate-600 hover:text-civic-800">Our Plan</button>
+          <button type="button" data-route="movement" class="block text-slate-600 hover:text-civic-800">The Movement</button>
         </div>
-
-        <!-- Platform Links -->
-        <div class="lg:col-span-2 space-y-2.5 text-xs">
-          <div class="font-bold uppercase tracking-wider text-civic-800" data-i18n="routePlan">Our Plan</div>
-          <ul class="space-y-1.5 text-slatex-600 font-medium">
-            <li><button type="button" data-route="home" class="hover:text-civic-800 transition-colors" data-i18n="routeHome">Home</button></li>
-            <li><button type="button" data-route="plan" class="hover:text-civic-800 transition-colors" data-i18n="routePlan">Our Plan</button></li>
-            <li><button type="button" data-route="movement" class="hover:text-civic-800 transition-colors" data-i18n="routeMovement">The Movement</button></li>
-            <li><button type="button" data-route="news" class="hover:text-civic-800 transition-colors" data-i18n="routeNews">News</button></li>
-            <li><button type="button" data-route="events" class="hover:text-civic-800 transition-colors" data-i18n="routeEvents">Events</button></li>
-          </ul>
+        <div class="space-y-2.5">
+          <h3 class="font-bold text-slate-950">Take Action</h3>
+          <button type="button" data-route="action" class="block text-slate-600 hover:text-civic-800">Petitions</button>
+          <button type="button" data-open-riding class="block text-slate-600 hover:text-civic-800">Find Your Riding</button>
+          <button type="button" data-open-contrib class="block text-slate-600 hover:text-civic-800">Donate</button>
         </div>
-
-        <!-- Take Action Links -->
-        <div class="lg:col-span-2 space-y-2.5 text-xs">
-          <div class="font-bold uppercase tracking-wider text-civic-800" data-i18n="routeAction">Take Action</div>
-          <ul class="space-y-1.5 text-slatex-600 font-medium">
-            <li><button type="button" data-open-contrib class="hover:text-civic-800 transition-colors" data-i18n="donateBtn">Donate</button></li>
-            <li><button type="button" data-route="action" class="hover:text-civic-800 transition-colors" data-i18n="actionPetitions">Sign Our Petitions</button></li>
-            <li><button type="button" data-route="volunteer" class="hover:text-civic-800 transition-colors" data-i18n="routeVolunteer">Volunteer</button></li>
-            <li><button type="button" data-open-riding class="hover:text-civic-800 transition-colors" data-i18n="lookupRidingBtn">Find Your Riding</button></li>
-          </ul>
+        <div class="space-y-2.5">
+          <h3 class="font-bold text-slate-950">Updates</h3>
+          <button type="button" data-route="news" class="block text-slate-600 hover:text-civic-800">News &amp; Releases</button>
+          <button type="button" data-route="events" class="block text-slate-600 hover:text-civic-800">Events</button>
+          <button type="button" data-route="dashboard" class="block text-slate-600 hover:text-civic-800">Dashboard</button>
         </div>
-
-        <!-- Connect & Quick Controls -->
-        <div class="lg:col-span-3 space-y-3 text-xs">
-          <div class="font-bold uppercase tracking-wider text-civic-800" data-i18n="navConnect">Let's Connect</div>
-          <ul class="space-y-1.5 text-slatex-600 font-medium">
-            <li><a href="https://www.greenparty.ca/en/membership" target="_blank" rel="noopener noreferrer" class="hover:text-civic-800 transition-colors" data-i18n="connectMembership">Membership and Donation Check</a></li>
-            <li><a href="https://www.greenparty.ca/en/jobs" target="_blank" rel="noopener noreferrer" class="hover:text-civic-800 transition-colors" data-i18n="connectCareers">Careers</a></li>
-            <li><a href="https://www.greenparty.ca/en/contact" target="_blank" rel="noopener noreferrer" class="hover:text-civic-800 transition-colors" data-i18n="connectContact">Contact Us</a></li>
-          </ul>
-          <div class="pt-1 flex items-center gap-2">
-            <button type="button" data-open-contrib class="px-3.5 py-2 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold transition-colors" data-i18n="donateBtn">Donate</button>
-            <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="px-3 py-2 rounded-xl glass-pill text-slatex-800 font-semibold hover:bg-white transition-colors">↑ Top</button>
-          </div>
+        <div class="space-y-2.5">
+          <h3 class="font-bold text-slate-950">Quick Controls</h3>
+          <button type="button" id="scroll-top-btn" class="block text-slate-600 hover:text-civic-800">↑ Back to Top</button>
         </div>
       </div>
 
-      <div class="pt-6 border-t border-slatex-200/80 flex flex-col items-center text-center gap-1 text-xs text-slatex-500">
-        <p data-i18n="footerLegal">Authorized by the Green Party of Canada Fund, Chief Agent for the Green Party of Canada.</p>
-        <a href="https://www.greenparty.ca" target="_blank" rel="noopener noreferrer" class="font-semibold text-civic-800 hover:underline">www.greenparty.ca</a>
-        <p data-i18n="footerCopyright">© 2026 Green Party of Canada</p>
+      <div class="border-t border-slate-200 pt-6 text-center text-xs text-slate-600 space-y-1">
+        <div>Authorized by the Chief Agent · Interactive prototype (not an official Elections Canada filing).</div>
+        <div class="font-semibold text-civic-900">www.greenparty.ca</div>
+        <div>© 2026 Civic Green Party Prototype</div>
       </div>
     </div>
   </footer>
 
-  <!-- CiviCRM-Style Contribution Modal -->
-  <div id="contrib-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="contrib-title">
-    <div id="contrib-backdrop" class="fixed inset-0 bg-slatex-900/60"></div>
-    <div class="relative z-10 w-full max-w-lg rounded-3xl bg-white border border-slatex-200 shadow-2xl p-6 sm:p-8 space-y-5">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-civic-700">CiviCRM Contribution Prototype</span>
-          <h2 id="contrib-title" class="text-xl sm:text-2xl font-bold text-slatex-950 mt-1" data-i18n="contribHeading">Pitch In With Tax-Credit Relief</h2>
-        </div>
-        <button type="button" id="close-contrib-modal" aria-label="Close" class="w-10 h-10 rounded-xl text-slatex-600 hover:bg-slatex-100 inline-flex items-center justify-center">✕</button>
+  <!-- Riding Lookup Modal -->
+  <div id="riding-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-3xl bg-white p-6 sm:p-7 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-bold text-slate-950">Find Your Riding</h3>
+        <button type="button" id="close-riding-modal" class="w-9 h-9 rounded-xl hover:bg-slate-100">✕</button>
       </div>
-      <div class="grid grid-cols-2 gap-2 bg-slatex-100 p-1 rounded-2xl">
-        <button type="button" id="freq-monthly" class="py-2 rounded-xl text-xs font-semibold bg-white text-civic-950 shadow-xs" data-i18n="freqMonthly">Monthly</button>
-        <button type="button" id="freq-once" class="py-2 rounded-xl text-xs font-semibold text-slatex-600" data-i18n="freqOnce">One-Time</button>
-      </div>
-      <div id="amount-pills" class="grid grid-cols-4 gap-2">
-        <button type="button" data-amt="25" class="amt-btn py-2.5 rounded-xl border border-slatex-300 text-sm font-semibold">$25</button>
-        <button type="button" data-amt="50" class="amt-btn py-2.5 rounded-xl border border-civic-700 bg-civic-50 text-civic-900 text-sm font-semibold">$50</button>
-        <button type="button" data-amt="100" class="amt-btn py-2.5 rounded-xl border border-slatex-300 text-sm font-semibold">$100</button>
-        <button type="button" data-amt="250" class="amt-btn py-2.5 rounded-xl border border-slatex-300 text-sm font-semibold">$250</button>
-      </div>
-      <div id="tax-preview" class="rounded-2xl bg-civic-50 border border-civic-200 p-4 text-xs sm:text-sm text-civic-950"></div>
-      <form id="contrib-form" class="space-y-3">
-        <input type="text" id="donor-name" required placeholder="Full legal name (Elections Canada)" class="w-full px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
-        <label class="flex items-start gap-3 text-xs text-slatex-700">
-          <input type="checkbox" id="donor-eligible" required class="mt-0.5 h-4 w-4 accent-civic-700" />
-          <span data-i18n="eligibleLabel">I am a Canadian citizen or permanent resident contributing from personal funds.</span>
-        </label>
-        <div id="contrib-feedback" class="hidden rounded-xl px-4 py-3 text-sm"></div>
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold text-sm" data-i18n="contribSubmitBtn">Continue Contribution</button>
+      <form id="riding-lookup-form" class="flex gap-2">
+        <input id="riding-postal-input" type="text" maxlength="7" placeholder="V8P 1A1" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 uppercase font-semibold text-sm" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-civic-800 text-white text-sm font-semibold">Look Up</button>
       </form>
+      <div id="riding-lookup-output" class="hidden rounded-2xl bg-civic-50 border border-civic-200 p-4 text-sm text-slate-800"></div>
     </div>
   </div>
 
-  <!-- Postal-Code Riding Lookup Modal -->
-  <div id="riding-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="riding-title">
-    <div id="riding-backdrop" class="fixed inset-0 bg-slatex-900/60"></div>
-    <div class="relative z-10 w-full max-w-md rounded-3xl bg-white border border-slatex-200 shadow-2xl p-6 sm:p-8 space-y-4">
-      <div class="flex items-start justify-between gap-4">
-        <h2 id="riding-title" class="text-xl font-bold text-slatex-950" data-i18n="lookupRidingBtn">Find Your Riding</h2>
-        <button type="button" id="close-riding-modal" aria-label="Close" class="w-10 h-10 rounded-xl text-slatex-600 hover:bg-slatex-100 inline-flex items-center justify-center">✕</button>
+  <!-- Contribution Modal -->
+  <div id="contrib-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-3xl bg-white p-6 sm:p-7 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-bold text-slate-950">Pitch In / Donate</h3>
+        <button type="button" id="close-contrib-modal" class="w-9 h-9 rounded-xl hover:bg-slate-100">✕</button>
       </div>
-      <form id="riding-form" class="flex gap-2">
-        <input type="text" id="riding-postal" maxlength="7" placeholder="V8P 1A1" class="flex-1 px-4 py-3 rounded-xl border border-slatex-300 uppercase font-semibold text-sm" />
-        <button type="submit" class="px-5 py-3 rounded-xl bg-civic-700 text-white font-semibold text-sm" data-i18n="lookupBtn">Look Up</button>
-      </form>
-      <div id="riding-output" class="hidden rounded-2xl bg-civic-50 border border-civic-200 p-4 text-sm text-civic-950"></div>
+      <div class="grid grid-cols-4 gap-2">
+        <button type="button" data-amt="5" class="amt-btn py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 hover:border-civic-700">$5</button>
+        <button type="button" data-amt="15" class="amt-btn py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 hover:border-civic-700">$15</button>
+        <button type="button" data-amt="25" class="amt-btn py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 hover:border-civic-700">$25</button>
+        <button type="button" data-amt="50" class="amt-btn py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 hover:border-civic-700">$50</button>
+      </div>
+      <button type="button" id="confirm-contrib-btn" class="w-full py-3 rounded-xl bg-civic-800 hover:bg-civic-900 text-white text-sm font-semibold">
+        Pledge $25 (Prototype)
+      </button>
     </div>
   </div>
 
   <script>
     (function () {
-      const PLANKS = [
-        {
-          id: 'housing',
-          pillar: 'housing',
-          url: 'https://www.greenparty.ca/en/our-plans/affordable-housing',
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Livello_11.svg',
-          tag: { en: 'Our Plan', fr: 'Notre plan' },
-          title: { en: 'Affordable Housing', fr: 'Logement abordable' },
-          summary: {
-            en: 'We will make the largest investment in public housing since the 1970s, and clamp down on big investors driving up prices.',
-            fr: 'Nous ferons le plus grand investissement en logement public depuis les années 1970 et freinerons les grands investisseurs.'
-          },
-          brief: {
-            kicker: { en: 'Policy Brief · /en/our-plans/affordable-housing', fr: 'Note · /fr/nos-plans/logement-abordable' },
-            audiences: [
-              { role: { en: 'Renters', fr: 'Locataires' }, desc: { en: 'Tie federal housing transfers to rent-stabilization benchmarks.', fr: 'Lier les transferts fédéraux à la stabilisation des loyers.' } },
-              { role: { en: 'Co-ops & Non-Profits', fr: 'Coopératives et OBNL' }, desc: { en: 'Low-cost acquisition financing and multi-decade affordability locks.', fr: 'Financement d’acquisition à faible coût et verrouillage durable.' } },
-              { role: { en: 'First-Time Buyers', fr: 'Premiers acheteurs' }, desc: { en: 'Curb speculative flipping while expanding entry-level supply.', fr: 'Freiner la spéculation tout en élargissant l’offre.' } },
-            ],
-            jurisdiction: [
-              { en: 'Federal: CMHC co-op financing, surplus federal land transfers, GST/HST alignment.', fr: 'Fédéral : financement SCHL, terrains fédéraux et alignement TPS/TVH.' },
-              { en: 'Provincial/Municipal: zoning reform, tenancy enforcement, inclusionary bylaws.', fr: 'Provincial/Municipal : zonage, application des baux et règlements.' },
-            ],
-            guardrails: [
-              { en: 'Public land transfers require permanent non-market covenants.', fr: 'Les cessions foncières exigent des servitudes hors marché durables.' },
-              { en: 'Funded via fair-taxation offsets and speculative-vacancy rules.', fr: 'Financé par des mesures fiscales équitables et règles sur l’inoccupation.' },
-            ],
-          },
-        },
-        {
-          id: 'grid',
-          pillar: 'climate',
-          url: 'https://www.greenparty.ca/en/our-plans/climate-action',
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1-3.svg',
-          tag: { en: 'Our Plan', fr: 'Notre plan' },
-          title: { en: 'Climate Action', fr: 'Action climatique' },
-          summary: {
-            en: 'We will protect our kids and communities by cutting fossil fuel pollution and making Canada a world leader in clean energy.',
-            fr: 'Nous protégerons nos enfants et nos communautés en réduisant la pollution fossile et en bâtissant l’énergie propre.'
-          },
-          brief: {
-            kicker: { en: 'Policy Brief · /en/our-plans/climate-action', fr: 'Note · /fr/nos-plans/action-climatique' },
-            audiences: [
-              { role: { en: 'Households', fr: 'Ménages' }, desc: { en: 'Point-of-sale heat-pump rebates and winter peak-rate relief.', fr: 'Remises thermopompes au point de vente et allègement hivernal.' } },
-              { role: { en: 'Utilities & Grid', fr: 'Réseaux et services' }, desc: { en: 'Co-financed east-west tie lines to balance hydro, wind, and solar.', fr: 'Lignes est-ouest cofinancées pour équilibrer hydro, éolien et solaire.' } },
-              { role: { en: 'Workers & Trades', fr: 'Métiers et main-d’œuvre' }, desc: { en: 'Apprenticeship pathways and domestic manufacturing procurement.', fr: 'Parcours d’apprentissage et achats industriels locaux.' } },
-            ],
-            jurisdiction: [
-              { en: 'Federal: clean electricity standards, transmission co-financing, industrial guardrails.', fr: 'Fédéral : normes d’électricité propre, cofinancement et garde-fous.' },
-              { en: 'Provincial/Municipal: utility rate design, permitting, building codes.', fr: 'Provincial/Municipal : tarification, permis et codes du bâtiment.' },
-            ],
-            guardrails: [
-              { en: 'Reallocate fossil-fuel subsidies toward grid reliability and retrofits.', fr: 'Réorienter les subventions fossiles vers le réseau et la rénovation.' },
-              { en: 'Quarterly public reporting on emissions per megawatt-hour.', fr: 'Rapports publics trimestriels sur l’intensité carbone.' },
-            ],
-          },
-        },
-        {
-          id: 'taxation',
-          pillar: 'tax',
-          url: 'https://www.greenparty.ca/en/our-plans/fair-taxation',
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Fair-Taxation.svg',
-          tag: { en: 'Our Plan', fr: 'Notre plan' },
-          title: { en: 'Fair Taxation', fr: 'Fiscalité équitable' },
-          summary: {
-            en: 'We will close unfair tax loopholes and take action to ensure the ultra-rich and big corporations pay their fair share.',
-            fr: 'Nous fermerons les échappatoires fiscales injustes pour que les ultra-riches et grandes entreprises paient leur juste part.'
-          },
-          brief: {
-            kicker: { en: 'Policy Brief · /en/our-plans/fair-taxation', fr: 'Note · /fr/nos-plans/fiscalite-equitable' },
-            audiences: [
-              { role: { en: 'Working Families', fr: 'Familles' }, desc: { en: 'Targeted GST/HST rebates and simplified filing for low-income earners.', fr: 'Remises TPS/TVH ciblées et déclaration simplifiée.' } },
-              { role: { en: 'Small Business', fr: 'PME' }, desc: { en: 'Predictable rates paired with stronger competition enforcement.', fr: 'Taux prévisibles et concurrence renforcée.' } },
-              { role: { en: 'Public Budgets', fr: 'Finances publiques' }, desc: { en: 'Minimum corporate tax and beneficial-ownership transparency.', fr: 'Impôt minimum des sociétés et transparence des bénéficiaires.' } },
-            ],
-            jurisdiction: [
-              { en: 'Federal: income brackets, corporate minimum tax, CRA cross-border enforcement.', fr: 'Fédéral : tranches d’imposition, impôt minimum et contrôles ARC.' },
-              { en: 'Provincial: harmonized tax-collection agreements where applicable.', fr: 'Provincial : ententes fiscales harmonisées au besoin.' },
-            ],
-            guardrails: [
-              { en: 'Dedicated revenue-to-pillar accounting published before votes.', fr: 'Comptabilité dédiée par pilier publiée avant les votes.' },
-              { en: 'Protects retirement savings and primary-residence exemptions.', fr: 'Préserve l’épargne-retraite et l’exemption de résidence principale.' },
-            ],
-          },
-        },
-        {
-          id: 'peace',
-          pillar: 'tax',
-          url: 'https://www.greenparty.ca/en/our-plans/peace-security',
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1.svg',
-          tag: { en: 'Our Plan', fr: 'Notre plan' },
-          title: { en: 'Peace & Security', fr: 'Paix et sécurité' },
-          summary: {
-            en: "We will protect Canadians from today's threats, strengthen our self-reliance, and continue to work for global peace.",
-            fr: 'Nous protégerons les Canadien·nes face aux menaces actuelles et travaillerons pour la paix mondiale.'
-          }
-        },
-        {
-          id: 'health',
-          pillar: 'housing',
-          url: 'https://www.greenparty.ca/en/our-plans/health-care',
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Layer_12.svg',
-          tag: { en: 'Our Plan', fr: 'Notre plan' },
-          title: { en: 'More Health Care', fr: 'Plus de soins de santé' },
-          summary: {
-            en: 'We will strengthen universal health care and expand coverage to include medicines, mental health, and more dental care.',
-            fr: 'Nous renforcerons la santé universelle en élargissant la couverture aux médicaments, à la santé mentale et aux soins dentaires.'
-          }
-        },
-        {
-          id: 'economy',
-          pillar: 'climate',
-          url: 'https://www.greenparty.ca/en/our-plans/green-economy',
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Layer_13.svg',
-          tag: { en: 'Our Plan', fr: 'Notre plan' },
-          title: { en: 'Green Economy', fr: 'Économie verte' },
-          summary: {
-            en: 'We will invest deeply in Canadian innovation, create good jobs in clean industries, and make sure no worker is left behind.',
-            fr: 'Nous investirons dans l’innovation canadienne et les emplois propres sans laisser personne de côté.'
-          }
-        },
-        {
-          id: 'democracy',
-          pillar: 'tax',
-          url: 'https://www.greenparty.ca/en/our-plans/strong-democracy',
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/whne-to-vote.svg',
-          tag: { en: 'Our Plan', fr: 'Notre plan' },
-          title: { en: 'Strong Democracy', fr: 'Démocratie forte' },
-          summary: {
-            en: 'We will rebuild trust in government, and strengthen democracy by updating our voting system so every vote counts.',
-            fr: 'Nous rétablirons la confiance et réformerons le mode de scrutin afin que chaque vote compte.'
-          }
-        },
-        {
-          id: 'caring',
-          pillar: 'housing',
-          url: 'https://www.greenparty.ca/en/our-plans/caring-for-canadians',
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Layer_1.svg',
-          tag: { en: 'Our Plan', fr: 'Notre plan' },
-          title: { en: 'Caring for Canadians', fr: 'Prendre soin des gens' },
-          summary: {
-            en: 'We will create better support for Canadians at every stage of life, because we know caring for each other makes us stronger.',
-            fr: 'Nous créerons de meilleurs soutiens à chaque étape de la vie.'
-          }
-        },
-        {
-          id: 'hate',
-          pillar: 'tax',
-          url: 'https://www.greenparty.ca/en/our-plans/stop-the-hate',
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1-2.svg',
-          tag: { en: 'Our Plan', fr: 'Notre plan' },
-          title: { en: 'Stop The Hate', fr: 'Stopper la haine' },
-          summary: {
-            en: 'We will fight all forms of hate and discrimination to make Canada a safer and more welcoming place for everyone.',
-            fr: 'Nous combattrons toute forme de haine et de discrimination.'
-          }
-        },
-        {
-          id: 'emergency',
-          pillar: 'climate',
-          url: 'https://www.greenparty.ca/en/our-plans/emergency-preparedness',
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Layer_1-1.svg',
-          tag: { en: 'Our Plan', fr: 'Notre plan' },
-          title: { en: 'Emergency Preparedness', fr: 'Préparation aux urgences' },
-          summary: {
-            en: 'We will prepare for climate disasters, pandemics, and other crises before they happen, not just react after they strike.',
-            fr: 'Nous nous préparerons aux catastrophes climatiques et aux crises avant qu’elles ne surviennent.'
-          }
-        },
-        {
-          id: 'disability',
-          pillar: 'housing',
-          url: 'https://www.greenparty.ca/en/our-plans/disability-justice',
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Layer_1-2.svg',
-          tag: { en: 'Our Plan', fr: 'Notre plan' },
-          title: { en: 'Disability Justice', fr: 'Justice pour les personnes handicapées' },
-          summary: {
-            en: 'We will ensure financial security for people with disabilities, and break down barriers to participation in all parts of life.',
-            fr: 'Nous assurerons la sécurité financière et l’élimination des obstacles.'
-          }
-        },
-        {
-          id: 'indigenous',
-          pillar: 'tax',
-          url: 'https://www.greenparty.ca/en/our-plans/indigenous-reconciliation',
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Layer_1-3.svg',
-          tag: { en: 'Our Plan', fr: 'Notre plan' },
-          title: { en: 'Indigenous Reconciliation', fr: 'Réconciliation autochtone' },
-          summary: {
-            en: 'We will respect Indigenous rights, support Indigenous sovereignty, and act on the Calls to Action and the Calls for Justice.',
-            fr: 'Nous respecterons les droits et la souveraineté autochtones et agirons sur les appels à l’action et à la justice.'
-          }
-        },
-      ];
+      const state = {
+        lang: 'en',
+        route: 'home',
+        pledgeAmount: 25,
+        riding: null,
+        signed: new Set(),
+        rsvps: new Set(),
+      };
 
-      const MOVEMENT_PILLARS = [
-        { title: { en: 'Ecological Wisdom', fr: 'Sagesse écologique' }, proof: { en: 'East-west grid corridors & retrofit parity', fr: 'Corridors est-ouest et rénovations' }, route: 'plan' },
-        { title: { en: 'Participatory Democracy', fr: 'Démocratie participative' }, proof: { en: 'Riding-level EDA hubs & open policy briefs', fr: 'Hubs ADC locaux et notes ouvertes' }, route: 'volunteer' },
-        { title: { en: 'Social Justice', fr: 'Justice sociale' }, proof: { en: 'Non-market co-ops & renter protections', fr: 'Coopératives et protection des locataires' }, route: 'action' },
+      const PETITIONS = [
+        { id: 'housing-bill', title: 'National Co-op & Non-Market Housing Act', signatures: 8410 },
+        { id: 'clean-grid', title: 'East-West Clean Grid Corridor Charter', signatures: 6120 },
+        { id: 'fair-tax', title: 'Close Offshore Tax Loopholes Now', signatures: 3890 },
       ];
 
       const NEWS_ITEMS = [
         {
-          id: 'n1',
-          cat: 'statements',
-          date: 'Dec 16, 2026',
-          location: 'Ottawa',
-          title: { en: 'Greens denounce Senate passage of Bill C-39', fr: 'Les Verts dénoncent l’adoption du projet de loi C-39 au Sénat' },
-          url: 'https://www.greenparty.ca/en/news/greens-denounce-senate-passage-of-bill-c-39',
-          briefId: 'grid'
+          date: 'Dec 2026',
+          location: 'Ottawa, ON',
+          title: 'Federal Housing & Renter Shield Briefing Released',
+          summary: 'Costed federal options for expanding non-market housing and stabilizing rents.',
+          url: 'https://www.greenparty.ca/en/our-plan',
         },
         {
-          id: 'n2',
-          cat: 'policy',
-          date: 'Dec 3, 2026',
-          location: 'Ottawa',
-          title: { en: 'Carney’s climate video is a distraction from Bill C-39, says Greens', fr: 'La vidéo climatique de Carney détourne l’attention du projet de loi C-39' },
-          url: 'https://www.greenparty.ca/en/news/carneys-climate-video-is-a-distraction-from-bill-c-39-says-greens',
-          briefId: 'grid'
+          date: 'Nov 2026',
+          location: 'Saanich, BC',
+          title: 'Off-Cycle EDA Mobilization & Town Hall Series',
+          summary: 'Local chapters coordinate winter utility-relief clinics and volunteer shifts.',
+          url: 'https://www.greenparty.ca/en/events',
         },
-        {
-          id: 'n3',
-          cat: 'caucus',
-          date: 'Nov 27, 2026',
-          location: 'Ottawa',
-          title: { en: 'Supreme Court ruling underscores the vulnerability of Charter rights, say Greens', fr: 'La décision de la Cour suprême souligne la vulnérabilité des droits de la Charte' },
-          url: 'https://www.greenparty.ca/en/news/ruling-underscores-the-vulnerability-of-charter-rights',
-          briefId: 'taxation'
-        },
-        {
-          id: 'n4',
-          cat: 'statements',
-          date: 'Nov 23, 2026',
-          location: 'Ottawa',
-          title: { en: 'Greens call out Canada’s role in failed COP31 negotiations', fr: 'Les Verts dénoncent le rôle du Canada à la COP31' },
-          url: 'https://www.greenparty.ca/en/news/greens-call-out-canadas-role-in-failed-cop31-negotiations',
-          briefId: 'grid'
-        },
-      ];
-
-      const PETITIONS = [
-        {
-          id: 'pet-housing',
-          target: { en: 'Federal Housing Minister', fr: 'Ministre fédéral du Logement' },
-          title: { en: 'Public Housing & Renter Protection Act', fr: 'Loi sur le logement public et les locataires' },
-          summary: {
-            en: 'Scale non-market co-op financing and curb speculative investor roll-ups.',
-            fr: 'Accroître le financement des coopératives et freiner la spéculation.'
-          },
-          count: 14280,
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Livello_11.svg',
-          url: 'https://www.greenparty.ca/en/our-plans/affordable-housing'
-        },
-        {
-          id: 'pet-grid',
-          target: { en: 'Minister of Energy & Natural Resources', fr: 'Ministre de l’Énergie' },
-          title: { en: 'East-West Clean Grid & Heat-Pump Parity', fr: 'Réseau propre est-ouest et thermopompes' },
-          summary: {
-            en: 'Redirect fossil-fuel subsidies into inter-provincial transmission and winter rebates.',
-            fr: 'Réorienter les subventions fossiles vers le transport d’électricité propre.'
-          },
-          count: 11640,
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1-3.svg',
-          url: 'https://www.greenparty.ca/en/our-plans/climate-action'
-        },
-        {
-          id: 'pet-tax',
-          target: { en: 'Department of Finance Canada', fr: 'Ministère des Finances' },
-          title: { en: 'Close Offshore Loopholes & Billionaire Tax', fr: 'Fermer les échappatoires fiscales' },
-          summary: {
-            en: 'Enforce minimum corporate taxation to fund health care, disability justice, and relief.',
-            fr: 'Appliquer un impôt minimum pour financer les services publics.'
-          },
-          count: 15920,
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Fair-Taxation.svg',
-          url: 'https://www.greenparty.ca/en/our-plans/fair-taxation'
-        },
-        {
-          id: 'pet-disability',
-          target: { en: 'Parliament of Canada', fr: 'Parlement du Canada' },
-          title: { en: 'Lift People With Disabilities Out of Poverty', fr: 'Mettre fin à la pauvreté des personnes handicapées' },
-          summary: {
-            en: 'Guarantee an adequate, indexed federal benefit without clawbacks.',
-            fr: 'Garantir une prestation fédérale indexée sans récupération.'
-          },
-          count: 9850,
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Layer_1-2.svg',
-          url: 'https://www.greenparty.ca/en/our-plans/disability-justice'
-        },
-        {
-          id: 'pet-coal',
-          target: { en: 'Environment & Climate Change Canada', fr: 'Environnement et Changement climatique' },
-          title: { en: 'Ban Thermal Coal Exports & Protect Coasts', fr: 'Interdire l’exportation de charbon thermique' },
-          summary: {
-            en: 'Pair maritime protection with just-transition supports for workers.',
-            fr: 'Protéger les côtes tout en soutenant la transition des travailleurs.'
-          },
-          count: 8410,
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Layer_1-1.svg',
-          url: 'https://www.greenparty.ca/en/our-plans/emergency-preparedness'
-        },
-        {
-          id: 'pet-democracy',
-          target: { en: 'House of Commons', fr: 'Chambre des communes' },
-          title: { en: 'Proportional Representation So Every Vote Counts', fr: 'Représentation proportionnelle' },
-          summary: {
-            en: 'Replace winner-take-all ballots with fairer electoral representation.',
-            fr: 'Remplacer le scrutin uninominal par une représentation équitable.'
-          },
-          count: 12310,
-          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/whne-to-vote.svg',
-          url: 'https://www.greenparty.ca/en/our-plans/strong-democracy'
-        }
       ];
 
       const EVENTS = [
-        {
-          id: 'ev-1',
-          fmt: 'virtual',
-          date: { en: 'Jan 14 · 7:00 PM ET', fr: '14 janv. · 19 h HE' },
-          host: { en: 'National Policy Team', fr: 'Équipe politique nationale' },
-          title: { en: 'Clean Grid & Winter Affordability Town Hall', fr: 'Assemblée sur le réseau propre et l’abordabilité' },
-          rsvps: 318,
-          briefId: 'grid'
-        },
-        {
-          id: 'ev-2',
-          fmt: 'eda',
-          date: { en: 'Jan 18 · 2:00 PM PT', fr: '18 janv. · 14 h HP' },
-          host: { en: 'Saanich—Gulf Islands EDA', fr: 'ADC Saanich—Gulf Islands' },
-          title: { en: 'Co-op Housing & Renter Clinic', fr: 'Clinique logement coopératif et locataires' },
-          rsvps: 94,
-          briefId: 'housing'
-        },
-        {
-          id: 'ev-3',
-          fmt: 'calls',
-          date: { en: 'Jan 22 · 6:30 PM ET', fr: '22 janv. · 18 h 30 HE' },
-          host: { en: 'Bilingual Organizer Hub', fr: 'Hub bilingue d’organisation' },
-          title: { en: 'Petition & Riding Call Party (EN/FR)', fr: 'Soirée d’appels pétitions et circonscriptions' },
-          rsvps: 156,
-          briefId: 'taxation'
-        }
+        { id: 'ev-1', date: 'Jan 14 · 7:00 PM ET', title: 'Grid & Affordability Town Hall', location: 'Virtual / Nationwide' },
+        { id: 'ev-2', date: 'Jan 18 · 1:00 PM PT', title: 'Coastal EDA Canvass & Briefing', location: 'Saanich & Victoria, BC' },
+        { id: 'ev-3', date: 'Jan 25 · 2:00 PM ET', title: 'Bilingual Policy Q&A', location: 'Ottawa & Livestream' },
       ];
 
-      const HERO_COPY = {
-        en: {
-          value: { headline: 'Mike Morrice: Fight for everyday Canadians.', subhead: 'Ontario’s first elected Green MP is now leading our movement—taking on the billionaire class with costed action.', trust: 'Eligible for federal political tax credits — up to 75% back on the first $400.' },
-          momentum: { headline: 'A Canada you can afford to build a life in.', subhead: 'Organize in your riding with costed planks, bilingual briefs, and local EDAs.', trust: 'Postal-code riding lookup connects you directly with local organizers.' },
-          contrast: { headline: 'Climate leadership that lowers household costs.', subhead: 'Replace fossil subsidies with co-op housing, clean transmission, and offsets.', trust: 'Jurisdiction levers and funding guardrails published on every brief.' },
+      const MOVEMENT_PILLARS = [
+        {
+          id: 'sustainability',
+          category: 'climate',
+          title: { en: 'Sustainability', fr: 'Durabilité' },
+          proof: { en: 'Ending poverty, protecting nature, and using resources responsibly.', fr: 'Mettre fin à la pauvreté et utiliser les ressources de façon responsable.' },
+          route: 'plan',
         },
-        fr: {
-          value: { headline: 'Mike Morrice : défendre les gens d’ici.', subhead: 'Premier député vert élu en Ontario, il mène notre mouvement face aux milliardaires.', trust: 'Admissible au crédit d’impôt fédéral — jusqu’à 75 % sur les premiers 400 $.' },
-          momentum: { headline: 'Un Canada où bâtir sa vie reste abordable.', subhead: 'Mobilisez-vous avec des notes chiffrées, des fiches bilingues et les ADC.', trust: 'La recherche par code postal vous relie aux équipes locales.' },
-          contrast: { headline: 'Un leadership climatique qui allège les ménages.', subhead: 'Réorienter les subventions vers les coopératives, le réseau et l’équité.', trust: 'Compétences et garde-fous budgétaires affichés sur chaque fiche.' },
+        {
+          id: 'non-violence',
+          category: 'justice',
+          title: { en: 'Non Violence', fr: 'Non-violence' },
+          proof: { en: 'Cooperation, human rights, and peacebuilding over militarization.', fr: 'Coopération, droits humains et paix avant la force militaire.' },
+          route: 'action',
         },
-      };
+        {
+          id: 'social-justice',
+          category: 'justice',
+          title: { en: 'Social Justice', fr: 'Justice sociale' },
+          proof: { en: 'Fairness, shared resources, and dignity for every household.', fr: 'Équité, partage des ressources et dignité pour tous.' },
+          route: 'action',
+        },
+        {
+          id: 'diversity',
+          category: 'justice',
+          title: { en: 'Respect for Diversity', fr: 'Respect de la diversité' },
+          proof: { en: 'Embracing Indigenous sovereignty, equity, and plural communities.', fr: 'Souveraineté autochtone, équité et communautés plurielles.' },
+          route: 'movement',
+        },
+        {
+          id: 'ecological',
+          category: 'climate',
+          title: { en: 'Ecological Wisdom', fr: 'Sagesse écologique' },
+          proof: { en: 'Aligning federal law with planetary boundaries and watershed health.', fr: 'Aligner les lois fédérales sur les limites planétaires.' },
+          route: 'plan',
+        },
+        {
+          id: 'democracy',
+          category: 'climate',
+          title: { en: 'Participatory Democracy', fr: 'Démocratie participative' },
+          proof: { en: 'Proportional representation, citizens’ assemblies, and local power.', fr: 'Représentation proportionnelle et pouvoir local.' },
+          route: 'dashboard',
+        },
+      ];
 
-      const COPY = {
-        en: {
-          brandName: 'Civic Green Party',
-          routeHome: 'Home', routePlan: 'Our Plan', routeMovement: 'The Movement', routeNews: 'News', routeEvents: 'Events', routeAction: 'Take Action', routeVolunteer: 'Volunteer', routeDashboard: 'Dashboard',
-          navConnect: "Let's Connect", connectMembership: 'Membership and Donation Check', connectCareers: 'Careers', connectSocialPolicy: 'Social Policy', connectContact: 'Contact Us',
-          actionPetitions: 'Sign Our Petitions', actionMember: 'Become a Member', actionCandidate: 'Become a Candidate',
-          dashKicker: 'Live Hub Snapshot · EN/FR',
-          dashTitle: 'Campaign & EDA Dashboard',
-          dashSubhead: 'Track live petition signatures, event RSVPs, policy briefs, and simulated CiviCRM contributions across the connected hub.',
-          dashMomentumTitle: 'Petition Momentum',
-          dashOpenActions: 'Open Take Action →',
-          dashEventsTitle: 'Upcoming Event RSVPs',
-          dashOpenEvents: 'Open Events →',
-          donateBtn: 'Donate', lookupRidingBtn: 'Find Your Riding', lookupBtn: 'Look Up',
-          tabValue: '01 · Value & Relief', tabMomentum: '02 · Local Momentum', tabContrast: '03 · Credibility',
-          heroEyebrow: 'New leader of the Green Party of Canada', leaderBadge: 'Federal Leader', leaderSummary: 'Ontario’s first elected Green MP leading our movement.', explorePlanBtn: 'Explore Our Plan', briefsHeading: '30-Second Policy Briefs',
-          plankHousingTitle: 'Non-Market Housing & Renter Shield', plankHousingSummary: 'Federal co-op capital, public land lock-ins, and tenant protection standards.',
-          plankGridTitle: 'East-West Clean Grid & Heat-Pump Parity', plankGridSummary: 'Inter-provincial transmission corridors and upfront rebates for winter bills.',
-          plankTaxTitle: 'Fair Taxation & Offshore Enforcement', plankTaxSummary: 'Close loopholes and fund housing, pharmacare, and clean-grid offsets.',
-          readBriefBtn: 'Read policy brief →', closeBriefBtn: 'Collapse Brief',
-          planTitle: 'Our Plan: Costed, scannable federal commitments.', planSubhead: 'Filter by pillar, open any plank brief for audience callouts and funding guardrails, or switch to EN/FR.',
-          filterAll: 'All Pillars', filterHousing: 'Housing', filterClimate: 'Clean Grid', filterTax: 'Fair Taxation',
-          briefJurisdictionLabel: 'Jurisdiction & Levers', briefGuardrailsLabel: 'Funding & Guardrails',
-          movementTitle: 'The Movement: Charter values backed by proof.', movementSubhead: 'Every principle connects to a concrete legislative lever, a riding hub, or a 60-second action.',
-          movementBridgeKicker: 'Turn Values Into Organizing', movementBridgeCopy: 'Sign an active brief, join a riding EDA, or pitch in with a tax-credited contribution.',
-          newsTitle: 'Newsroom: Statements & policy dispatches.', newsSubhead: 'Filter by category or search headlines, then jump straight into the related plank or petition.',
-          newsCatAll: 'All Releases', newsCatStatements: 'Statements', newsCatPolicy: 'Policy Briefs', newsCatCaucus: 'Caucus',
-          eventsTitle: 'Organize in your riding and online.', eventsSubhead: 'Filter upcoming sessions by format, RSVP inline with a bilingual reminder, and connect each event to a plank.',
-          eventFmtAll: 'All Formats', eventFmtVirtual: 'Virtual', eventFmtEda: 'EDA / In-Person', eventFmtCalls: 'Call Parties',
-          rsvpReminderLabel: 'Send EN/FR calendar & SMS reminder', rsvpSubmitBtn: 'Confirm Inline RSVP',
-          actionTitle: 'Take Action: 60-second briefs with clear targets.', actionSubhead: 'Sign an active brief, log your riding postal code, and route straight into volunteer tracks or donations.',
-          petNameLabel: 'Full Name', petPostalLabel: 'Postal Code', petEmailLabel: 'Email for Receipt', petSubmitBtn: 'Sign 60-Second Brief',
-          volTitle: 'Volunteer: Organizing doesn’t wait for the writ.', volSubhead: 'Check your riding EDA status first, then complete a two-step sign-up with granular consent.',
-          volLookupBtn: 'Check EDA', volConsentCoord: 'Volunteer coordination emails (required for onboarding)', volSubmitBtn: 'Complete Volunteer Sign-Up',
-          contribHeading: 'Pitch In With Tax-Credit Relief', freqMonthly: 'Monthly', freqOnce: 'One-Time',
-          eligibleLabel: 'I am a Canadian citizen or permanent resident contributing from personal funds.', contribSubmitBtn: 'Continue Contribution',
-          signupKicker: 'Stay Updated · EN/FR', signupTitle: 'Sign up for riding & platform updates', signupSubhead: 'Get concise policy dispatches, town-hall invites, and action alerts—no clutter.', signupBtn: 'Sign Up',
-          footerLegal: 'Authorized by the Chief Agent · Interactive prototype (not an official Elections Canada filing).',
-          footerCopyright: '© 2026 Civic Green Party Prototype',
-        },
-        fr: {
-          brandName: 'Parti vert civique',
-          routeHome: 'Accueil', routePlan: 'Notre plan', routeMovement: 'Le mouvement', routeNews: 'Actualités', routeEvents: 'Événements', routeAction: 'Passer à l’action', routeVolunteer: 'Bénévolat', routeDashboard: 'Tableau de bord',
-          navConnect: 'Restons connectés', connectMembership: 'Vérification d’adhésion et de don', connectCareers: 'Carrières', connectSocialPolicy: 'Politique sociale', connectContact: 'Nous joindre',
-          actionPetitions: 'Signer nos pétitions', actionMember: 'Devenir membre', actionCandidate: 'Devenir candidat·e',
-          dashKicker: 'Aperçu en direct · EN/FR',
-          dashTitle: 'Tableau de bord de campagne',
-          dashSubhead: 'Suivez les signatures, inscriptions aux événements, notes politiques et contributions CiviCRM simulées.',
-          dashMomentumTitle: 'Progression des pétitions',
-          dashOpenActions: 'Ouvrir Passer à l’action →',
-          dashEventsTitle: 'Inscriptions aux événements',
-          dashOpenEvents: 'Ouvrir Événements →',
-          donateBtn: 'Donner', lookupRidingBtn: 'Circonscription', lookupBtn: 'Rechercher',
-          tabValue: '01 · Valeur et soulagement', tabMomentum: '02 · Élan local', tabContrast: '03 · Crédibilité',
-          heroEyebrow: 'Nouveau chef du Parti vert du Canada', leaderBadge: 'Chef fédéral', leaderSummary: 'Premier député vert élu en Ontario à la tête du mouvement.', explorePlanBtn: 'Voir Notre plan', briefsHeading: 'Aperçus en 30 secondes',
-          plankHousingTitle: 'Logement hors marché et protection locative', plankHousingSummary: 'Capitaux fédéraux dédiés aux coopératives, verrouillage foncier public et protection des locataires.',
-          plankGridTitle: 'Réseau propre est-ouest et parité thermopompes', plankGridSummary: 'Corridors de transport interprovinciaux et remises directes pour l’hiver.',
-          plankTaxTitle: 'Fiscalité équitable et lutte extraterritoriale', plankTaxSummary: 'Fermer les échappatoires et financer logement, assurance-médicaments et réseau.',
-          readBriefBtn: 'Lire la fiche →', closeBriefBtn: 'Réduire',
-          planTitle: 'Notre plan : engagements fédéraux chiffrés.', planSubhead: 'Filtrez par pilier, ouvrez une fiche détaillée ou basculez en EN/FR.',
-          filterAll: 'Tous les piliers', filterHousing: 'Logement', filterClimate: 'Réseau propre', filterTax: 'Fiscalité équitable',
-          briefJurisdictionLabel: 'Compétences et leviers', briefGuardrailsLabel: 'Financement et garde-fous',
-          movementTitle: 'Le mouvement : valeurs ancrées dans les faits.', movementSubhead: 'Chaque principe mène à un levier concret, une ADC ou une action de 60 secondes.',
-          movementBridgeKicker: 'Passer des valeurs à l’action', movementBridgeCopy: 'Signez une note, joignez une ADC ou contribuez avec crédit d’impôt.',
-          newsTitle: 'Actualités : déclarations et notes politiques.', newsSubhead: 'Filtrez par catégorie ou recherchez un titre, puis ouvrez la fiche associée.',
-          newsCatAll: 'Tous les communiqués', newsCatStatements: 'Déclarations', newsCatPolicy: 'Notes politiques', newsCatCaucus: 'Caucus',
-          eventsTitle: 'Mobilisez-vous en ligne et dans votre circonscription.', eventsSubhead: 'Filtrez par format, inscrivez-vous sur place avec rappel bilingue.',
-          eventFmtAll: 'Tous les formats', eventFmtVirtual: 'Virtuel', eventFmtEda: 'ADC / En personne', eventFmtCalls: 'Appels collectifs',
-          rsvpReminderLabel: 'Envoyer un rappel calendrier et SMS EN/FR', rsvpSubmitBtn: 'Confirmer l’inscription',
-          actionTitle: 'Passer à l’action : notes de 60 secondes.', actionSubhead: 'Appuyez une note, indiquez votre code postal et passez au bénévolat ou au don.',
-          petNameLabel: 'Nom complet', petPostalLabel: 'Code postal', petEmailLabel: 'Courriel de reçu', petSubmitBtn: 'Signer la note (60 s)',
-          volTitle: 'Bénévolat : l’organisation n’attend pas le déclenchement.', volSubhead: 'Vérifiez votre ADC puis validez votre inscription avec consentement granulaire.',
-          volLookupBtn: 'Vérifier l’ADC', volConsentCoord: 'Courriels de coordination bénévole (requis pour l’accueil)', volSubmitBtn: 'Terminer l’inscription',
-          contribHeading: 'Contribuer avec crédit d’impôt', freqMonthly: 'Mensuel', freqOnce: 'Ponctuel',
-          eligibleLabel: 'Je suis citoyen·ne canadien·ne ou résident·e permanent·e et je donne sur mes fonds personnels.', contribSubmitBtn: 'Continuer la contribution',
-          signupKicker: 'Rester informé·e · EN/FR', signupTitle: 'Inscrivez-vous aux nouvelles locales', signupSubhead: 'Recevez des notes politiques concises, invitations et alertes d’action.', signupBtn: 'S’inscrire',
-          footerLegal: 'Autorisé par l’agent principal · Prototype interactif (non officiel auprès d’Élections Canada).',
-          footerCopyright: '© 2026 Prototype Parti vert civique',
-        },
-      };
+      let activeMovementCategory = 'all';
 
-      let route = 'home';
-      let lang = 'en';
-      let variant = 'value';
-      let activeFilter = 'all';
-      let activeNewsCat = 'all';
-      let activeEventFmt = 'all';
-      let newsQuery = '';
-      let contribFreq = 'monthly';
-      let contribAmt = 50;
-      let activePetition = PETITIONS[0];
-      let activeEvent = EVENTS[0];
-      let simulatedRaised = 42850;
-      let simulatedVolunteers = 612;
-
-      function showBanner(msg) {
-        const banner = document.getElementById('status-banner');
-        const text = document.getElementById('status-message');
-        if (banner && text) {
-          text.textContent = msg;
-          banner.classList.remove('hidden');
-        }
+      function showToast(msg) {
+        const banner = document.getElementById('app-toast');
+        const text = document.getElementById('app-toast-msg');
+        if (!banner || !text) return;
+        text.textContent = msg;
+        banner.classList.remove('hidden');
       }
 
-      function updateTaxPreview() {
-        const annual = contribFreq === 'monthly' ? contribAmt * 12 : contribAmt;
-        let credit = 0;
-        if (annual <= 400) {
-          credit = annual * 0.75;
-        } else if (annual <= 750) {
-          credit = 300 + (annual - 400) * 0.5;
-        } else {
-          credit = 475 + (annual - 750) * (1 / 3);
-        }
-        credit = Math.min(650, credit);
-        const netCost = Math.max(0, annual - credit);
-        const preview = document.getElementById('tax-preview');
-        if (preview) {
-          preview.innerHTML = lang === 'en'
-            ? `Estimated annual credit: <strong>$${credit.toFixed(0)}</strong> on <strong>$${annual}</strong> (net cost <strong>$${netCost.toFixed(0)}</strong>).`
-            : `Crédit annuel estimé : <strong>${credit.toFixed(0)} $</strong> sur <strong>${annual} $</strong> (coût net <strong>${netCost.toFixed(0)} $</strong>).`;
-        }
-        document.querySelectorAll('.amt-btn').forEach((btn) => {
-          const active = Number(btn.getAttribute('data-amt')) === contribAmt;
-          btn.className = active
-            ? 'amt-btn py-2.5 rounded-xl border border-civic-700 bg-civic-50 text-civic-900 text-sm font-semibold'
-            : 'amt-btn py-2.5 rounded-xl border border-slatex-300 text-sm font-semibold';
-        });
-        const mBtn = document.getElementById('freq-monthly');
-        const oBtn = document.getElementById('freq-once');
-        if (mBtn && oBtn) {
-          mBtn.className = contribFreq === 'monthly' ? 'py-2 rounded-xl text-xs font-semibold bg-white text-civic-950 shadow-xs' : 'py-2 rounded-xl text-xs font-semibold text-slatex-600';
-          oBtn.className = contribFreq === 'once' ? 'py-2 rounded-xl text-xs font-semibold bg-white text-civic-950 shadow-xs' : 'py-2 rounded-xl text-xs font-semibold text-slatex-600';
-        }
+      function syncKPIs() {
+        const extraSigs = state.signed.size * 12;
+        const totalSigs = 18420 + extraSigs;
+        const formatted = totalSigs.toLocaleString();
+
+        const homePet = document.getElementById('home-kpi-petitions');
+        const homeEv = document.getElementById('home-kpi-events');
+        const dashSigs = document.getElementById('dash-signatures');
+        const dashRsvps = document.getElementById('dash-rsvps');
+        const dashRiding = document.getElementById('dash-riding');
+
+        if (homePet) homePet.textContent = formatted;
+        if (homeEv) homeEv.textContent = String(EVENTS.length + state.rsvps.size);
+        if (dashSigs) dashSigs.textContent = formatted;
+        if (dashRsvps) dashRsvps.textContent = String(state.rsvps.size);
+        if (dashRiding) dashRiding.textContent = state.riding || 'Not set yet';
       }
 
-      function setRoute(nextRoute) {
-        route = nextRoute;
+      function setRoute(routeName) {
+        const target = routeName || 'home';
+        state.route = target;
+
         document.querySelectorAll('.view-section').forEach((sec) => {
-          const isTarget = sec.id === `view-${route}`;
-          sec.classList.toggle('hidden', !isTarget);
-          sec.classList.remove('view-animate');
-          if (isTarget) {
-            // Trigger reflow so the enter animation replays on every route switch
-            void sec.offsetWidth;
-            sec.classList.add('view-animate');
-          }
+          sec.classList.toggle('hidden', sec.id !== `view-${target}`);
         });
-        document.querySelectorAll('.route-btn').forEach((btn) => {
-          const active = btn.getAttribute('data-route') === route;
-          btn.className = active
-            ? 'route-btn px-3.5 py-2 rounded-full text-xs font-semibold text-white glass-active transition-all duration-200'
-            : 'route-btn px-3.5 py-2 rounded-full text-xs font-semibold text-slatex-700 hover:text-slatex-950 hover:bg-white/60 transition-all duration-200';
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const isActive = btn.getAttribute('data-route') === target;
+          btn.classList.toggle('glass-active', isActive);
+          btn.classList.toggle('text-white', isActive);
         });
-        const sub = document.getElementById('header-sub');
-        if (sub) sub.textContent = `/${lang}/${route === 'home' ? '' : route} · Connected Hub`;
+
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function renderHero() {
-        const v = HERO_COPY[lang][variant];
-        document.getElementById('hero-headline').textContent = v.headline;
-        document.getElementById('hero-subhead').textContent = v.subhead;
-        document.getElementById('hero-trust').textContent = v.trust;
-        document.querySelectorAll('.variant-tab').forEach((tab) => {
-          const active = tab.getAttribute('data-variant') === variant;
-          tab.className = active
-            ? 'variant-tab px-4 py-2 rounded-xl text-xs font-semibold bg-civic-800 text-white'
-            : 'variant-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-800 border border-slatex-200';
+      function renderPetitions() {
+        const list = document.getElementById('petitions-list');
+        if (!list) return;
+
+        list.innerHTML = PETITIONS.map((p) => {
+          const signed = state.signed.has(p.id);
+          const count = p.signatures + (signed ? 1 : 0);
+          return `
+            <article class="glass-pill rounded-3xl p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="text-xs font-semibold text-civic-700">${count.toLocaleString()} signatures</div>
+                <h3 class="text-lg font-bold text-slate-950">${p.title}</h3>
+              </div>
+              <button
+                type="button"
+                data-sign-petition="${p.id}"
+                class="px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
+                  signed ? 'bg-civic-100 text-civic-900 border border-civic-300' : 'bg-civic-800 hover:bg-civic-900 text-white'
+                }"
+              >
+                ${signed ? 'Signed ✓' : 'Sign Petition'}
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-sign-petition]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-sign-petition');
+            if (!id) return;
+            if (state.signed.has(id)) {
+              state.signed.delete(id);
+              showToast('Petition signature removed.');
+            } else {
+              state.signed.add(id);
+              showToast('Petition signed and recorded.');
+            }
+            renderPetitions();
+            syncKPIs();
+          });
         });
       }
 
-      function openBrief(id) {
-        const plank = PLANKS.find((p) => p.id === id);
-        if (!plank) return;
-        if (!plank.brief) {
-          window.open(plank.url || 'https://www.greenparty.ca/en/our-plan', '_blank', 'noopener');
-          return;
-        }
-        setRoute('plan');
-        const drawer = document.getElementById('policy-brief-drawer');
-        document.getElementById('brief-kicker').textContent = plank.brief.kicker[lang];
-        document.getElementById('brief-title').textContent = plank.title[lang];
-        document.getElementById('brief-audiences').innerHTML = plank.brief.audiences.map((a) => `
-          <div class="rounded-2xl bg-civic-50 border border-civic-100 p-4">
-            <div class="text-xs font-bold text-civic-900">${a.role[lang]}</div>
-            <p class="text-xs text-slatex-700 mt-1">${a.desc[lang]}</p>
-          </div>
-        `).join('');
-        document.getElementById('brief-jurisdiction').innerHTML = plank.brief.jurisdiction.map((j) => `<li>${j[lang]}</li>`).join('');
-        document.getElementById('brief-guardrails').innerHTML = plank.brief.guardrails.map((g) => `<li>${g[lang]}</li>`).join('');
+      const PLAN_PLANKS = [
+        {
+          id: 'housing',
+          pillar: 'housing',
+          title: 'Affordable Housing',
+          summary: 'We will make the largest investment in public housing since the 1970s, and clamp down on big investors driving up prices.',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Livello_11.svg',
+          hasBrief: true,
+          audiences: ['Renters: National rent-stabilization standards', 'Co-ops: Capital grants & public land lock-ins', 'Cities: Infrastructure tied to non-market units'],
+          levers: ['CMHC co-op capital stream', 'Speculation & corporate-landlord tax rules'],
+          guardrails: ['Dedicated public-land covenants', 'Annual parliamentary affordability audit'],
+        },
+        {
+          id: 'climate',
+          pillar: 'climate',
+          title: 'Climate Action',
+          summary: 'We will protect our kids and communities by cutting fossil fuel pollution and making Canada a world leader in clean energy.',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1-3.svg',
+          hasBrief: true,
+          audiences: ['Households: Upfront heat-pump & weatherization rebates', 'Provinces: East-west clean transmission corridors', 'Workers: Just-transition wage & retraining guarantees'],
+          levers: ['Inter-provincial grid interconnects', 'Phase-out of fossil fuel subsidies'],
+          guardrails: ['Binding carbon budgets', 'Independent net-zero accountability office'],
+        },
+        {
+          id: 'taxation',
+          pillar: 'tax',
+          title: 'Fair Taxation',
+          summary: 'We will close unfair tax loopholes and take action to ensure the ultra-rich and big corporations pay their fair share.',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Fair-Taxation.svg',
+          hasBrief: true,
+          audiences: ['Families: Lower brackets & expanded credits', 'Small Business: Relief from dominant-chain advantages', 'Treasury: Offshore & excess-profit enforcement'],
+          levers: ['Wealth & excess-profit surtaxes', 'CRA beneficial-ownership registry'],
+          guardrails: ['Ring-fenced housing & health revenue', 'Public PBO costing before enactment'],
+        },
+        {
+          id: 'peace',
+          pillar: 'tax',
+          title: 'Peace & Security',
+          summary: 'We will protect Canadians from today’s threats, strengthen our self-reliance, and continue to work for global peace.',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1-2.svg',
+          hasBrief: false,
+          url: 'https://www.greenparty.ca/en/our-plan',
+        },
+        {
+          id: 'healthcare',
+          pillar: 'housing',
+          title: 'More Health Care',
+          summary: 'We will strengthen universal health care and expand coverage to include medicines, mental health, and more dental care.',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Layer_13.svg',
+          hasBrief: false,
+          url: 'https://www.greenparty.ca/en/our-plan',
+        },
+        {
+          id: 'economy',
+          pillar: 'climate',
+          title: 'Green Economy',
+          summary: 'We will invest deeply in Canadian innovation, create good jobs in clean industries, and make sure no worker is left behind.',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Livello_1-2.svg',
+          hasBrief: false,
+          url: 'https://www.greenparty.ca/en/our-plan',
+        },
+        {
+          id: 'democracy',
+          pillar: 'climate',
+          title: 'Strong Democracy',
+          summary: 'We will rebuild trust in government, and strengthen democracy by updating our voting system so every vote counts.',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Layer_13.svg',
+          hasBrief: false,
+          url: 'https://www.greenparty.ca/en/our-plan',
+        },
+        {
+          id: 'caring',
+          pillar: 'housing',
+          title: 'Caring for Canadians',
+          summary: 'We will create better support for Canadians at every stage of life, because we know caring for each other makes us stronger.',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Vector.svg',
+          hasBrief: false,
+          url: 'https://www.greenparty.ca/en/our-plan',
+        },
+        {
+          id: 'hate',
+          pillar: 'tax',
+          title: 'Stop The Hate',
+          summary: 'We will fight all forms of hate and discrimination to make Canada a safer and more welcoming place for everyone.',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1.svg',
+          hasBrief: false,
+          url: 'https://www.greenparty.ca/en/our-plan',
+        },
+        {
+          id: 'emergency',
+          pillar: 'climate',
+          title: 'Emergency Preparedness',
+          summary: 'We will prepare for climate disasters, pandemics, and other crises before they happen, not just react after they strike.',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Layer_13.svg',
+          hasBrief: false,
+          url: 'https://www.greenparty.ca/en/our-plan',
+        },
+        {
+          id: 'disability',
+          pillar: 'housing',
+          title: 'Disability Justice',
+          summary: 'We will ensure financial security for people with disabilities, and break down barriers to participation in all parts of life.',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Vector.svg',
+          hasBrief: false,
+          url: 'https://www.greenparty.ca/en/our-plan',
+        },
+        {
+          id: 'reconciliation',
+          pillar: 'tax',
+          title: 'Indigenous Reconciliation',
+          summary: 'We will respect Indigenous rights, support Indigenous sovereignty, and act on the Calls to Action and the Calls for Justice.',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1-2.svg',
+          hasBrief: false,
+          url: 'https://www.greenparty.ca/en/our-plan',
+        },
+      ];
+
+      let activePlanFilter = 'all';
+
+      function openPlanBrief(plankId) {
+        const plank = PLAN_PLANKS.find((p) => p.id === plankId && p.hasBrief);
+        const drawer = document.getElementById('plan-brief-drawer');
+        if (!plank || !drawer) return;
+
+        document.getElementById('plan-brief-kicker').textContent = `Federal Policy Brief · ${plank.pillar.toUpperCase()}`;
+        document.getElementById('plan-brief-title').textContent = plank.title;
+        document.getElementById('plan-brief-audiences').innerHTML = (plank.audiences || [])
+          .map((line) => `<div class="rounded-2xl bg-civic-50 border border-civic-100 p-4 text-sm font-medium text-slate-900">${line}</div>`)
+          .join('');
+        document.getElementById('plan-brief-levers').innerHTML = (plank.levers || [])
+          .map((item) => `<li>${item}</li>`)
+          .join('');
+        document.getElementById('plan-brief-guardrails').innerHTML = (plank.guardrails || [])
+          .map((item) => `<li>${item}</li>`)
+          .join('');
+
         drawer.classList.remove('hidden');
         drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
-      function renderPlanks() {
-        const grid = document.getElementById('planks-grid');
-        const items = activeFilter === 'all' ? PLANKS : PLANKS.filter((p) => p.pillar === activeFilter);
-        document.querySelectorAll('.filter-pill').forEach((pill) => {
-          const active = pill.getAttribute('data-filter') === activeFilter;
-          pill.className = active
-            ? 'filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-civic-800 text-white'
-            : 'filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200';
-        });
-        grid.innerHTML = items.map((p) => `
-          <article class="bg-white rounded-3xl border border-slatex-200 p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-3">
-                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-civic-50 text-civic-800 border border-civic-100">${p.tag[lang]}</span>
-                ${p.img ? `<img src="${p.img}" alt="" class="w-12 h-12 object-contain shrink-0" loading="lazy" onerror="this.style.display='none'" />` : ''}
-              </div>
-              <h2 class="text-lg font-bold text-slatex-950 mt-4">${p.title[lang]}</h2>
-              <p class="text-sm text-slatex-600 mt-2">${p.summary[lang]}</p>
-            </div>
-            <div class="mt-6 flex items-center gap-2">
-              <button type="button" data-open-brief="${p.id}" class="flex-1 py-2.5 rounded-xl bg-civic-700 hover:bg-civic-800 text-white text-xs font-semibold">${p.brief ? (lang === 'en' ? 'Open Policy Brief' : 'Ouvrir la fiche') : (lang === 'en' ? 'Learn More ↗' : 'En savoir plus ↗')}</button>
-            </div>
-          </article>
-        `).join('');
-        grid.querySelectorAll('[data-open-brief]').forEach((btn) => btn.addEventListener('click', () => openBrief(btn.getAttribute('data-open-brief'))));
-      }
+      function renderPlanGrid() {
+        const grid = document.getElementById('plan-planks-grid');
+        if (!grid) return;
 
-      function renderMovement() {
-        const grid = document.getElementById('movement-grid');
-        grid.innerHTML = MOVEMENT_PILLARS.map((m) => `
-          <article class="bg-white rounded-3xl border border-slatex-200 p-6 flex flex-col justify-between">
-            <div>
-              <h2 class="text-lg font-bold text-slatex-950">${m.title[lang]}</h2>
-              <p class="text-sm text-slatex-600 mt-2">${m.proof[lang]}</p>
+        const filtered = activePlanFilter === 'all'
+          ? PLAN_PLANKS
+          : PLAN_PLANKS.filter((p) => p.pillar === activePlanFilter);
+
+        grid.innerHTML = filtered.map((plank) => `
+          <article
+            data-plank-card="${plank.id}"
+            tabindex="0"
+            role="button"
+            class="glass-pill rounded-3xl p-6 flex flex-col justify-between gap-5 cursor-pointer transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-civic-600"
+          >
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <span class="inline-flex px-2.5 py-1 rounded-full bg-civic-50 border border-civic-100 text-[11px] font-semibold text-civic-800">
+                  Our Plan
+                </span>
+                <img
+                  src="${plank.img}"
+                  alt=""
+                  class="w-11 h-11 object-contain shrink-0"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <h2 class="text-xl font-bold text-slate-950">${plank.title}</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">${plank.summary}</p>
             </div>
-            <button type="button" data-route="${m.route}" class="mt-6 text-left text-xs font-semibold text-civic-800 hover:underline">${lang === 'en' ? 'Explore route →' : 'Explorer →'}</button>
+            ${
+              plank.hasBrief
+                ? `<button type="button" data-open-plan-brief="${plank.id}" class="w-full py-2.5 px-4 rounded-xl bg-civic-800 hover:bg-civic-900 text-white text-xs sm:text-sm font-semibold transition-colors">Open Policy Brief</button>`
+                : `<a href="${plank.url}" target="_blank" rel="noopener noreferrer" class="w-full text-center py-2.5 px-4 rounded-xl bg-civic-800 hover:bg-civic-900 text-white text-xs sm:text-sm font-semibold transition-colors">Learn More ↗</a>`
+            }
           </article>
         `).join('');
-        grid.querySelectorAll('[data-route]').forEach((btn) => btn.addEventListener('click', () => setRoute(btn.getAttribute('data-route'))));
+
+        grid.querySelectorAll('[data-open-plan-brief]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openPlanBrief(btn.getAttribute('data-open-plan-brief'));
+          });
+        });
+
+        grid.querySelectorAll('[data-plank-card]').forEach((card) => {
+          const id = card.getAttribute('data-plank-card');
+          const plank = PLAN_PLANKS.find((p) => p.id === id);
+          if (!plank) return;
+          const activate = () => {
+            if (plank.hasBrief) {
+              openPlanBrief(plank.id);
+            } else if (plank.url) {
+              window.open(plank.url, '_blank', 'noopener,noreferrer');
+            }
+          };
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('button, a')) return;
+            activate();
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              activate();
+            }
+          });
+        });
       }
 
       function renderNews() {
         const grid = document.getElementById('news-grid');
-        document.querySelectorAll('.news-pill').forEach((pill) => {
-          const active = pill.getAttribute('data-news-cat') === activeNewsCat;
-          pill.className = active
-            ? 'news-pill px-4 py-2 rounded-xl text-xs font-semibold bg-civic-800 text-white'
-            : 'news-pill px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-700 border border-slatex-200';
-        });
-        const items = NEWS_ITEMS.filter((n) => {
-          const catOk = activeNewsCat === 'all' || n.cat === activeNewsCat;
-          const qOk = !newsQuery || n.title[lang].toLowerCase().includes(newsQuery);
-          return catOk && qOk;
-        });
-        grid.innerHTML = items.map((n) => `
-          <article class="bg-white rounded-3xl border border-slatex-200 p-6 flex flex-col justify-between">
-            <div>
-              <span class="text-[11px] font-semibold text-civic-800">${n.date} · ${n.location || 'Ottawa'} · ${n.cat.toUpperCase()}</span>
-              <h2 class="text-lg font-bold text-slatex-950 mt-2"><a href="${n.url || 'https://www.greenparty.ca/en/news'}" target="_blank" rel="noopener noreferrer" class="hover:underline">${n.title[lang]}</a></h2>
+        if (!grid) return;
+
+        grid.innerHTML = NEWS_ITEMS.map((item) => `
+          <article class="glass-pill rounded-3xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="text-xs font-semibold text-civic-700">${item.date} · ${item.location}</div>
+              <h3 class="text-xl font-bold text-slate-950">${item.title}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">${item.summary}</p>
             </div>
-            <div class="mt-6 flex items-center justify-between gap-3">
-              <button type="button" data-open-brief="${n.briefId}" class="text-xs font-semibold text-civic-800 hover:underline">${lang === 'en' ? 'Related Plank →' : 'Fiche liée →'}</button>
-              <a href="${n.url || 'https://www.greenparty.ca/en/news'}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slatex-700 hover:underline">${lang === 'en' ? 'Read Release ↗' : 'Lire ↗'}</a>
-            </div>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-civic-800 hover:underline">
+              Read Release ↗
+            </a>
           </article>
         `).join('');
-        grid.querySelectorAll('[data-open-brief]').forEach((btn) => btn.addEventListener('click', () => openBrief(btn.getAttribute('data-open-brief'))));
-        grid.querySelectorAll('[data-route]').forEach((btn) => btn.addEventListener('click', () => setRoute(btn.getAttribute('data-route'))));
       }
 
       function renderEvents() {
         const grid = document.getElementById('events-grid');
-        document.querySelectorAll('.event-pill').forEach((pill) => {
-          const active = pill.getAttribute('data-event-fmt') === activeEventFmt;
-          pill.className = active
-            ? 'event-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-civic-800 text-white'
-            : 'event-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200';
-        });
-        const items = activeEventFmt === 'all' ? EVENTS : EVENTS.filter((ev) => ev.fmt === activeEventFmt);
-        grid.innerHTML = items.map((ev) => `
-          <article class="bg-white rounded-3xl border border-slatex-200 p-6 flex flex-col justify-between">
-            <div>
-              <div class="text-[11px] font-semibold text-civic-800">${ev.date[lang]} · ${ev.host[lang]}</div>
-              <h2 class="text-lg font-bold text-slatex-950 mt-2">${ev.title[lang]}</h2>
-              <div class="mt-3 text-xs font-semibold text-slatex-700">${ev.rsvps} ${lang === 'en' ? 'RSVPs confirmed' : 'inscriptions'}</div>
-            </div>
-            <div class="mt-6 flex items-center justify-between gap-2">
-              <button type="button" data-rsvp-id="${ev.id}" class="px-4 py-2 rounded-xl bg-civic-700 text-white text-xs font-semibold">${lang === 'en' ? 'RSVP Inline' : 'S’inscrire'}</button>
-              <button type="button" data-open-brief="${ev.briefId}" class="text-xs font-semibold text-civic-800 hover:underline">${lang === 'en' ? 'Related Plank →' : 'Fiche liée →'}</button>
-            </div>
-          </article>
-        `).join('');
-        grid.querySelectorAll('[data-rsvp-id]').forEach((btn) => btn.addEventListener('click', () => {
-          const ev = EVENTS.find((item) => item.id === btn.getAttribute('data-rsvp-id'));
-          if (!ev) return;
-          activeEvent = ev;
-          document.getElementById('rsvp-event-meta').textContent = `${ev.date[lang]} · ${ev.host[lang]}`;
-          document.getElementById('rsvp-event-heading').textContent = ev.title[lang];
-          document.getElementById('rsvp-feedback').classList.add('hidden');
-          const drawer = document.getElementById('rsvp-drawer');
-          drawer.classList.remove('hidden');
-          drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }));
-        grid.querySelectorAll('[data-open-brief]').forEach((btn) => btn.addEventListener('click', () => openBrief(btn.getAttribute('data-open-brief'))));
-      }
-
-      function renderActions() {
-        const grid = document.getElementById('actions-grid');
         if (!grid) return;
-        grid.innerHTML = PETITIONS.map((p) => `
-          <article class="bg-white rounded-3xl border border-slatex-200 overflow-hidden flex flex-col justify-between shadow-xs">
-            <div>
-              ${p.img ? `<img src="${p.img}" alt="" class="w-full h-36 object-cover" loading="lazy" onerror="this.style.display='none'" />` : ''}
-              <div class="p-5">
-                <div class="text-[11px] font-semibold text-civic-800">${p.target[lang]}</div>
-                <h3 class="text-base font-bold text-slatex-950 mt-1.5 leading-snug">${p.title[lang]}</h3>
-                ${p.summary ? `<p class="text-xs text-slatex-600 mt-2 line-clamp-3">${p.summary[lang]}</p>` : ''}
-                <div class="mt-3 text-xs font-semibold text-slatex-700">${p.count.toLocaleString()} ${lang === 'en' ? 'signatures' : 'signatures'}</div>
+
+        grid.innerHTML = EVENTS.map((ev) => {
+          const going = state.rsvps.has(ev.id);
+          return `
+            <article class="glass-pill rounded-3xl p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="text-xs font-semibold text-civic-700">${ev.date}</div>
+                <h3 class="text-lg font-bold text-slate-950">${ev.title}</h3>
+                <p class="text-sm text-slate-600">${ev.location}</p>
               </div>
+              <button
+                type="button"
+                data-rsvp-event="${ev.id}"
+                class="px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
+                  going ? 'bg-civic-100 text-civic-900 border border-civic-300' : 'bg-civic-800 hover:bg-civic-900 text-white'
+                }"
+              >
+                ${going ? 'RSVP Confirmed ✓' : 'RSVP'}
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-rsvp-event]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-rsvp-event');
+            const ev = EVENTS.find((item) => item.id === id);
+            if (!ev) return;
+            if (state.rsvps.has(id)) {
+              state.rsvps.delete(id);
+              showToast(`RSVP removed for "${ev.title}".`);
+            } else {
+              state.rsvps.add(id);
+              showToast(`RSVP confirmed for "${ev.title}".`);
+            }
+            renderEvents();
+            syncKPIs();
+          });
+        });
+      }
+
+      function renderMovement() {
+        const bar = document.getElementById('movement-filter-bar');
+        const grid = document.getElementById('movement-grid');
+        if (!grid) return;
+
+        const categories = [
+          { id: 'all', label: state.lang === 'fr' ? 'Tous (6)' : 'All (6)' },
+          { id: 'climate', label: state.lang === 'fr' ? 'Climat & Démocratie' : 'Climate & Democracy' },
+          { id: 'justice', label: state.lang === 'fr' ? 'Justice & Paix' : 'Justice & Peace' },
+        ];
+
+        if (bar) {
+          bar.innerHTML = categories.map((c) => {
+            const active = activeMovementCategory === c.id;
+            return `<button type="button" data-mov-cat="${c.id}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+              active ? 'glass-active text-white' : 'glass-pill text-slatex-800 hover:bg-white'
+            }">${c.label}</button>`;
+          }).join('');
+
+          bar.querySelectorAll('[data-mov-cat]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeMovementCategory = btn.getAttribute('data-mov-cat') || 'all';
+              renderMovement();
+            });
+          });
+        }
+
+        const items = activeMovementCategory === 'all'
+          ? MOVEMENT_PILLARS
+          : MOVEMENT_PILLARS.filter((p) => p.category === activeMovementCategory);
+
+        grid.innerHTML = items.map((p) => `
+          <article class="rounded-2xl bg-white/90 border border-slate-200/80 p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-civic-700">${p.category}</div>
+              <h3 class="text-lg font-bold text-slate-950">${p.title[state.lang] || p.title.en}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">${p.proof[state.lang] || p.proof.en}</p>
             </div>
-            <div class="px-5 pb-5 flex items-center justify-between gap-2">
-              <button type="button" data-pet-id="${p.id}" class="flex-1 py-2 rounded-xl bg-civic-700 hover:bg-civic-800 text-white text-xs font-semibold">${lang === 'en' ? 'Sign today' : 'Signer'}</button>
-              <a href="${p.url || '#'}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-civic-800 hover:underline">↗</a>
-            </div>
+            <button type="button" data-route="${p.route}" class="text-left text-xs font-semibold text-civic-800 hover:underline">
+              ${state.lang === 'fr' ? 'Explorer →' : 'Explore →'}
+            </button>
           </article>
         `).join('');
-        grid.querySelectorAll('[data-pet-id]').forEach((btn) => btn.addEventListener('click', () => {
-          const pet = PETITIONS.find((item) => item.id === btn.getAttribute('data-pet-id'));
-          if (!pet) return;
-          activePetition = pet;
-          document.getElementById('pet-target-label').textContent = pet.target[lang];
-          document.getElementById('pet-heading').textContent = pet.title[lang];
-          document.getElementById('petition-feedback').classList.add('hidden');
-          const drawer = document.getElementById('petition-drawer');
-          drawer.classList.remove('hidden');
-          drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }));
+
+        grid.querySelectorAll('[data-route]').forEach((btn) => {
+          btn.addEventListener('click', () => setRoute(btn.getAttribute('data-route')));
+        });
       }
 
-      function renderDashboard() {
-        const totalSigs = PETITIONS.reduce((sum, p) => sum + p.count, 0);
-        const totalRsvps = EVENTS.reduce((sum, ev) => sum + ev.rsvps, 0);
-        const kpisEl = document.getElementById('dash-kpis');
-        if (kpisEl) {
-          const cards = [
-            { label: lang === 'en' ? 'Petition Signatures' : 'Signatures', value: totalSigs.toLocaleString(), sub: lang === 'en' ? `${PETITIONS.length} active briefs` : `${PETITIONS.length} notes actives` },
-            { label: lang === 'en' ? 'Event RSVPs' : 'Inscriptions', value: totalRsvps.toLocaleString(), sub: lang === 'en' ? 'Virtual, EDA & calls' : 'Virtuel, ADC et appels' },
-            { label: lang === 'en' ? 'Volunteers Registered' : 'Bénévoles inscrits', value: simulatedVolunteers.toLocaleString(), sub: lang === 'en' ? 'Riding-routed' : 'Par circonscription' },
-            { label: lang === 'en' ? 'CiviCRM Contributions' : 'Contributions CiviCRM', value: `$${simulatedRaised.toLocaleString()}`, sub: lang === 'en' ? 'Simulated prototype' : 'Prototype simulé' },
-          ];
-          kpisEl.innerHTML = cards.map((c) => `
-            <div class="bg-white rounded-3xl border border-slatex-200 p-6 shadow-xs">
-              <div class="text-xs font-semibold uppercase tracking-wider text-slatex-500">${c.label}</div>
-              <div class="text-3xl font-extrabold text-civic-950 mt-2">${c.value}</div>
-              <div class="text-xs text-civic-700 font-medium mt-1">${c.sub}</div>
-            </div>
-          `).join('');
-        }
-
-        const barsEl = document.getElementById('dash-petition-bars');
-        if (barsEl) {
-          const goal = 18000;
-          barsEl.innerHTML = PETITIONS.map((p) => {
-            const pct = Math.min(100, Math.round((p.count / goal) * 100));
-            return `
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between text-xs sm:text-sm">
-                  <span class="font-semibold text-slatex-900">${p.title[lang]}</span>
-                  <span class="font-semibold text-civic-800">${p.count.toLocaleString()} / ${goal.toLocaleString()}</span>
-                </div>
-                <div class="h-2.5 w-full rounded-full bg-slatex-100 overflow-hidden">
-                  <div class="h-full rounded-full bg-civic-700 transition-all duration-300" style="width:${pct}%"></div>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-
-        const evEl = document.getElementById('dash-events-list');
-        if (evEl) {
-          evEl.innerHTML = EVENTS.map((ev) => `
-            <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slatex-100 border border-slatex-200">
-              <div class="min-w-0">
-                <div class="text-xs font-semibold text-civic-800">${ev.date[lang]}</div>
-                <div class="text-sm font-bold text-slatex-900 truncate">${ev.title[lang]}</div>
-              </div>
-              <span class="shrink-0 px-2.5 py-1 rounded-full bg-white text-civic-900 text-xs font-bold border border-slatex-200">${ev.rsvps}</span>
-            </div>
-          `).join('');
-        }
-      }
-
-      function applyLang() {
-        const t = COPY[lang];
-        document.documentElement.lang = lang;
-        document.querySelectorAll('[data-i18n]').forEach((el) => {
-          const key = el.getAttribute('data-i18n');
-          if (t[key]) el.textContent = t[key];
+      // Plan filter pills
+      document.querySelectorAll('[data-plan-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePlanFilter = btn.getAttribute('data-plan-filter') || 'all';
+          document.querySelectorAll('[data-plan-filter]').forEach((pill) => {
+            const active = pill.getAttribute('data-plan-filter') === activePlanFilter;
+            pill.classList.toggle('glass-active', active);
+            pill.classList.toggle('text-white', active);
+            pill.classList.toggle('glass-pill', !active);
+            pill.classList.toggle('text-slate-800', !active);
+          });
+          renderPlanGrid();
         });
-        document.querySelectorAll('.lang-btn').forEach((btn) => {
-          const active = btn.getAttribute('data-lang') === lang;
-          btn.setAttribute('aria-pressed', String(active));
-          btn.className = active
-            ? 'lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-civic-900 shadow-sm'
-            : 'lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slatex-600 hover:text-slatex-900';
+      });
+
+      document.getElementById('close-plan-brief')?.addEventListener('click', () => {
+        document.getElementById('plan-brief-drawer')?.classList.add('hidden');
+      });
+
+      // Event bindings
+      document.querySelectorAll('[data-route]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setRoute(btn.getAttribute('data-route'));
+          document.getElementById('mobile-nav')?.classList.add('hidden');
         });
-        renderHero();
-        renderPlanks();
+      });
+
+      document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+        document.getElementById('mobile-nav')?.classList.toggle('hidden');
+      });
+
+      document.getElementById('lang-en')?.addEventListener('click', () => {
+        state.lang = 'en';
         renderMovement();
-        renderNews();
-        renderEvents();
-        renderActions();
-        renderDashboard();
-        updateTaxPreview();
-        setRoute(route);
-      }
+      });
+      document.getElementById('lang-fr')?.addEventListener('click', () => {
+        state.lang = 'fr';
+        renderMovement();
+      });
 
-      // Event wiring
-      document.querySelectorAll('[data-route]').forEach((btn) => btn.addEventListener('click', () => {
-        setRoute(btn.getAttribute('data-route'));
-        document.getElementById('mobile-drawer').classList.add('hidden');
-      }));
-      document.querySelectorAll('[data-lang]').forEach((btn) => btn.addEventListener('click', () => {
-        lang = btn.getAttribute('data-lang');
-        applyLang();
-      }));
-      document.querySelectorAll('[data-variant]').forEach((tab) => tab.addEventListener('click', () => {
-        variant = tab.getAttribute('data-variant');
-        renderHero();
-      }));
-      document.querySelectorAll('[data-open-brief]').forEach((btn) => btn.addEventListener('click', () => openBrief(btn.getAttribute('data-open-brief'))));
-      document.getElementById('close-brief-drawer').addEventListener('click', () => document.getElementById('policy-brief-drawer').classList.add('hidden'));
-      document.querySelectorAll('.filter-pill').forEach((p) => p.addEventListener('click', () => { activeFilter = p.getAttribute('data-filter'); renderPlanks(); }));
-      document.querySelectorAll('.news-pill').forEach((p) => p.addEventListener('click', () => { activeNewsCat = p.getAttribute('data-news-cat'); renderNews(); }));
-      document.getElementById('news-search').addEventListener('input', (e) => { newsQuery = e.target.value.trim().toLowerCase(); renderNews(); });
-      document.querySelectorAll('.event-pill').forEach((p) => p.addEventListener('click', () => { activeEventFmt = p.getAttribute('data-event-fmt'); renderEvents(); }));
-      document.getElementById('close-rsvp-drawer').addEventListener('click', () => document.getElementById('rsvp-drawer').classList.add('hidden'));
-      document.getElementById('close-petition-drawer').addEventListener('click', () => document.getElementById('petition-drawer').classList.add('hidden'));
+      document.getElementById('app-toast-close')?.addEventListener('click', () => {
+        document.getElementById('app-toast')?.classList.add('hidden');
+      });
 
-      document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+      document.getElementById('scroll-top-btn')?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('prefooter-signup-form')?.addEventListener('submit', (e) => {
         e.preventDefault();
-        activeEvent.rsvps += 1;
-        renderEvents();
-        renderDashboard();
-        const fb = document.getElementById('rsvp-feedback');
-        fb.className = 'rounded-xl bg-civic-50 border border-civic-200 px-4 py-3 text-sm text-civic-950';
-        fb.textContent = lang === 'en' ? 'RSVP confirmed.' : 'Inscription confirmée.';
-        fb.classList.remove('hidden');
-        showBanner(`RSVP confirmed: ${activeEvent.title[lang]}.`);
+        showToast('Subscribed to riding & platform updates.');
+        e.target.reset();
       });
 
-      document.getElementById('petition-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        activePetition.count += 1;
-        renderActions();
-        renderDashboard();
-        const fb = document.getElementById('petition-feedback');
-        fb.className = 'rounded-xl bg-civic-50 border border-civic-200 px-4 py-3 text-sm text-civic-950';
-        fb.textContent = lang === 'en' ? 'Brief signed.' : 'Note signée.';
-        fb.classList.remove('hidden');
-        showBanner(`Signed: ${activePetition.title[lang]}.`);
-      });
-
-      document.getElementById('vol-lookup-btn').addEventListener('click', () => {
-        const raw = document.getElementById('vol-postal').value.trim().toUpperCase();
-        const out = document.getElementById('vol-eda-result');
-        out.textContent = raw ? `${raw} · Active EDA hub matched.` : 'Enter a postal code first.';
-        out.classList.remove('hidden');
-      });
-      document.getElementById('vol-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        simulatedVolunteers += 1;
-        renderDashboard();
-        const fb = document.getElementById('vol-feedback');
-        fb.className = 'rounded-xl bg-civic-50 border border-civic-200 px-4 py-3 text-sm text-civic-950';
-        fb.textContent = lang === 'en' ? 'Volunteer onboarding saved.' : 'Inscription bénévole enregistrée.';
-        fb.classList.remove('hidden');
-      });
-
-      // Modals
-      const contribModal = document.getElementById('contrib-modal');
-      document.querySelectorAll('[data-open-contrib]').forEach((b) => b.addEventListener('click', () => { contribModal.classList.remove('hidden'); contribModal.classList.add('flex'); }));
-      document.querySelectorAll('[data-quick-amt]').forEach((b) => b.addEventListener('click', () => {
-        contribAmt = Number(b.getAttribute('data-quick-amt'));
-        updateTaxPreview();
-        contribModal.classList.remove('hidden');
-        contribModal.classList.add('flex');
-      }));
-      document.getElementById('close-contrib-modal').addEventListener('click', () => { contribModal.classList.add('hidden'); contribModal.classList.remove('flex'); });
-      document.getElementById('contrib-backdrop').addEventListener('click', () => { contribModal.classList.add('hidden'); contribModal.classList.remove('flex'); });
-      document.getElementById('freq-monthly').addEventListener('click', () => { contribFreq = 'monthly'; updateTaxPreview(); });
-      document.getElementById('freq-once').addEventListener('click', () => { contribFreq = 'once'; updateTaxPreview(); });
-      document.querySelectorAll('.amt-btn').forEach((btn) => btn.addEventListener('click', () => { contribAmt = Number(btn.getAttribute('data-amt')); updateTaxPreview(); }));
-      document.getElementById('contrib-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        simulatedRaised += contribAmt;
-        renderDashboard();
-        const fb = document.getElementById('contrib-feedback');
-        fb.className = 'rounded-xl bg-civic-50 border border-civic-200 px-4 py-3 text-sm text-civic-950';
-        fb.textContent = lang === 'en' ? `Simulated $${contribAmt} contribution recorded.` : `Contribution simulée de ${contribAmt} $ enregistrée.`;
-        fb.classList.remove('hidden');
-      });
-
+      // Riding modal
       const ridingModal = document.getElementById('riding-modal');
-      document.querySelectorAll('[data-open-riding]').forEach((b) => b.addEventListener('click', () => { ridingModal.classList.remove('hidden'); ridingModal.classList.add('flex'); }));
-      document.getElementById('close-riding-modal').addEventListener('click', () => { ridingModal.classList.add('hidden'); ridingModal.classList.remove('flex'); });
-      document.getElementById('riding-backdrop').addEventListener('click', () => { ridingModal.classList.add('hidden'); ridingModal.classList.remove('flex'); });
-      document.getElementById('riding-form').addEventListener('submit', (e) => {
+      const ridingForm = document.getElementById('riding-lookup-form');
+      const ridingInput = document.getElementById('riding-postal-input');
+      const ridingOutput = document.getElementById('riding-lookup-output');
+
+      function closeRidingModal() {
+        ridingModal?.classList.add('hidden');
+        ridingModal?.classList.remove('flex');
+      }
+
+      document.querySelectorAll('[data-open-riding]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ridingModal?.classList.remove('hidden');
+          ridingModal?.classList.add('flex');
+          ridingInput?.focus();
+        });
+      });
+
+      document.getElementById('close-riding-modal')?.addEventListener('click', closeRidingModal);
+      ridingModal?.addEventListener('click', (e) => {
+        if (e.target === ridingModal) closeRidingModal();
+      });
+
+      ridingForm?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const raw = document.getElementById('riding-postal').value.trim().toUpperCase();
-        const out = document.getElementById('riding-output');
-        out.textContent = `${raw || 'V8P 1A1'} → Saanich—Gulf Islands (Sample Riding)`;
-        out.classList.remove('hidden');
+        const raw = (ridingInput?.value || '').trim().toUpperCase();
+        if (!raw || !ridingOutput) return;
+        state.riding = raw;
+        ridingOutput.textContent = `Saved riding lookup for ${raw} (Saanich / Regional Hub prototype).`;
+        ridingOutput.classList.remove('hidden');
+        syncKPIs();
+        showToast(`Saved riding ${raw} to your dashboard.`);
       });
 
-      // Drawer
-      const drawer = document.getElementById('mobile-drawer');
-      document.getElementById('open-drawer-btn').addEventListener('click', () => drawer.classList.remove('hidden'));
-      document.getElementById('close-drawer-btn').addEventListener('click', () => drawer.classList.add('hidden'));
-      document.getElementById('drawer-backdrop').addEventListener('click', () => drawer.classList.add('hidden'));
-      document.getElementById('dismiss-status').addEventListener('click', () => document.getElementById('status-banner').classList.add('hidden'));
+      // Contribution modal
+      const contribModal = document.getElementById('contrib-modal');
+      const confirmContribBtn = document.getElementById('confirm-contrib-btn');
 
-      // Let's Connect Dropdown
-      const connectBtn = document.getElementById('connect-dropdown-btn');
-      const connectMenu = document.getElementById('connect-dropdown-menu');
-      const connectChevron = document.getElementById('connect-chevron');
-      const connectWrap = document.getElementById('connect-dropdown');
-
-      // Take Action Dropdown
-      const actionBtn = document.getElementById('action-dropdown-btn');
-      const actionMenu = document.getElementById('action-dropdown-menu');
-      const actionChevron = document.getElementById('action-chevron');
-      const actionWrap = document.getElementById('action-dropdown');
-
-      function setConnectOpen(open) {
-        if (!connectBtn || !connectMenu) return;
-        connectMenu.classList.toggle('hidden', !open);
-        connectBtn.setAttribute('aria-expanded', String(open));
-        if (connectChevron) connectChevron.classList.toggle('rotate-180', open);
+      function syncContribButton() {
+        if (confirmContribBtn) {
+          confirmContribBtn.textContent = `Pledge $${state.pledgeAmount} (Prototype)`;
+        }
       }
 
-      function setActionOpen(open) {
-        if (!actionBtn || !actionMenu) return;
-        actionMenu.classList.toggle('hidden', !open);
-        actionBtn.setAttribute('aria-expanded', String(open));
-        if (actionChevron) actionChevron.classList.toggle('rotate-180', open);
+      function closeContribModal() {
+        contribModal?.classList.add('hidden');
+        contribModal?.classList.remove('flex');
       }
 
-      if (connectBtn) {
-        connectBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          setActionOpen(false);
-          setConnectOpen(connectMenu.classList.contains('hidden'));
+      document.querySelectorAll('[data-open-contrib]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          syncContribButton();
+          contribModal?.classList.remove('hidden');
+          contribModal?.classList.add('flex');
         });
-      }
-      if (actionBtn) {
-        actionBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          setConnectOpen(false);
-          setActionOpen(actionMenu.classList.contains('hidden'));
+      });
+
+      document.querySelectorAll('.amt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const amt = Number(btn.getAttribute('data-amt') || '25');
+          state.pledgeAmount = amt;
+          syncContribButton();
         });
-      }
-      document.querySelectorAll('.connect-item').forEach((item) => {
-        item.addEventListener('click', () => setConnectOpen(false));
       });
-      document.querySelectorAll('.action-item').forEach((item) => {
-        item.addEventListener('click', () => setActionOpen(false));
+
+      document.getElementById('close-contrib-modal')?.addEventListener('click', closeContribModal);
+      contribModal?.addEventListener('click', (e) => {
+        if (e.target === contribModal) closeContribModal();
       });
-      document.addEventListener('click', (e) => {
-        if (connectWrap && !connectWrap.contains(e.target)) setConnectOpen(false);
-        if (actionWrap && !actionWrap.contains(e.target)) setActionOpen(false);
+
+      confirmContribBtn?.addEventListener('click', () => {
+        closeContribModal();
+        showToast(`Recorded $${state.pledgeAmount} prototype pledge.`);
       });
+
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          setConnectOpen(false);
-          setActionOpen(false);
+          closeRidingModal();
+          closeContribModal();
         }
       });
 
-      applyLang();
+      // Dropdown menu toggles for Take Action & Let's Connect
+      function setupDropdown(btnId, menuId, chevronId) {
+        const btn = document.getElementById(btnId);
+        const menu = document.getElementById(menuId);
+        const chevron = document.getElementById(chevronId);
+        if (!btn || !menu) return;
+
+        function closeMenu() {
+          menu.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          if (chevron) chevron.classList.remove('rotate-180');
+        }
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = menu.classList.contains('hidden');
+          document.querySelectorAll('#action-dropdown-menu, #connect-dropdown-menu').forEach((m) => m.classList.add('hidden'));
+          document.querySelectorAll('#action-dropdown-btn, #connect-dropdown-btn').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+          document.querySelectorAll('#action-chevron, #connect-chevron').forEach((c) => c.classList.remove('rotate-180'));
+
+          if (willOpen) {
+            menu.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+            if (chevron) chevron.classList.add('rotate-180');
+          } else {
+            closeMenu();
+          }
+        });
+
+        menu.querySelectorAll('[data-route]').forEach((item) => {
+          item.addEventListener('click', () => {
+            setRoute(item.getAttribute('data-route'));
+            closeMenu();
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!menu.contains(e.target) && !btn.contains(e.target)) closeMenu();
+        });
+      }
+
+      setupDropdown('action-dropdown-btn', 'action-dropdown-menu', 'action-chevron');
+      setupDropdown('connect-dropdown-btn', 'connect-dropdown-menu', 'connect-chevron');
+
+      // Initial render
+      renderPlanGrid();
+      renderPetitions();
+      renderNews();
+      renderEvents();
+      renderMovement();
+      syncKPIs();
+      setRoute('home');
     })();
   </script>
 </body>
