@@ -123,10 +123,37 @@
         <button type="button" data-route="home" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routeHome">Home</button>
         <button type="button" data-route="plan" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routePlan">Our Plan</button>
         <button type="button" data-route="movement" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routeMovement">The Movement</button>
-        <button type="button" data-route="news" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routeNews">News</button>
-        <button type="button" data-route="events" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routeEvents">Events</button>
         <button type="button" data-route="action" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routeAction">Take Action</button>
         <button type="button" data-route="volunteer" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routeVolunteer">Volunteer</button>
+
+        <!-- Let's Connect Dropdown -->
+        <div class="relative" id="connect-dropdown">
+          <button
+            type="button"
+            id="connect-dropdown-btn"
+            aria-expanded="false"
+            aria-haspopup="true"
+            class="px-3.5 py-2 rounded-full text-xs font-semibold text-slatex-700 hover:text-slatex-950 hover:bg-white/60 transition-all inline-flex items-center gap-1"
+          >
+            <span data-i18n="navConnect">Let's Connect</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-200" id="connect-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div
+            id="connect-dropdown-menu"
+            role="menu"
+            class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white/95 backdrop-blur-xl border border-white/80 shadow-xl p-2 z-50"
+          >
+            <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-civic-700" data-i18n="navConnect">Let's Connect</div>
+            <button type="button" role="menuitem" data-route="news" class="connect-item w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="routeNews">News</button>
+            <button type="button" role="menuitem" data-route="events" class="connect-item w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="routeEvents">Events</button>
+            <a role="menuitem" href="https://www.greenparty.ca/en/membership" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="connectMembership">Membership and Donation Check</a>
+            <a role="menuitem" href="https://www.greenparty.ca/en/jobs" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="connectCareers">Careers</a>
+            <a role="menuitem" href="https://www.greenparty.ca/en/policy" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="connectSocialPolicy">Social Policy</a>
+            <a role="menuitem" href="https://www.greenparty.ca/en/contact" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="connectContact">Contact Us</a>
+          </div>
+        </div>
       </nav>
 
       <!-- Right Controls: Donate + EN/FR + Mobile Drawer -->
@@ -158,10 +185,17 @@
           <button type="button" data-route="home" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeHome">Home</button>
           <button type="button" data-route="plan" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routePlan">Our Plan</button>
           <button type="button" data-route="movement" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeMovement">The Movement</button>
-          <button type="button" data-route="news" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeNews">News</button>
-          <button type="button" data-route="events" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeEvents">Events</button>
           <button type="button" data-route="action" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeAction">Take Action</button>
           <button type="button" data-route="volunteer" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeVolunteer">Volunteer</button>
+          <div class="pt-3 mt-2 border-t border-slatex-200/70">
+            <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-civic-700" data-i18n="navConnect">Let's Connect</div>
+            <button type="button" data-route="news" class="route-btn w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="routeNews">News</button>
+            <button type="button" data-route="events" class="route-btn w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="routeEvents">Events</button>
+            <a href="https://www.greenparty.ca/en/membership" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="connectMembership">Membership and Donation Check</a>
+            <a href="https://www.greenparty.ca/en/jobs" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="connectCareers">Careers</a>
+            <a href="https://www.greenparty.ca/en/policy" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="connectSocialPolicy">Social Policy</a>
+            <a href="https://www.greenparty.ca/en/contact" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="connectContact">Contact Us</a>
+          </div>
         </nav>
       </div>
       <div class="pt-4 border-t border-slatex-200/70 space-y-2.5">
@@ -918,6 +952,7 @@
         en: {
           brandName: 'Civic Green Party',
           routeHome: 'Home', routePlan: 'Our Plan', routeMovement: 'The Movement', routeNews: 'News', routeEvents: 'Events', routeAction: 'Take Action', routeVolunteer: 'Volunteer', routeDashboard: 'Dashboard',
+          navConnect: "Let's Connect", connectMembership: 'Membership and Donation Check', connectCareers: 'Careers', connectSocialPolicy: 'Social Policy', connectContact: 'Contact Us',
           dashKicker: 'Live Hub Snapshot · EN/FR',
           dashTitle: 'Campaign & EDA Dashboard',
           dashSubhead: 'Track live petition signatures, event RSVPs, policy briefs, and simulated CiviCRM contributions across the connected hub.',
@@ -955,6 +990,7 @@
         fr: {
           brandName: 'Parti vert civique',
           routeHome: 'Accueil', routePlan: 'Notre plan', routeMovement: 'Le mouvement', routeNews: 'Actualités', routeEvents: 'Événements', routeAction: 'Passer à l’action', routeVolunteer: 'Bénévolat', routeDashboard: 'Tableau de bord',
+          navConnect: 'Restons connectés', connectMembership: 'Vérification d’adhésion et de don', connectCareers: 'Carrières', connectSocialPolicy: 'Politique sociale', connectContact: 'Nous joindre',
           dashKicker: 'Aperçu en direct · EN/FR',
           dashTitle: 'Tableau de bord de campagne',
           dashSubhead: 'Suivez les signatures, inscriptions aux événements, notes politiques et contributions CiviCRM simulées.',
@@ -1427,17 +1463,33 @@
       document.getElementById('drawer-backdrop').addEventListener('click', () => drawer.classList.add('hidden'));
       document.getElementById('dismiss-status').addEventListener('click', () => document.getElementById('status-banner').classList.add('hidden'));
 
-      // Footer Sign-Up Form
-      document.getElementById('footer-signup-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const email = document.getElementById('footer-signup-email').value.trim();
-        const postal = document.getElementById('footer-signup-postal').value.trim().toUpperCase();
-        const fb = document.getElementById('footer-signup-feedback');
-        fb.textContent = lang === 'en'
-          ? `Signed up ${email}${postal ? ` (${postal})` : ''} for hub updates.`
-          : `${email}${postal ? ` (${postal})` : ''} est inscrit·e aux nouvelles.`;
-        fb.classList.remove('hidden');
-        e.target.reset();
+      // Let's Connect Dropdown
+      const connectBtn = document.getElementById('connect-dropdown-btn');
+      const connectMenu = document.getElementById('connect-dropdown-menu');
+      const connectChevron = document.getElementById('connect-chevron');
+      const connectWrap = document.getElementById('connect-dropdown');
+
+      function setConnectOpen(open) {
+        if (!connectBtn || !connectMenu) return;
+        connectMenu.classList.toggle('hidden', !open);
+        connectBtn.setAttribute('aria-expanded', String(open));
+        if (connectChevron) connectChevron.classList.toggle('rotate-180', open);
+      }
+
+      if (connectBtn) {
+        connectBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setConnectOpen(connectMenu.classList.contains('hidden'));
+        });
+      }
+      document.querySelectorAll('.connect-item').forEach((item) => {
+        item.addEventListener('click', () => setConnectOpen(false));
+      });
+      document.addEventListener('click', (e) => {
+        if (connectWrap && !connectWrap.contains(e.target)) setConnectOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setConnectOpen(false);
       });
 
       applyLang();
