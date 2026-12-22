@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Plan & Connected Hub — Civic Green Party</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            civic: {
+              950: '#0b1d17',
+              900: '#102a21',
+              800: '#163b2f',
+              700: '#1d5140',
+              600: '#246b53',
+              500: '#2e8568',
+              100: '#e5f3ed',
+              50: '#f3faf7',
+            },
+            slatex: {
+              950: '#020617',
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+              600: '#475569',
+              500: '#64748b',
+              300: '#cbd5e1',
+              200: '#e2e8f0',
+              100: '#f1f5f9',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .civic-grid {
+      background-image:
+        radial-gradient(circle at 88% 12%, rgba(46, 133, 104, 0.16), transparent 44%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+    }
+    /* Frosted glass navigation surface */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.62);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      backdrop-filter: blur(18px) saturate(165%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.48);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      backdrop-filter: blur(12px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+    .glass-drawer {
+      background: rgba(255, 255, 255, 0.82);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      backdrop-filter: blur(22px) saturate(170%);
+      border-left: 1px solid rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body class="bg-slatex-100 text-slatex-900 font-sans antialiased selection:bg-civic-600 selection:text-white">
+
+  <!-- Sticky Frosted Glass Header with Unified Route Switcher & EN/FR Toggle -->
+  <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <button type="button" data-route="home" class="flex items-center gap-3 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-civic-600 rounded-lg">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-civic-800/95 text-white shadow-sm group-hover:bg-civic-700 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3C7.5 7.2 5 11.2 5 14.5a7 7 0 0014 0C19 11.2 16.5 7.2 12 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v11M12 15l3.5-3.5M12 13l-3-3" />
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <div class="text-sm sm:text-base font-bold tracking-tight text-slatex-900" data-i18n="brandName">Civic Green Party</div>
+          <div id="header-sub" class="text-[11px] font-medium text-slatex-600 hidden sm:block">/en/ · Connected Hub</div>
+        </div>
+      </button>
+
+      <!-- Desktop Glass Route Switcher -->
+      <nav class="hidden lg:flex items-center gap-1 glass-pill p-1 rounded-2xl" aria-label="Routes">
+        <button type="button" data-route="home" class="route-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all" data-i18n="routeHome">Home</button>
+        <button type="button" data-route="plan" class="route-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all" data-i18n="routePlan">Our Plan</button>
+        <button type="button" data-route="movement" class="route-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all" data-i18n="routeMovement">The Movement</button>
+        <button type="button" data-route="news" class="route-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all" data-i18n="routeNews">News</button>
+        <button type="button" data-route="events" class="route-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all" data-i18n="routeEvents">Events</button>
+        <button type="button" data-route="action" class="route-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all" data-i18n="routeAction">Take Action</button>
+        <button type="button" data-route="volunteer" class="route-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all" data-i18n="routeVolunteer">Volunteer</button>
+      </nav>
+
+      <!-- Right Controls: Donate + EN/FR + Mobile Drawer -->
+      <div class="flex items-center gap-2">
+        <button type="button" data-open-contrib class="px-3.5 py-2 rounded-xl bg-civic-700/95 hover:bg-civic-800 text-white text-xs font-semibold shadow-sm transition-colors" data-i18n="donateBtn">Donate</button>
+        <div class="inline-flex items-center rounded-xl glass-pill p-1" role="group" aria-label="Language toggle">
+          <button type="button" data-lang="en" aria-pressed="true" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white/90 text-civic-900 shadow-sm">EN</button>
+          <button type="button" data-lang="fr" aria-pressed="false" class="lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slatex-600 hover:text-slatex-900">FR</button>
+        </div>
+        <button type="button" id="open-drawer-btn" aria-expanded="false" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl glass-pill text-slatex-800 hover:bg-white/70 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Frosted Glass Navigation Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div id="drawer-backdrop" class="fixed inset-0 bg-slatex-900/40 backdrop-blur-xs"></div>
+    <aside class="relative ml-auto w-full max-w-xs h-full glass-drawer shadow-2xl p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-slatex-200/70">
+          <span class="font-bold text-slatex-900" data-i18n="brandName">Civic Green Party</span>
+          <button type="button" id="close-drawer-btn" aria-label="Close menu" class="w-10 h-10 rounded-xl text-slatex-600 hover:bg-white/60 inline-flex items-center justify-center">✕</button>
+        </div>
+        <nav class="mt-6 flex flex-col gap-1.5 text-sm font-semibold text-slatex-800" aria-label="Mobile Routes">
+          <button type="button" data-route="home" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeHome">Home</button>
+          <button type="button" data-route="plan" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routePlan">Our Plan</button>
+          <button type="button" data-route="movement" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeMovement">The Movement</button>
+          <button type="button" data-route="news" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeNews">News</button>
+          <button type="button" data-route="events" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeEvents">Events</button>
+          <button type="button" data-route="action" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeAction">Take Action</button>
+          <button type="button" data-route="volunteer" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeVolunteer">Volunteer</button>
+        </nav>
+      </div>
+      <div class="pt-4 border-t border-slatex-200/70 space-y-2.5">
+        <button type="button" data-open-contrib class="w-full py-2.5 rounded-xl bg-civic-700 text-white font-semibold text-sm" data-i18n="donateBtn">Donate</button>
+        <button type="button" data-open-riding class="w-full py-2.5 rounded-xl border border-slatex-300 bg-white/70 text-slatex-900 font-semibold text-sm" data-i18n="lookupRidingBtn">Find Your Riding</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Inline Status Banner -->
+  <div id="status-banner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div class="flex items-center justify-between gap-4 px-4 py-3 rounded-2xl bg-civic-50 border border-civic-200 text-civic-950 text-sm">
+      <span id="status-message"></span>
+      <button type="button" id="dismiss-status" class="text-xs font-semibold text-civic-800 hover:underline">Dismiss</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- VIEW 1 (DEFAULT): HOME + EMBEDDED LIVE DASHBOARD -->
+    <section id="view-home" class="view-section">
+      <div class="civic-grid border-b border-slatex-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Hero variants">
+              <button type="button" data-variant="value" class="variant-tab px-4 py-2 rounded-xl text-xs font-semibold bg-civic-800 text-white" data-i18n="tabValue">01 · Value & Relief</button>
+              <button type="button" data-variant="momentum" class="variant-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-800 border border-slatex-200" data-i18n="tabMomentum">02 · Local Momentum</button>
+              <button type="button" data-variant="contrast" class="variant-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-800 border border-slatex-200" data-i18n="tabContrast">03 · Credibility</button>
+            </div>
+            <button type="button" data-open-riding class="text-xs font-semibold text-civic-800 hover:underline" data-i18n="lookupRidingBtn">Find Your Riding →</button>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slatex-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-7 p-7 sm:p-12 flex flex-col justify-center">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-civic-50 border border-civic-100 text-civic-800 text-xs font-semibold w-fit mb-4" data-i18n="heroEyebrow">Canada Federal Platform</span>
+              <h1 id="hero-headline" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950 leading-[1.08]"></h1>
+              <p id="hero-subhead" class="mt-4 text-base sm:text-lg text-slatex-600 leading-relaxed"></p>
+              <div class="mt-7 flex flex-wrap gap-3">
+                <button type="button" data-open-contrib class="px-6 py-3.5 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold text-sm" data-i18n="donateBtn">Donate</button>
+                <button type="button" data-route="plan" class="px-6 py-3.5 rounded-xl border border-slatex-300 bg-white hover:bg-slatex-100 text-slatex-900 font-semibold text-sm" data-i18n="explorePlanBtn">Explore Our Plan</button>
+              </div>
+              <p id="hero-trust" class="mt-5 text-xs sm:text-sm text-slatex-600"></p>
+            </div>
+            <div class="lg:col-span-5 bg-civic-900 text-white p-7 sm:p-10 space-y-4">
+              <div class="text-xs font-semibold uppercase tracking-wider text-civic-100" data-i18n="briefsHeading">30-Second Policy Briefs</div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <div class="text-xs font-semibold text-civic-100" data-i18n="plankHousingTitle">Non-Market Housing & Renter Shield</div>
+                <p class="text-xs text-white/85 mt-1" data-i18n="plankHousingSummary">Federal co-op capital, public land lock-ins, and tenant protection standards.</p>
+                <button type="button" data-open-brief="housing" class="mt-2 text-xs font-semibold text-civic-100 underline" data-i18n="readBriefBtn">Read policy brief →</button>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <div class="text-xs font-semibold text-civic-100" data-i18n="plankGridTitle">East-West Clean Grid & Heat-Pump Parity</div>
+                <p class="text-xs text-white/85 mt-1" data-i18n="plankGridSummary">Inter-provincial transmission corridors and upfront rebates for winter bills.</p>
+                <button type="button" data-open-brief="grid" class="mt-2 text-xs font-semibold text-civic-100 underline" data-i18n="readBriefBtn">Read policy brief →</button>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <div class="text-xs font-semibold text-civic-100" data-i18n="plankTaxTitle">Fair Taxation & Offshore Enforcement</div>
+                <p class="text-xs text-white/85 mt-1" data-i18n="plankTaxSummary">Close loopholes and fund housing, pharmacare, and clean-grid offsets.</p>
+                <button type="button" data-open-brief="taxation" class="mt-2 text-xs font-semibold text-civic-100 underline" data-i18n="readBriefBtn">Read policy brief →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Embedded Live Dashboard inside Home -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-civic-50 border border-civic-100 text-civic-800 text-xs font-semibold mb-3" data-i18n="dashKicker">Live Hub Snapshot · EN/FR</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slatex-950" data-i18n="dashTitle">Campaign & EDA Dashboard</h2>
+          <p class="mt-2 text-sm sm:text-base text-slatex-600 max-w-3xl" data-i18n="dashSubhead">Track live petition signatures, event RSVPs, policy briefs, and simulated CiviCRM contributions across the connected hub.</p>
+        </div>
+
+        <!-- KPI Row -->
+        <div id="dash-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+        <!-- Activity Breakdown -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slatex-200 p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-slatex-950" data-i18n="dashMomentumTitle">Petition Momentum</h3>
+              <button type="button" data-route="action" class="text-xs font-semibold text-civic-800 hover:underline" data-i18n="dashOpenActions">Open Take Action →</button>
+            </div>
+            <div id="dash-petition-bars" class="space-y-4"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-slatex-200 p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-slatex-950" data-i18n="dashEventsTitle">Upcoming Event RSVPs</h3>
+              <button type="button" data-route="events" class="text-xs font-semibold text-civic-800 hover:underline" data-i18n="dashOpenEvents">Open Events →</button>
+            </div>
+            <div id="dash-events-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: OUR PLAN (Filters + Cards + Expandable Policy Briefs) -->
+    </section>
+
+    <!-- VIEW 3: OUR PLAN (Filters + Cards + Expandable Policy Briefs) -->
+    <section id="view-plan" class="view-section hidden">
+      <div class="civic-grid border-b border-slatex-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="planTitle">Our Plan: Costed, scannable federal commitments.</h1>
+          <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-3xl" data-i18n="planSubhead">Filter by pillar, open any plank brief for audience callouts and funding guardrails, or switch to EN/FR.</p>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-civic-800 text-white" data-i18n="filterAll">All Pillars</button>
+          <button type="button" data-filter="housing" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="filterHousing">Housing</button>
+          <button type="button" data-filter="climate" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="filterClimate">Clean Grid</button>
+          <button type="button" data-filter="tax" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="filterTax">Fair Taxation</button>
+        </div>
+
+        <div id="planks-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+        <!-- Expandable Policy Brief Drawer -->
+        <div id="policy-brief-drawer" class="hidden rounded-3xl bg-white border-2 border-civic-600 shadow-lg p-6 sm:p-8 space-y-6">
+          <div class="flex items-start justify-between gap-4 pb-4 border-b border-slatex-200">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-civic-700" id="brief-kicker"></span>
+              <h2 class="text-2xl font-bold text-slatex-950 mt-1" id="brief-title"></h2>
+            </div>
+            <button type="button" id="close-brief-drawer" class="px-3.5 py-2 rounded-xl border border-slatex-300 text-xs font-semibold text-slatex-800 hover:bg-slatex-100" data-i18n="closeBriefBtn">Collapse Brief</button>
+          </div>
+          <div id="brief-audiences" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-slatex-100 p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slatex-700" data-i18n="briefJurisdictionLabel">Jurisdiction & Levers</div>
+              <ul id="brief-jurisdiction" class="mt-2.5 space-y-2 text-sm text-slatex-800 list-disc pl-5"></ul>
+            </div>
+            <div class="rounded-2xl bg-civic-50 border border-civic-200 p-5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-civic-800" data-i18n="briefGuardrailsLabel">Funding & Guardrails</div>
+              <ul id="brief-guardrails" class="mt-2.5 space-y-2 text-sm text-slatex-800 list-disc pl-5"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: THE MOVEMENT -->
+    <section id="view-movement" class="view-section hidden">
+      <div class="civic-grid border-b border-slatex-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="movementTitle">The Movement: Charter values backed by proof.</h1>
+          <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-3xl" data-i18n="movementSubhead">Every principle connects to a concrete legislative lever, a riding hub, or a 60-second action.</p>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div id="movement-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        <div class="rounded-3xl bg-civic-950 text-white p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-civic-100" data-i18n="movementBridgeKicker">Turn Values Into Organizing</div>
+            <p class="text-sm text-white/85 mt-1" data-i18n="movementBridgeCopy">Sign an active brief, join a riding EDA, or pitch in with a tax-credited contribution.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" data-route="action" class="px-4 py-2.5 rounded-xl bg-white text-civic-950 text-xs font-semibold" data-i18n="routeAction">Take Action</button>
+            <button type="button" data-route="volunteer" class="px-4 py-2.5 rounded-xl bg-civic-700 text-white text-xs font-semibold" data-i18n="routeVolunteer">Volunteer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: NEWS -->
+    <section id="view-news" class="view-section hidden">
+      <div class="civic-grid border-b border-slatex-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="newsTitle">Newsroom: Statements & policy dispatches.</h1>
+          <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-3xl" data-i18n="newsSubhead">Filter by category or search headlines, then jump straight into the related plank or petition.</p>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-news-cat="all" class="news-pill px-4 py-2 rounded-xl text-xs font-semibold bg-civic-800 text-white" data-i18n="newsCatAll">All Releases</button>
+            <button type="button" data-news-cat="statements" class="news-pill px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="newsCatStatements">Statements</button>
+            <button type="button" data-news-cat="policy" class="news-pill px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="newsCatPolicy">Policy Briefs</button>
+            <button type="button" data-news-cat="caucus" class="news-pill px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="newsCatCaucus">Caucus</button>
+          </div>
+          <input type="search" id="news-search" placeholder="Search news..." class="px-4 py-2.5 rounded-xl border border-slatex-300 bg-white text-sm w-full sm:w-64" />
+        </div>
+        <div id="news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: EVENTS (Format Filters + Inline RSVP Drawer) -->
+    <section id="view-events" class="view-section hidden">
+      <div class="civic-grid border-b border-slatex-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="eventsTitle">Organize in your riding and online.</h1>
+          <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-3xl" data-i18n="eventsSubhead">Filter upcoming sessions by format, RSVP inline with a bilingual reminder, and connect each event to a plank.</p>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-event-fmt="all" class="event-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-civic-800 text-white" data-i18n="eventFmtAll">All Formats</button>
+          <button type="button" data-event-fmt="virtual" class="event-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="eventFmtVirtual">Virtual</button>
+          <button type="button" data-event-fmt="eda" class="event-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="eventFmtEda">EDA / In-Person</button>
+          <button type="button" data-event-fmt="calls" class="event-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="eventFmtCalls">Call Parties</button>
+        </div>
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+        <div id="rsvp-drawer" class="hidden rounded-3xl bg-white border-2 border-civic-600 shadow-lg p-6 sm:p-8 max-w-3xl">
+          <div class="flex items-start justify-between gap-4 pb-4 border-b border-slatex-200">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-civic-700" id="rsvp-event-meta"></span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slatex-950 mt-1" id="rsvp-event-heading"></h2>
+            </div>
+            <button type="button" id="close-rsvp-drawer" class="px-3.5 py-2 rounded-xl border border-slatex-300 text-xs font-semibold text-slatex-800 hover:bg-slatex-100" data-i18n="closeBriefBtn">Collapse Brief</button>
+          </div>
+          <form id="rsvp-form" class="mt-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="rsvp-name" class="block text-sm font-semibold text-slatex-900" data-i18n="petNameLabel">Full Name</label>
+                <input type="text" id="rsvp-name" required placeholder="Samira Haddad" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
+              </div>
+              <div>
+                <label for="rsvp-postal" class="block text-sm font-semibold text-slatex-900" data-i18n="petPostalLabel">Postal Code</label>
+                <input type="text" id="rsvp-postal" maxlength="7" required placeholder="V8P 1A1" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 uppercase font-semibold text-sm" />
+              </div>
+            </div>
+            <div>
+              <label for="rsvp-email" class="block text-sm font-semibold text-slatex-900" data-i18n="petEmailLabel">Email for Receipt</label>
+              <input type="email" id="rsvp-email" required placeholder="samira@example.ca" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
+            </div>
+            <label class="flex items-center justify-between p-3.5 rounded-2xl border border-slatex-200 cursor-pointer text-sm text-slatex-800">
+              <span data-i18n="rsvpReminderLabel">Send EN/FR calendar & SMS reminder</span>
+              <input type="checkbox" id="rsvp-reminder" checked class="h-5 w-5 accent-civic-700" />
+            </label>
+            <div id="rsvp-feedback" class="hidden rounded-xl px-4 py-3 text-sm"></div>
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold text-sm" data-i18n="rsvpSubmitBtn">Confirm Inline RSVP</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: TAKE ACTION (60-Second Petitions + Inline Drawer) -->
+    <section id="view-action" class="view-section hidden">
+      <div class="civic-grid border-b border-slatex-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="actionTitle">Take Action: 60-second briefs with clear targets.</h1>
+          <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-3xl" data-i18n="actionSubhead">Sign an active brief, log your riding postal code, and route straight into volunteer tracks or donations.</p>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div id="actions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        <div id="petition-drawer" class="hidden rounded-3xl bg-white border-2 border-civic-600 shadow-lg p-6 sm:p-8 max-w-3xl">
+          <div class="flex items-start justify-between gap-4 pb-4 border-b border-slatex-200">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-civic-700" id="pet-target-label"></span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slatex-950 mt-1" id="pet-heading"></h2>
+            </div>
+            <button type="button" id="close-petition-drawer" class="px-3.5 py-2 rounded-xl border border-slatex-300 text-xs font-semibold text-slatex-800 hover:bg-slatex-100" data-i18n="closeBriefBtn">Collapse Brief</button>
+          </div>
+          <form id="petition-form" class="mt-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="pet-name" class="block text-sm font-semibold text-slatex-900" data-i18n="petNameLabel">Full Name</label>
+                <input type="text" id="pet-name" required placeholder="Jordan Patel" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
+              </div>
+              <div>
+                <label for="pet-postal" class="block text-sm font-semibold text-slatex-900" data-i18n="petPostalLabel">Postal Code</label>
+                <input type="text" id="pet-postal" maxlength="7" required placeholder="V8P 1A1" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 uppercase font-semibold text-sm" />
+              </div>
+            </div>
+            <div>
+              <label for="pet-email" class="block text-sm font-semibold text-slatex-900" data-i18n="petEmailLabel">Email for Receipt</label>
+              <input type="email" id="pet-email" required placeholder="jordan@example.ca" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
+            </div>
+            <div id="petition-feedback" class="hidden rounded-xl px-4 py-3 text-sm"></div>
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold text-sm" data-i18n="petSubmitBtn">Sign 60-Second Brief</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 8: VOLUNTEER -->
+    <section id="view-volunteer" class="view-section hidden">
+      <div class="civic-grid border-b border-slatex-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="volTitle">Volunteer: Organizing doesn’t wait for the writ.</h1>
+          <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-3xl" data-i18n="volSubhead">Check your riding EDA status first, then complete a two-step sign-up with granular consent.</p>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-white rounded-3xl border border-slatex-200 p-6 sm:p-8 max-w-3xl space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label for="vol-postal" class="block text-sm font-semibold text-slatex-900" data-i18n="petPostalLabel">Postal Code</label>
+              <input type="text" id="vol-postal" maxlength="7" placeholder="V8P 1A1" class="mt-1.5 w-full px-4 py-3 rounded-xl border border-slatex-300 uppercase font-semibold text-sm" />
+            </div>
+            <div class="flex items-end">
+              <button type="button" id="vol-lookup-btn" class="w-full py-3 px-4 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold text-sm" data-i18n="volLookupBtn">Check EDA</button>
+            </div>
+          </div>
+          <div id="vol-eda-result" class="hidden rounded-2xl bg-civic-50 border border-civic-200 p-4 text-sm text-civic-950"></div>
+          <form id="vol-form" class="space-y-4 pt-2 border-t border-slatex-100">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" id="vol-name" required placeholder="Alex Mercer" class="px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
+              <input type="email" id="vol-email" required placeholder="alex@example.ca" class="px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
+            </div>
+            <label class="flex items-center justify-between p-3.5 rounded-2xl border border-slatex-200 text-sm text-slatex-800">
+              <span data-i18n="volConsentCoord">Volunteer coordination emails (required for onboarding)</span>
+              <input type="checkbox" id="vol-consent-coord" checked class="h-5 w-5 accent-civic-700" />
+            </label>
+            <div id="vol-feedback" class="hidden rounded-xl px-4 py-3 text-sm"></div>
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-civic-900 hover:bg-civic-800 text-white font-semibold text-sm" data-i18n="volSubmitBtn">Complete Volunteer Sign-Up</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick Sign-Up Section Before Footer -->
+  <section class="mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-civic-900 text-white p-7 sm:p-10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="max-w-xl">
+        <div class="text-xs font-semibold uppercase tracking-wider text-civic-100" data-i18n="signupKicker">Stay Updated · EN/FR</div>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-1" data-i18n="signupTitle">Sign up for riding & platform updates</h2>
+        <p class="text-sm text-white/85 mt-2" data-i18n="signupSubhead">Get concise policy dispatches, town-hall invites, and action alerts—no clutter.</p>
+      </div>
+      <form id="footer-signup-form" class="w-full lg:w-auto flex flex-col sm:flex-row gap-3">
+        <input type="email" id="footer-signup-email" required placeholder="you@example.ca" class="px-4 py-3 rounded-xl bg-white text-slatex-900 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-civic-500" />
+        <input type="text" id="footer-signup-postal" maxlength="7" placeholder="V8P 1A1" class="px-4 py-3 rounded-xl bg-white text-slatex-900 text-sm uppercase font-semibold w-full sm:w-32 focus:outline-none focus:ring-2 focus:ring-civic-500" />
+        <button type="submit" class="px-6 py-3 rounded-xl bg-civic-500 hover:bg-civic-600 text-white font-semibold text-sm transition-colors shrink-0" data-i18n="signupBtn">Sign Up</button>
+      </form>
+    </div>
+    <div id="footer-signup-feedback" class="hidden mt-3 rounded-xl bg-civic-50 border border-civic-200 px-4 py-3 text-sm text-civic-950"></div>
+  </section>
+
+  <!-- Minimal Bottom Footer -->
+  <footer class="mt-8 border-t border-slatex-200 bg-white/80 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slatex-500">
+      <div class="space-y-1">
+        <p data-i18n="footerLegal">Authorized by the Chief Agent · Interactive prototype (not an official Elections Canada filing).</p>
+        <p>
+          <a href="https://www.greenparty.ca" target="_blank" rel="noopener noreferrer" class="font-semibold text-civic-800 hover:underline">www.greenparty.ca</a>
+          <span class="mx-2 text-slatex-300">|</span>
+          <span>PO Box 997, Station B, Ottawa, ON K1P 5R1, Canada</span>
+        </p>
+      </div>
+      <p class="shrink-0" data-i18n="footerCopyright">© 2026 Civic Green Party Prototype</p>
+    </div>
+  </footer>
+
+  <!-- CiviCRM-Style Contribution Modal -->
+  <div id="contrib-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="contrib-title">
+    <div id="contrib-backdrop" class="fixed inset-0 bg-slatex-900/60"></div>
+    <div class="relative z-10 w-full max-w-lg rounded-3xl bg-white border border-slatex-200 shadow-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-civic-700">CiviCRM Contribution Prototype</span>
+          <h2 id="contrib-title" class="text-xl sm:text-2xl font-bold text-slatex-950 mt-1" data-i18n="contribHeading">Pitch In With Tax-Credit Relief</h2>
+        </div>
+        <button type="button" id="close-contrib-modal" aria-label="Close" class="w-10 h-10 rounded-xl text-slatex-600 hover:bg-slatex-100 inline-flex items-center justify-center">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 bg-slatex-100 p-1 rounded-2xl">
+        <button type="button" id="freq-monthly" class="py-2 rounded-xl text-xs font-semibold bg-white text-civic-950 shadow-xs" data-i18n="freqMonthly">Monthly</button>
+        <button type="button" id="freq-once" class="py-2 rounded-xl text-xs font-semibold text-slatex-600" data-i18n="freqOnce">One-Time</button>
+      </div>
+      <div id="amount-pills" class="grid grid-cols-4 gap-2">
+        <button type="button" data-amt="25" class="amt-btn py-2.5 rounded-xl border border-slatex-300 text-sm font-semibold">$25</button>
+        <button type="button" data-amt="50" class="amt-btn py-2.5 rounded-xl border border-civic-700 bg-civic-50 text-civic-900 text-sm font-semibold">$50</button>
+        <button type="button" data-amt="100" class="amt-btn py-2.5 rounded-xl border border-slatex-300 text-sm font-semibold">$100</button>
+        <button type="button" data-amt="250" class="amt-btn py-2.5 rounded-xl border border-slatex-300 text-sm font-semibold">$250</button>
+      </div>
+      <div id="tax-preview" class="rounded-2xl bg-civic-50 border border-civic-200 p-4 text-xs sm:text-sm text-civic-950"></div>
+      <form id="contrib-form" class="space-y-3">
+        <input type="text" id="donor-name" required placeholder="Full legal name (Elections Canada)" class="w-full px-4 py-3 rounded-xl border border-slatex-300 text-sm" />
+        <label class="flex items-start gap-3 text-xs text-slatex-700">
+          <input type="checkbox" id="donor-eligible" required class="mt-0.5 h-4 w-4 accent-civic-700" />
+          <span data-i18n="eligibleLabel">I am a Canadian citizen or permanent resident contributing from personal funds.</span>
+        </label>
+        <div id="contrib-feedback" class="hidden rounded-xl px-4 py-3 text-sm"></div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-civic-700 hover:bg-civic-800 text-white font-semibold text-sm" data-i18n="contribSubmitBtn">Continue Contribution</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Postal-Code Riding Lookup Modal -->
+  <div id="riding-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="riding-title">
+    <div id="riding-backdrop" class="fixed inset-0 bg-slatex-900/60"></div>
+    <div class="relative z-10 w-full max-w-md rounded-3xl bg-white border border-slatex-200 shadow-2xl p-6 sm:p-8 space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="riding-title" class="text-xl font-bold text-slatex-950" data-i18n="lookupRidingBtn">Find Your Riding</h2>
+        <button type="button" id="close-riding-modal" aria-label="Close" class="w-10 h-10 rounded-xl text-slatex-600 hover:bg-slatex-100 inline-flex items-center justify-center">✕</button>
+      </div>
+      <form id="riding-form" class="flex gap-2">
+        <input type="text" id="riding-postal" maxlength="7" placeholder="V8P 1A1" class="flex-1 px-4 py-3 rounded-xl border border-slatex-300 uppercase font-semibold text-sm" />
+        <button type="submit" class="px-5 py-3 rounded-xl bg-civic-700 text-white font-semibold text-sm" data-i18n="lookupBtn">Look Up</button>
+      </form>
+      <div id="riding-output" class="hidden rounded-2xl bg-civic-50 border border-civic-200 p-4 text-sm text-civic-950"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PLANKS = [
+        {
+          id: 'housing',
+          pillar: 'housing',
+          tag: { en: 'Housing · Federal + Co-op', fr: 'Logement · Fédéral + Coops' },
+          title: { en: 'Non-Market Housing & Renter Shield', fr: 'Logement hors marché et protection locative' },
+          summary: { en: 'Dedicated federal capital for co-ops, public land lock-ins, and tenant protection standards.', fr: 'Capitaux fédéraux dédiés aux coopératives, verrouillage foncier public et protection des locataires.' },
+          brief: {
+            kicker: { en: 'Policy Brief · /en/our-plans/affordable-housing', fr: 'Note · /fr/nos-plans/logement-abordable' },
+            audiences: [
+              { role: { en: 'Renters', fr: 'Locataires' }, desc: { en: 'Tie federal housing transfers to rent-stabilization benchmarks.', fr: 'Lier les transferts fédéraux à la stabilisation des loyers.' } },
+              { role: { en: 'Co-ops & Non-Profits', fr: 'Coopératives et OBNL' }, desc: { en: 'Low-cost acquisition financing and multi-decade affordability locks.', fr: 'Financement d’acquisition à faible coût et verrouillage durable.' } },
+              { role: { en: 'First-Time Buyers', fr: 'Premiers acheteurs' }, desc: { en: 'Curb speculative flipping while expanding entry-level supply.', fr: 'Freiner la spéculation tout en élargissant l’offre.' } },
+            ],
+            jurisdiction: [
+              { en: 'Federal: CMHC co-op financing, surplus federal land transfers, GST/HST alignment.', fr: 'Fédéral : financement SCHL, terrains fédéraux et alignement TPS/TVH.' },
+              { en: 'Provincial/Municipal: zoning reform, tenancy enforcement, inclusionary bylaws.', fr: 'Provincial/Municipal : zonage, application des baux et règlements.' },
+            ],
+            guardrails: [
+              { en: 'Public land transfers require permanent non-market covenants.', fr: 'Les cessions foncières exigent des servitudes hors marché durables.' },
+              { en: 'Funded via fair-taxation offsets and speculative-vacancy rules.', fr: 'Financé par des mesures fiscales équitables et règles sur l’inoccupation.' },
+            ],
+          },
+        },
+        {
+          id: 'grid',
+          pillar: 'climate',
+          tag: { en: 'Clean Grid · Inter-Provincial', fr: 'Réseau propre · Interprovincial' },
+          title: { en: 'East-West Clean Grid & Heat-Pump Parity', fr: 'Réseau propre est-ouest et parité thermopompes' },
+          summary: { en: 'Inter-provincial transmission corridors and upfront rebates for winter bills.', fr: 'Corridors de transport interprovinciaux et remises directes pour l’hiver.' },
+          brief: {
+            kicker: { en: 'Policy Brief · /en/our-plans/climate-action', fr: 'Note · /fr/nos-plans/action-climatique' },
+            audiences: [
+              { role: { en: 'Households', fr: 'Ménages' }, desc: { en: 'Point-of-sale heat-pump rebates and winter peak-rate relief.', fr: 'Remises thermopompes au point de vente et allègement hivernal.' } },
+              { role: { en: 'Utilities & Grid', fr: 'Réseaux et services' }, desc: { en: 'Co-financed east-west tie lines to balance hydro, wind, and solar.', fr: 'Lignes est-ouest cofinancées pour équilibrer hydro, éolien et solaire.' } },
+              { role: { en: 'Workers & Trades', fr: 'Métiers et main-d’œuvre' }, desc: { en: 'Apprenticeship pathways and domestic manufacturing procurement.', fr: 'Parcours d’apprentissage et achats industriels locaux.' } },
+            ],
+            jurisdiction: [
+              { en: 'Federal: clean electricity standards, transmission co-financing, industrial guardrails.', fr: 'Fédéral : normes d’électricité propre, cofinancement et garde-fous.' },
+              { en: 'Provincial/Municipal: utility rate design, permitting, building codes.', fr: 'Provincial/Municipal : tarification, permis et codes du bâtiment.' },
+            ],
+            guardrails: [
+              { en: 'Reallocate fossil-fuel subsidies toward grid reliability and retrofits.', fr: 'Réorienter les subventions fossiles vers le réseau et la rénovation.' },
+              { en: 'Quarterly public reporting on emissions per megawatt-hour.', fr: 'Rapports publics trimestriels sur l’intensité carbone.' },
+            ],
+          },
+        },
+        {
+          id: 'taxation',
+          pillar: 'tax',
+          tag: { en: 'Fair Taxation · Revenue Offsets', fr: 'Fiscalité équitable · Recettes' },
+          title: { en: 'Fair Taxation & Offshore Enforcement', fr: 'Fiscalité équitable et lutte extraterritoriale' },
+          summary: { en: 'Close loopholes and fund housing, pharmacare, and clean-grid offsets.', fr: 'Fermer les échappatoires et financer logement, assurance-médicaments et réseau.' },
+          brief: {
+            kicker: { en: 'Policy Brief · /en/our-plans/fair-taxation', fr: 'Note · /fr/nos-plans/fiscalite-equitable' },
+            audiences: [
+              { role: { en: 'Working Families', fr: 'Familles' }, desc: { en: 'Targeted GST/HST rebates and simplified filing for low-income earners.', fr: 'Remises TPS/TVH ciblées et déclaration simplifiée.' } },
+              { role: { en: 'Small Business', fr: 'PME' }, desc: { en: 'Predictable rates paired with stronger competition enforcement.', fr: 'Taux prévisibles et concurrence renforcée.' } },
+              { role: { en: 'Public Budgets', fr: 'Finances publiques' }, desc: { en: 'Minimum corporate tax and beneficial-ownership transparency.', fr: 'Impôt minimum des sociétés et transparence des bénéficiaires.' } },
+            ],
+            jurisdiction: [
+              { en: 'Federal: income brackets, corporate minimum tax, CRA cross-border enforcement.', fr: 'Fédéral : tranches d’imposition, impôt minimum et contrôles ARC.' },
+              { en: 'Provincial: harmonized tax-collection agreements where applicable.', fr: 'Provincial : ententes fiscales harmonisées au besoin.' },
+            ],
+            guardrails: [
+              { en: 'Dedicated revenue-to-pillar accounting published before votes.', fr: 'Comptabilité dédiée par pilier publiée avant les votes.' },
+              { en: 'Protects retirement savings and primary-residence exemptions.', fr: 'Préserve l’épargne-retraite et l’exemption de résidence principale.' },
+            ],
+          },
+        },
+      ];
+
+      const MOVEMENT_PILLARS = [
+        { title: { en: 'Ecological Wisdom', fr: 'Sagesse écologique' }, proof: { en: 'East-west grid corridors & retrofit parity', fr: 'Corridors est-ouest et rénovations' }, route: 'plan' },
+        { title: { en: 'Participatory Democracy', fr: 'Démocratie participative' }, proof: { en: 'Riding-level EDA hubs & open policy briefs', fr: 'Hubs ADC locaux et notes ouvertes' }, route: 'volunteer' },
+        { title: { en: 'Social Justice', fr: 'Justice sociale' }, proof: { en: 'Non-market co-ops & renter protections', fr: 'Coopératives et protection des locataires' }, route: 'action' },
+      ];
+
+      const NEWS_ITEMS = [
+        { id: 'n1', cat: 'policy', date: 'Jan 12', title: { en: 'Costed Housing Note Releases Co-Op Land Guardrails', fr: 'Note sur le logement : garde-fous fonciers' }, briefId: 'housing' },
+        { id: 'n2', cat: 'statements', date: 'Jan 09', title: { en: 'Statement on Winter Grid Reliability & Rebates', fr: 'Déclaration sur la fiabilité du réseau hivernal' }, briefId: 'grid' },
+        { id: 'n3', cat: 'caucus', date: 'Jan 05', title: { en: 'Caucus Calls for Offshore Tax Transparency Audit', fr: 'Le caucus demande un audit fiscal extraterritorial' }, briefId: 'taxation' },
+      ];
+
+      const EVENTS = [
+        { id: 'ev-1', fmt: 'virtual', date: { en: 'Jan 14 · 7:00 PM ET', fr: '14 janv. · 19 h HE' }, host: { en: 'Federal Housing Caucus', fr: 'Caucus logement' }, title: { en: 'Co-Op Land Trusts & Renter Shield Briefing', fr: 'Fiducies foncières et loyers' }, briefId: 'housing', rsvps: 312 },
+        { id: 'ev-2', fmt: 'eda', date: { en: 'Jan 18 · 10:30 AM PT', fr: '18 janv. · 10 h 30 HP' }, host: { en: 'Saanich—Gulf Islands EDA', fr: 'ADC Saanich—Gulf Islands' }, title: { en: 'Neighbourhood Heat-Pump & Grid Clinic', fr: 'Clinique thermopompes et réseau' }, briefId: 'grid', rsvps: 84 },
+        { id: 'ev-3', fmt: 'calls', date: { en: 'Jan 22 · 6:00 PM ET', fr: '22 janv. · 18 h HE' }, host: { en: 'Bilingual Mobilization Hub', fr: 'Hub bilingue' }, title: { en: 'Off-Cycle Tax-Offset Call Party', fr: 'Appel sur la fiscalité équitable' }, briefId: 'taxation', rsvps: 146 },
+      ];
+
+      const PETITIONS = [
+        { id: 'p-housing', target: { en: 'Minister of Housing', fr: 'Ministre du Logement' }, title: { en: 'Lock Federal Land Into Non-Market Co-Ops', fr: 'Verrouiller les terrains fédéraux en coopératives' }, briefId: 'housing', count: 14280 },
+        { id: 'p-grid', target: { en: 'Energy & Natural Resources', fr: 'Ressources naturelles' }, title: { en: 'Fast-Track East-West Clean Grid Interties', fr: 'Accélérer les interconnexions propres est-ouest' }, briefId: 'grid', count: 9840 },
+        { id: 'p-tax', target: { en: 'Finance Committee', fr: 'Comité des finances' }, title: { en: 'Publish Annual Tax-Gap & Offset Receipts', fr: 'Publier le bilan annuel des écarts fiscaux' }, briefId: 'taxation', count: 11520 },
+      ];
+
+      const HERO_COPY = {
+        en: {
+          value: { headline: 'Lower bills today. Cleaner power for good.', subhead: 'Practical federal action on housing, grid modernization, and fair taxation.', trust: 'Eligible for federal political tax credits — up to 75% back on the first $400.' },
+          momentum: { headline: 'A Canada you can afford to build a life in.', subhead: 'Organize in your riding with costed planks, bilingual briefs, and local EDAs.', trust: 'Postal-code riding lookup connects you directly with local organizers.' },
+          contrast: { headline: 'Climate leadership that lowers household costs.', subhead: 'Replace fossil subsidies with co-op housing, clean transmission, and offsets.', trust: 'Jurisdiction levers and funding guardrails published on every brief.' },
+        },
+        fr: {
+          value: { headline: 'Des factures plus basses. Une énergie propre durable.', subhead: 'Action fédérale concrète sur le logement, le réseau propre et la fiscalité.', trust: 'Admissible au crédit d’impôt fédéral — jusqu’à 75 % sur les premiers 400 $.' },
+          momentum: { headline: 'Un Canada où bâtir sa vie reste abordable.', subhead: 'Mobilisez-vous avec des notes chiffrées, des fiches bilingues et les ADC.', trust: 'La recherche par code postal vous relie aux équipes locales.' },
+          contrast: { headline: 'Un leadership climatique qui allège les ménages.', subhead: 'Réorienter les subventions vers les coopératives, le réseau et l’équité.', trust: 'Compétences et garde-fous budgétaires affichés sur chaque fiche.' },
+        },
+      };
+
+      const COPY = {
+        en: {
+          brandName: 'Civic Green Party',
+          routeHome: 'Home', routePlan: 'Our Plan', routeMovement: 'The Movement', routeNews: 'News', routeEvents: 'Events', routeAction: 'Take Action', routeVolunteer: 'Volunteer', routeDashboard: 'Dashboard',
+          dashKicker: 'Live Hub Snapshot · EN/FR',
+          dashTitle: 'Campaign & EDA Dashboard',
+          dashSubhead: 'Track live petition signatures, event RSVPs, policy briefs, and simulated CiviCRM contributions across the connected hub.',
+          dashMomentumTitle: 'Petition Momentum',
+          dashOpenActions: 'Open Take Action →',
+          dashEventsTitle: 'Upcoming Event RSVPs',
+          dashOpenEvents: 'Open Events →',
+          donateBtn: 'Donate', lookupRidingBtn: 'Find Your Riding', lookupBtn: 'Look Up',
+          tabValue: '01 · Value & Relief', tabMomentum: '02 · Local Momentum', tabContrast: '03 · Credibility',
+          heroEyebrow: 'Canada Federal Platform', explorePlanBtn: 'Explore Our Plan', briefsHeading: '30-Second Policy Briefs',
+          plankHousingTitle: 'Non-Market Housing & Renter Shield', plankHousingSummary: 'Federal co-op capital, public land lock-ins, and tenant protection standards.',
+          plankGridTitle: 'East-West Clean Grid & Heat-Pump Parity', plankGridSummary: 'Inter-provincial transmission corridors and upfront rebates for winter bills.',
+          plankTaxTitle: 'Fair Taxation & Offshore Enforcement', plankTaxSummary: 'Close loopholes and fund housing, pharmacare, and clean-grid offsets.',
+          readBriefBtn: 'Read policy brief →', closeBriefBtn: 'Collapse Brief',
+          planTitle: 'Our Plan: Costed, scannable federal commitments.', planSubhead: 'Filter by pillar, open any plank brief for audience callouts and funding guardrails, or switch to EN/FR.',
+          filterAll: 'All Pillars', filterHousing: 'Housing', filterClimate: 'Clean Grid', filterTax: 'Fair Taxation',
+          briefJurisdictionLabel: 'Jurisdiction & Levers', briefGuardrailsLabel: 'Funding & Guardrails',
+          movementTitle: 'The Movement: Charter values backed by proof.', movementSubhead: 'Every principle connects to a concrete legislative lever, a riding hub, or a 60-second action.',
+          movementBridgeKicker: 'Turn Values Into Organizing', movementBridgeCopy: 'Sign an active brief, join a riding EDA, or pitch in with a tax-credited contribution.',
+          newsTitle: 'Newsroom: Statements & policy dispatches.', newsSubhead: 'Filter by category or search headlines, then jump straight into the related plank or petition.',
+          newsCatAll: 'All Releases', newsCatStatements: 'Statements', newsCatPolicy: 'Policy Briefs', newsCatCaucus: 'Caucus',
+          eventsTitle: 'Organize in your riding and online.', eventsSubhead: 'Filter upcoming sessions by format, RSVP inline with a bilingual reminder, and connect each event to a plank.',
+          eventFmtAll: 'All Formats', eventFmtVirtual: 'Virtual', eventFmtEda: 'EDA / In-Person', eventFmtCalls: 'Call Parties',
+          rsvpReminderLabel: 'Send EN/FR calendar & SMS reminder', rsvpSubmitBtn: 'Confirm Inline RSVP',
+          actionTitle: 'Take Action: 60-second briefs with clear targets.', actionSubhead: 'Sign an active brief, log your riding postal code, and route straight into volunteer tracks or donations.',
+          petNameLabel: 'Full Name', petPostalLabel: 'Postal Code', petEmailLabel: 'Email for Receipt', petSubmitBtn: 'Sign 60-Second Brief',
+          volTitle: 'Volunteer: Organizing doesn’t wait for the writ.', volSubhead: 'Check your riding EDA status first, then complete a two-step sign-up with granular consent.',
+          volLookupBtn: 'Check EDA', volConsentCoord: 'Volunteer coordination emails (required for onboarding)', volSubmitBtn: 'Complete Volunteer Sign-Up',
+          contribHeading: 'Pitch In With Tax-Credit Relief', freqMonthly: 'Monthly', freqOnce: 'One-Time',
+          eligibleLabel: 'I am a Canadian citizen or permanent resident contributing from personal funds.', contribSubmitBtn: 'Continue Contribution',
+          signupKicker: 'Stay Updated · EN/FR', signupTitle: 'Sign up for riding & platform updates', signupSubhead: 'Get concise policy dispatches, town-hall invites, and action alerts—no clutter.', signupBtn: 'Sign Up',
+          footerLegal: 'Authorized by the Chief Agent · Interactive prototype (not an official Elections Canada filing).',
+          footerCopyright: '© 2026 Civic Green Party Prototype',
+        },
+        fr: {
+          brandName: 'Parti vert civique',
+          routeHome: 'Accueil', routePlan: 'Notre plan', routeMovement: 'Le mouvement', routeNews: 'Actualités', routeEvents: 'Événements', routeAction: 'Passer à l’action', routeVolunteer: 'Bénévolat', routeDashboard: 'Tableau de bord',
+          dashKicker: 'Aperçu en direct · EN/FR',
+          dashTitle: 'Tableau de bord de campagne',
+          dashSubhead: 'Suivez les signatures, inscriptions aux événements, notes politiques et contributions CiviCRM simulées.',
+          dashMomentumTitle: 'Progression des pétitions',
+          dashOpenActions: 'Ouvrir Passer à l’action →',
+          dashEventsTitle: 'Inscriptions aux événements',
+          dashOpenEvents: 'Ouvrir Événements →',
+          donateBtn: 'Donner', lookupRidingBtn: 'Circonscription', lookupBtn: 'Rechercher',
+          tabValue: '01 · Valeur et soulagement', tabMomentum: '02 · Élan local', tabContrast: '03 · Crédibilité',
+          heroEyebrow: 'Plateforme fédérale', explorePlanBtn: 'Voir Notre plan', briefsHeading: 'Aperçus en 30 secondes',
+          plankHousingTitle: 'Logement hors marché et protection locative', plankHousingSummary: 'Capitaux fédéraux dédiés aux coopératives, verrouillage foncier public et protection des locataires.',
+          plankGridTitle: 'Réseau propre est-ouest et parité thermopompes', plankGridSummary: 'Corridors de transport interprovinciaux et remises directes pour l’hiver.',
+          plankTaxTitle: 'Fiscalité équitable et lutte extraterritoriale', plankTaxSummary: 'Fermer les échappatoires et financer logement, assurance-médicaments et réseau.',
+          readBriefBtn: 'Lire la fiche →', closeBriefBtn: 'Réduire',
+          planTitle: 'Notre plan : engagements fédéraux chiffrés.', planSubhead: 'Filtrez par pilier, ouvrez une fiche détaillée ou basculez en EN/FR.',
+          filterAll: 'Tous les piliers', filterHousing: 'Logement', filterClimate: 'Réseau propre', filterTax: 'Fiscalité équitable',
+          briefJurisdictionLabel: 'Compétences et leviers', briefGuardrailsLabel: 'Financement et garde-fous',
+          movementTitle: 'Le mouvement : valeurs ancrées dans les faits.', movementSubhead: 'Chaque principe mène à un levier concret, une ADC ou une action de 60 secondes.',
+          movementBridgeKicker: 'Passer des valeurs à l’action', movementBridgeCopy: 'Signez une note, joignez une ADC ou contribuez avec crédit d’impôt.',
+          newsTitle: 'Actualités : déclarations et notes politiques.', newsSubhead: 'Filtrez par catégorie ou recherchez un titre, puis ouvrez la fiche associée.',
+          newsCatAll: 'Tous les communiqués', newsCatStatements: 'Déclarations', newsCatPolicy: 'Notes politiques', newsCatCaucus: 'Caucus',
+          eventsTitle: 'Mobilisez-vous en ligne et dans votre circonscription.', eventsSubhead: 'Filtrez par format, inscrivez-vous sur place avec rappel bilingue.',
+          eventFmtAll: 'Tous les formats', eventFmtVirtual: 'Virtuel', eventFmtEda: 'ADC / En personne', eventFmtCalls: 'Appels collectifs',
+          rsvpReminderLabel: 'Envoyer un rappel calendrier et SMS EN/FR', rsvpSubmitBtn: 'Confirmer l’inscription',
+          actionTitle: 'Passer à l’action : notes de 60 secondes.', actionSubhead: 'Appuyez une note, indiquez votre code postal et passez au bénévolat ou au don.',
+          petNameLabel: 'Nom complet', petPostalLabel: 'Code postal', petEmailLabel: 'Courriel de reçu', petSubmitBtn: 'Signer la note (60 s)',
+          volTitle: 'Bénévolat : l’organisation n’attend pas le déclenchement.', volSubhead: 'Vérifiez votre ADC puis validez votre inscription avec consentement granulaire.',
+          volLookupBtn: 'Vérifier l’ADC', volConsentCoord: 'Courriels de coordination bénévole (requis pour l’accueil)', volSubmitBtn: 'Terminer l’inscription',
+          contribHeading: 'Contribuer avec crédit d’impôt', freqMonthly: 'Mensuel', freqOnce: 'Ponctuel',
+          eligibleLabel: 'Je suis citoyen·ne canadien·ne ou résident·e permanent·e et je donne sur mes fonds personnels.', contribSubmitBtn: 'Continuer la contribution',
+          signupKicker: 'Rester informé·e · EN/FR', signupTitle: 'Inscrivez-vous aux nouvelles locales', signupSubhead: 'Recevez des notes politiques concises, invitations et alertes d’action.', signupBtn: 'S’inscrire',
+          footerLegal: 'Autorisé par l’agent principal · Prototype interactif (non officiel auprès d’Élections Canada).',
+          footerCopyright: '© 2026 Prototype Parti vert civique',
+        },
+      };
+
+      let route = 'home';
+      let lang = 'en';
+      let variant = 'value';
+      let activeFilter = 'all';
+      let activeNewsCat = 'all';
+      let activeEventFmt = 'all';
+      let newsQuery = '';
+      let contribFreq = 'monthly';
+      let contribAmt = 50;
+      let activePetition = PETITIONS[0];
+      let activeEvent = EVENTS[0];
+      let simulatedRaised = 42850;
+      let simulatedVolunteers = 612;
+
+      function showBanner(msg) {
+        const banner = document.getElementById('status-banner');
+        const text = document.getElementById('status-message');
+        if (banner && text) {
+          text.textContent = msg;
+          banner.classList.remove('hidden');
+        }
+      }
+
+      function updateTaxPreview() {
+        const annual = contribFreq === 'monthly' ? contribAmt * 12 : contribAmt;
+        let credit = 0;
+        if (annual <= 400) {
+          credit = annual * 0.75;
+        } else if (annual <= 750) {
+          credit = 300 + (annual - 400) * 0.5;
+        } else {
+          credit = 475 + (annual - 750) * (1 / 3);
+        }
+        credit = Math.min(650, credit);
+        const netCost = Math.max(0, annual - credit);
+        const preview = document.getElementById('tax-preview');
+        if (preview) {
+          preview.innerHTML = lang === 'en'
+            ? `Estimated annual credit: <strong>$${credit.toFixed(0)}</strong> on <strong>$${annual}</strong> (net cost <strong>$${netCost.toFixed(0)}</strong>).`
+            : `Crédit annuel estimé : <strong>${credit.toFixed(0)} $</strong> sur <strong>${annual} $</strong> (coût net <strong>${netCost.toFixed(0)} $</strong>).`;
+        }
+        document.querySelectorAll('.amt-btn').forEach((btn) => {
+          const active = Number(btn.getAttribute('data-amt')) === contribAmt;
+          btn.className = active
+            ? 'amt-btn py-2.5 rounded-xl border border-civic-700 bg-civic-50 text-civic-900 text-sm font-semibold'
+            : 'amt-btn py-2.5 rounded-xl border border-slatex-300 text-sm font-semibold';
+        });
+        const mBtn = document.getElementById('freq-monthly');
+        const oBtn = document.getElementById('freq-once');
+        if (mBtn && oBtn) {
+          mBtn.className = contribFreq === 'monthly' ? 'py-2 rounded-xl text-xs font-semibold bg-white text-civic-950 shadow-xs' : 'py-2 rounded-xl text-xs font-semibold text-slatex-600';
+          oBtn.className = contribFreq === 'once' ? 'py-2 rounded-xl text-xs font-semibold bg-white text-civic-950 shadow-xs' : 'py-2 rounded-xl text-xs font-semibold text-slatex-600';
+        }
+      }
+
+      function setRoute(nextRoute) {
+        route = nextRoute;
+        document.querySelectorAll('.view-section').forEach((sec) => {
+          sec.classList.toggle('hidden', sec.id !== `view-${route}`);
+        });
+        document.querySelectorAll('.route-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-route') === route;
+          btn.className = active
+            ? 'route-btn px-3 py-2 rounded-xl text-xs font-semibold bg-civic-800 text-white shadow-xs transition-all'
+            : 'route-btn px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:text-slatex-950 transition-all';
+        });
+        const sub = document.getElementById('header-sub');
+        if (sub) sub.textContent = `/${lang}/${route === 'home' ? '' : route} · Connected Hub`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderHero() {
+        const v = HERO_COPY[lang][variant];
+        document.getElementById('hero-headline').textContent = v.headline;
+        document.getElementById('hero-subhead').textContent = v.subhead;
+        document.getElementById('hero-trust').textContent = v.trust;
+        document.querySelectorAll('.variant-tab').forEach((tab) => {
+          const active = tab.getAttribute('data-variant') === variant;
+          tab.className = active
+            ? 'variant-tab px-4 py-2 rounded-xl text-xs font-semibold bg-civic-800 text-white'
+            : 'variant-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-800 border border-slatex-200';
+        });
+      }
+
+      function openBrief(id) {
+        const plank = PLANKS.find((p) => p.id === id);
+        if (!plank) return;
+        setRoute('plan');
+        const drawer = document.getElementById('policy-brief-drawer');
+        document.getElementById('brief-kicker').textContent = plank.brief.kicker[lang];
+        document.getElementById('brief-title').textContent = plank.title[lang];
+        document.getElementById('brief-audiences').innerHTML = plank.brief.audiences.map((a) => `
+          <div class="rounded-2xl bg-civic-50 border border-civic-100 p-4">
+            <div class="text-xs font-bold text-civic-900">${a.role[lang]}</div>
+            <p class="text-xs text-slatex-700 mt-1">${a.desc[lang]}</p>
+          </div>
+        `).join('');
+        document.getElementById('brief-jurisdiction').innerHTML = plank.brief.jurisdiction.map((j) => `<li>${j[lang]}</li>`).join('');
+        document.getElementById('brief-guardrails').innerHTML = plank.brief.guardrails.map((g) => `<li>${g[lang]}</li>`).join('');
+        drawer.classList.remove('hidden');
+        drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function renderPlanks() {
+        const grid = document.getElementById('planks-grid');
+        const items = activeFilter === 'all' ? PLANKS : PLANKS.filter((p) => p.pillar === activeFilter);
+        document.querySelectorAll('.filter-pill').forEach((pill) => {
+          const active = pill.getAttribute('data-filter') === activeFilter;
+          pill.className = active
+            ? 'filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-civic-800 text-white'
+            : 'filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200';
+        });
+        grid.innerHTML = items.map((p) => `
+          <article class="bg-white rounded-3xl border border-slatex-200 p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-civic-50 text-civic-800 border border-civic-100">${p.tag[lang]}</span>
+              <h2 class="text-lg font-bold text-slatex-950 mt-4">${p.title[lang]}</h2>
+              <p class="text-sm text-slatex-600 mt-2">${p.summary[lang]}</p>
+            </div>
+            <button type="button" data-open-brief="${p.id}" class="mt-6 w-full py-2.5 rounded-xl bg-civic-700 hover:bg-civic-800 text-white text-xs font-semibold">${lang === 'en' ? 'Open Policy Brief' : 'Ouvrir la fiche'}</button>
+          </article>
+        `).join('');
+        grid.querySelectorAll('[data-open-brief]').forEach((btn) => btn.addEventListener('click', () => openBrief(btn.getAttribute('data-open-brief'))));
+      }
+
+      function renderMovement() {
+        const grid = document.getElementById('movement-grid');
+        grid.innerHTML = MOVEMENT_PILLARS.map((m) => `
+          <article class="bg-white rounded-3xl border border-slatex-200 p-6 flex flex-col justify-between">
+            <div>
+              <h2 class="text-lg font-bold text-slatex-950">${m.title[lang]}</h2>
+              <p class="text-sm text-slatex-600 mt-2">${m.proof[lang]}</p>
+            </div>
+            <button type="button" data-route="${m.route}" class="mt-6 text-left text-xs font-semibold text-civic-800 hover:underline">${lang === 'en' ? 'Explore route →' : 'Explorer →'}</button>
+          </article>
+        `).join('');
+        grid.querySelectorAll('[data-route]').forEach((btn) => btn.addEventListener('click', () => setRoute(btn.getAttribute('data-route'))));
+      }
+
+      function renderNews() {
+        const grid = document.getElementById('news-grid');
+        document.querySelectorAll('.news-pill').forEach((pill) => {
+          const active = pill.getAttribute('data-news-cat') === activeNewsCat;
+          pill.className = active
+            ? 'news-pill px-4 py-2 rounded-xl text-xs font-semibold bg-civic-800 text-white'
+            : 'news-pill px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-700 border border-slatex-200';
+        });
+        const items = NEWS_ITEMS.filter((n) => {
+          const catOk = activeNewsCat === 'all' || n.cat === activeNewsCat;
+          const qOk = !newsQuery || n.title[lang].toLowerCase().includes(newsQuery);
+          return catOk && qOk;
+        });
+        grid.innerHTML = items.map((n) => `
+          <article class="bg-white rounded-3xl border border-slatex-200 p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-semibold text-civic-800">${n.date} · ${n.cat.toUpperCase()}</span>
+              <h2 class="text-lg font-bold text-slatex-950 mt-2">${n.title[lang]}</h2>
+            </div>
+            <div class="mt-6 flex items-center justify-between">
+              <button type="button" data-open-brief="${n.briefId}" class="text-xs font-semibold text-civic-800 hover:underline">${lang === 'en' ? 'Related Plank →' : 'Fiche liée →'}</button>
+              <button type="button" data-route="action" class="text-xs font-semibold text-slatex-700 hover:underline">${lang === 'en' ? 'Sign Brief' : 'Signer'}</button>
+            </div>
+          </article>
+        `).join('');
+        grid.querySelectorAll('[data-open-brief]').forEach((btn) => btn.addEventListener('click', () => openBrief(btn.getAttribute('data-open-brief'))));
+        grid.querySelectorAll('[data-route]').forEach((btn) => btn.addEventListener('click', () => setRoute(btn.getAttribute('data-route'))));
+      }
+
+      function renderEvents() {
+        const grid = document.getElementById('events-grid');
+        document.querySelectorAll('.event-pill').forEach((pill) => {
+          const active = pill.getAttribute('data-event-fmt') === activeEventFmt;
+          pill.className = active
+            ? 'event-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-civic-800 text-white'
+            : 'event-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200';
+        });
+        const items = activeEventFmt === 'all' ? EVENTS : EVENTS.filter((ev) => ev.fmt === activeEventFmt);
+        grid.innerHTML = items.map((ev) => `
+          <article class="bg-white rounded-3xl border border-slatex-200 p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-[11px] font-semibold text-civic-800">${ev.date[lang]} · ${ev.host[lang]}</div>
+              <h2 class="text-lg font-bold text-slatex-950 mt-2">${ev.title[lang]}</h2>
+              <div class="mt-3 text-xs font-semibold text-slatex-700">${ev.rsvps} ${lang === 'en' ? 'RSVPs confirmed' : 'inscriptions'}</div>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-2">
+              <button type="button" data-rsvp-id="${ev.id}" class="px-4 py-2 rounded-xl bg-civic-700 text-white text-xs font-semibold">${lang === 'en' ? 'RSVP Inline' : 'S’inscrire'}</button>
+              <button type="button" data-open-brief="${ev.briefId}" class="text-xs font-semibold text-civic-800 hover:underline">${lang === 'en' ? 'Related Plank →' : 'Fiche liée →'}</button>
+            </div>
+          </article>
+        `).join('');
+        grid.querySelectorAll('[data-rsvp-id]').forEach((btn) => btn.addEventListener('click', () => {
+          const ev = EVENTS.find((item) => item.id === btn.getAttribute('data-rsvp-id'));
+          if (!ev) return;
+          activeEvent = ev;
+          document.getElementById('rsvp-event-meta').textContent = `${ev.date[lang]} · ${ev.host[lang]}`;
+          document.getElementById('rsvp-event-heading').textContent = ev.title[lang];
+          document.getElementById('rsvp-feedback').classList.add('hidden');
+          const drawer = document.getElementById('rsvp-drawer');
+          drawer.classList.remove('hidden');
+          drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }));
+        grid.querySelectorAll('[data-open-brief]').forEach((btn) => btn.addEventListener('click', () => openBrief(btn.getAttribute('data-open-brief'))));
+      }
+
+      function renderActions() {
+        const grid = document.getElementById('actions-grid');
+        if (!grid) return;
+        grid.innerHTML = PETITIONS.map((p) => `
+          <article class="bg-white rounded-3xl border border-slatex-200 p-6 flex flex-col justify-between">
+            <div>
+              <div class="text-[11px] font-semibold text-civic-800">${p.target[lang]}</div>
+              <h2 class="text-lg font-bold text-slatex-950 mt-2">${p.title[lang]}</h2>
+              <div class="mt-3 text-xs font-semibold text-slatex-700">${p.count.toLocaleString()} ${lang === 'en' ? 'signatures' : 'signatures'}</div>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-2">
+              <button type="button" data-pet-id="${p.id}" class="px-4 py-2 rounded-xl bg-civic-700 text-white text-xs font-semibold">${lang === 'en' ? 'Sign Brief' : 'Signer'}</button>
+              <button type="button" data-open-brief="${p.briefId}" class="text-xs font-semibold text-civic-800 hover:underline">${lang === 'en' ? 'Read Plank →' : 'Voir la fiche →'}</button>
+            </div>
+          </article>
+        `).join('');
+        grid.querySelectorAll('[data-pet-id]').forEach((btn) => btn.addEventListener('click', () => {
+          const pet = PETITIONS.find((item) => item.id === btn.getAttribute('data-pet-id'));
+          if (!pet) return;
+          activePetition = pet;
+          document.getElementById('pet-target-label').textContent = pet.target[lang];
+          document.getElementById('pet-heading').textContent = pet.title[lang];
+          document.getElementById('petition-feedback').classList.add('hidden');
+          const drawer = document.getElementById('petition-drawer');
+          drawer.classList.remove('hidden');
+          drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }));
+        grid.querySelectorAll('[data-open-brief]').forEach((btn) => btn.addEventListener('click', () => openBrief(btn.getAttribute('data-open-brief'))));
+      }
+
+      function renderDashboard() {
+        const totalSigs = PETITIONS.reduce((sum, p) => sum + p.count, 0);
+        const totalRsvps = EVENTS.reduce((sum, ev) => sum + ev.rsvps, 0);
+        const kpisEl = document.getElementById('dash-kpis');
+        if (kpisEl) {
+          const cards = [
+            { label: lang === 'en' ? 'Petition Signatures' : 'Signatures', value: totalSigs.toLocaleString(), sub: lang === 'en' ? '3 active briefs' : '3 notes actives' },
+            { label: lang === 'en' ? 'Event RSVPs' : 'Inscriptions', value: totalRsvps.toLocaleString(), sub: lang === 'en' ? 'Virtual, EDA & calls' : 'Virtuel, ADC et appels' },
+            { label: lang === 'en' ? 'Volunteers Registered' : 'Bénévoles inscrits', value: simulatedVolunteers.toLocaleString(), sub: lang === 'en' ? 'Riding-routed' : 'Par circonscription' },
+            { label: lang === 'en' ? 'CiviCRM Contributions' : 'Contributions CiviCRM', value: `$${simulatedRaised.toLocaleString()}`, sub: lang === 'en' ? 'Simulated prototype' : 'Prototype simulé' },
+          ];
+          kpisEl.innerHTML = cards.map((c) => `
+            <div class="bg-white rounded-3xl border border-slatex-200 p-6 shadow-xs">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slatex-500">${c.label}</div>
+              <div class="text-3xl font-extrabold text-civic-950 mt-2">${c.value}</div>
+              <div class="text-xs text-civic-700 font-medium mt-1">${c.sub}</div>
+            </div>
+          `).join('');
+        }
+
+        const barsEl = document.getElementById('dash-petition-bars');
+        if (barsEl) {
+          const goal = 18000;
+          barsEl.innerHTML = PETITIONS.map((p) => {
+            const pct = Math.min(100, Math.round((p.count / goal) * 100));
+            return `
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                  <span class="font-semibold text-slatex-900">${p.title[lang]}</span>
+                  <span class="font-semibold text-civic-800">${p.count.toLocaleString()} / ${goal.toLocaleString()}</span>
+                </div>
+                <div class="h-2.5 w-full rounded-full bg-slatex-100 overflow-hidden">
+                  <div class="h-full rounded-full bg-civic-700 transition-all duration-300" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const evEl = document.getElementById('dash-events-list');
+        if (evEl) {
+          evEl.innerHTML = EVENTS.map((ev) => `
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slatex-100 border border-slatex-200">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-civic-800">${ev.date[lang]}</div>
+                <div class="text-sm font-bold text-slatex-900 truncate">${ev.title[lang]}</div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-full bg-white text-civic-900 text-xs font-bold border border-slatex-200">${ev.rsvps}</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      function applyLang() {
+        const t = COPY[lang];
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (t[key]) el.textContent = t[key];
+        });
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-lang') === lang;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = active
+            ? 'lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-civic-900 shadow-sm'
+            : 'lang-btn px-2.5 py-1.5 text-xs font-semibold rounded-lg text-slatex-600 hover:text-slatex-900';
+        });
+        renderHero();
+        renderPlanks();
+        renderMovement();
+        renderNews();
+        renderEvents();
+        renderActions();
+        renderDashboard();
+        updateTaxPreview();
+        setRoute(route);
+      }
+
+      // Event wiring
+      document.querySelectorAll('[data-route]').forEach((btn) => btn.addEventListener('click', () => {
+        setRoute(btn.getAttribute('data-route'));
+        document.getElementById('mobile-drawer').classList.add('hidden');
+      }));
+      document.querySelectorAll('[data-lang]').forEach((btn) => btn.addEventListener('click', () => {
+        lang = btn.getAttribute('data-lang');
+        applyLang();
+      }));
+      document.querySelectorAll('[data-variant]').forEach((tab) => tab.addEventListener('click', () => {
+        variant = tab.getAttribute('data-variant');
+        renderHero();
+      }));
+      document.querySelectorAll('[data-open-brief]').forEach((btn) => btn.addEventListener('click', () => openBrief(btn.getAttribute('data-open-brief'))));
+      document.getElementById('close-brief-drawer').addEventListener('click', () => document.getElementById('policy-brief-drawer').classList.add('hidden'));
+      document.querySelectorAll('.filter-pill').forEach((p) => p.addEventListener('click', () => { activeFilter = p.getAttribute('data-filter'); renderPlanks(); }));
+      document.querySelectorAll('.news-pill').forEach((p) => p.addEventListener('click', () => { activeNewsCat = p.getAttribute('data-news-cat'); renderNews(); }));
+      document.getElementById('news-search').addEventListener('input', (e) => { newsQuery = e.target.value.trim().toLowerCase(); renderNews(); });
+      document.querySelectorAll('.event-pill').forEach((p) => p.addEventListener('click', () => { activeEventFmt = p.getAttribute('data-event-fmt'); renderEvents(); }));
+      document.getElementById('close-rsvp-drawer').addEventListener('click', () => document.getElementById('rsvp-drawer').classList.add('hidden'));
+      document.getElementById('close-petition-drawer').addEventListener('click', () => document.getElementById('petition-drawer').classList.add('hidden'));
+
+      document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        activeEvent.rsvps += 1;
+        renderEvents();
+        renderDashboard();
+        const fb = document.getElementById('rsvp-feedback');
+        fb.className = 'rounded-xl bg-civic-50 border border-civic-200 px-4 py-3 text-sm text-civic-950';
+        fb.textContent = lang === 'en' ? 'RSVP confirmed.' : 'Inscription confirmée.';
+        fb.classList.remove('hidden');
+        showBanner(`RSVP confirmed: ${activeEvent.title[lang]}.`);
+      });
+
+      document.getElementById('petition-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        activePetition.count += 1;
+        renderActions();
+        renderDashboard();
+        const fb = document.getElementById('petition-feedback');
+        fb.className = 'rounded-xl bg-civic-50 border border-civic-200 px-4 py-3 text-sm text-civic-950';
+        fb.textContent = lang === 'en' ? 'Brief signed.' : 'Note signée.';
+        fb.classList.remove('hidden');
+        showBanner(`Signed: ${activePetition.title[lang]}.`);
+      });
+
+      document.getElementById('vol-lookup-btn').addEventListener('click', () => {
+        const raw = document.getElementById('vol-postal').value.trim().toUpperCase();
+        const out = document.getElementById('vol-eda-result');
+        out.textContent = raw ? `${raw} · Active EDA hub matched.` : 'Enter a postal code first.';
+        out.classList.remove('hidden');
+      });
+      document.getElementById('vol-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        simulatedVolunteers += 1;
+        renderDashboard();
+        const fb = document.getElementById('vol-feedback');
+        fb.className = 'rounded-xl bg-civic-50 border border-civic-200 px-4 py-3 text-sm text-civic-950';
+        fb.textContent = lang === 'en' ? 'Volunteer onboarding saved.' : 'Inscription bénévole enregistrée.';
+        fb.classList.remove('hidden');
+      });
+
+      // Modals
+      const contribModal = document.getElementById('contrib-modal');
+      document.querySelectorAll('[data-open-contrib]').forEach((b) => b.addEventListener('click', () => { contribModal.classList.remove('hidden'); contribModal.classList.add('flex'); }));
+      document.getElementById('close-contrib-modal').addEventListener('click', () => { contribModal.classList.add('hidden'); contribModal.classList.remove('flex'); });
+      document.getElementById('contrib-backdrop').addEventListener('click', () => { contribModal.classList.add('hidden'); contribModal.classList.remove('flex'); });
+      document.getElementById('freq-monthly').addEventListener('click', () => { contribFreq = 'monthly'; updateTaxPreview(); });
+      document.getElementById('freq-once').addEventListener('click', () => { contribFreq = 'once'; updateTaxPreview(); });
+      document.querySelectorAll('.amt-btn').forEach((b) => b.addEventListener('click', () => { contribAmt = Number(b.getAttribute('data-amt')); updateTaxPreview(); }));
+      document.getElementById('contrib-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        simulatedRaised += contribAmt;
+        renderDashboard();
+        const fb = document.getElementById('contrib-feedback');
+        fb.className = 'rounded-xl bg-civic-50 border border-civic-200 px-4 py-3 text-sm text-civic-950';
+        fb.textContent = lang === 'en' ? `Simulated $${contribAmt} contribution recorded.` : `Contribution simulée de ${contribAmt} $ enregistrée.`;
+        fb.classList.remove('hidden');
+      });
+
+      const ridingModal = document.getElementById('riding-modal');
+      document.querySelectorAll('[data-open-riding]').forEach((b) => b.addEventListener('click', () => { ridingModal.classList.remove('hidden'); ridingModal.classList.add('flex'); }));
+      document.getElementById('close-riding-modal').addEventListener('click', () => { ridingModal.classList.add('hidden'); ridingModal.classList.remove('flex'); });
+      document.getElementById('riding-backdrop').addEventListener('click', () => { ridingModal.classList.add('hidden'); ridingModal.classList.remove('flex'); });
+      document.getElementById('riding-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = document.getElementById('riding-postal').value.trim().toUpperCase();
+        const out = document.getElementById('riding-output');
+        out.textContent = `${raw || 'V8P 1A1'} → Saanich—Gulf Islands (Sample Riding)`;
+        out.classList.remove('hidden');
+      });
+
+      // Drawer
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('open-drawer-btn').addEventListener('click', () => drawer.classList.remove('hidden'));
+      document.getElementById('close-drawer-btn').addEventListener('click', () => drawer.classList.add('hidden'));
+      document.getElementById('drawer-backdrop').addEventListener('click', () => drawer.classList.add('hidden'));
+      document.getElementById('dismiss-status').addEventListener('click', () => document.getElementById('status-banner').classList.add('hidden'));
+
+      // Footer Sign-Up Form
+      document.getElementById('footer-signup-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('footer-signup-email').value.trim();
+        const postal = document.getElementById('footer-signup-postal').value.trim().toUpperCase();
+        const fb = document.getElementById('footer-signup-feedback');
+        fb.textContent = lang === 'en'
+          ? `Signed up ${email}${postal ? ` (${postal})` : ''} for hub updates.`
+          : `${email}${postal ? ` (${postal})` : ''} est inscrit·e aux nouvelles.`;
+        fb.classList.remove('hidden');
+        e.target.reset();
+      });
+
+      applyLang();
+    })();
+  </script>
+</body>
+</html>
