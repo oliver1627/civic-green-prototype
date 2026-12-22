@@ -368,6 +368,22 @@
             <button type="button" data-open-contrib class="px-4 py-2 rounded-xl bg-civic-800 hover:bg-civic-900 text-white text-xs font-semibold">Donate Today</button>
           </div>
         </div>
+
+        <!-- Turn Values Into Organizing Bridge -->
+        <div class="rounded-3xl bg-civic-950 text-white p-7 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-widest text-civic-100">Turn Values Into Organizing</div>
+            <p class="text-sm text-white/85 mt-1">Sign an active brief, join a riding EDA, or pitch in with a tax-credited contribution.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" data-route="action" class="px-5 py-2.5 rounded-xl bg-white text-civic-950 text-xs sm:text-sm font-semibold hover:bg-civic-50 transition-colors">
+              Take Action
+            </button>
+            <button type="button" data-route="dashboard" class="px-5 py-2.5 rounded-xl bg-civic-800 text-white border border-white/15 text-xs sm:text-sm font-semibold hover:bg-civic-700 transition-colors">
+              Volunteer
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -956,7 +972,7 @@
           bar.innerHTML = categories.map((c) => {
             const active = activeMovementCategory === c.id;
             return `<button type="button" data-mov-cat="${c.id}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-              active ? 'glass-active text-white' : 'glass-pill text-slatex-800 hover:bg-white'
+              active ? 'glass-active text-white' : 'glass-pill text-slate-800 hover:bg-white'
             }">${c.label}</button>`;
           }).join('');
 
