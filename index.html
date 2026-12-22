@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -55,9 +55,9 @@
       border: 1px solid rgba(13, 59, 46, 0.14);
     }
     .glass-active {
-      background: #FFFFFF;
-      color: #0D3B2E;
-      border: 1px solid rgba(13, 59, 46, 0.2);
+      background: #FFFFFF !important;
+      color: #0D3B2E !important;
+      border: 1px solid rgba(13, 59, 46, 0.22) !important;
       box-shadow: 0 2px 8px -2px rgba(13, 59, 46, 0.16);
     }
     /* Conservation green hover with crisp white text across nav, dropdowns, and filters */
@@ -138,6 +138,7 @@
             <button type="button" role="menuitem" data-route="dashboard" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-wwf-ink hover:bg-wwf-mist transition-colors cursor-pointer">Volunteer Hub</button>
             <a role="menuitem" href="https://www.greenparty.ca/en/membership" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-wwf-ink hover:bg-wwf-mist transition-colors">Become a Member</a>
             <button type="button" role="menuitem" data-open-riding class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-wwf-ink hover:bg-wwf-mist transition-colors cursor-pointer">Find Your Riding</button>
+            <button type="button" role="menuitem" data-open-drawer="sgi" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-wwf-ink hover:bg-wwf-mist transition-colors cursor-pointer">Inspect 2023-59012 Drawer</button>
             <a role="menuitem" href="https://www.greenparty.ca/en/become-a-candidate" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-wwf-ink hover:bg-wwf-mist transition-colors">Become a Candidate</a>
           </div>
         </div>
@@ -230,6 +231,9 @@
                 <span data-i18n="findRiding">Find Your Riding</span>
                 <span aria-hidden="true">→</span>
               </button>
+              <button type="button" data-open-drawer="sgi" class="px-5 py-3 rounded-full bg-white/10 border border-white/25 text-white hover:bg-white/20 text-sm font-semibold transition-all cursor-pointer">
+                Inspect 2023-59012
+              </button>
             </div>
           </div>
 
@@ -273,7 +277,7 @@
       <div class="bg-white border-b border-wwf-pine/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-3">
           <div class="text-xs font-bold uppercase tracking-widest text-wwf-forest">Conservation &amp; Affordability</div>
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-wwf-pine">
+          <h1 id="plan-heading" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-wwf-pine">
             Our Plan: Costed, scannable federal commitments.
           </h1>
           <p class="text-base sm:text-lg text-wwf-muted max-w-3xl">
@@ -325,7 +329,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
         <div>
           <div class="text-xs font-bold uppercase tracking-widest text-wwf-forest">Mobilize</div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-wwf-pine mt-1">Take Action</h2>
+          <h2 id="action-heading" class="text-3xl sm:text-4xl font-extrabold text-wwf-pine mt-1">Take Action</h2>
           <p class="text-wwf-muted mt-2">Sign active petitions and record your commitment in the live dashboard.</p>
         </div>
         <div id="petitions-list" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
@@ -343,7 +347,7 @@
           <div class="float-card w-32 h-40 mx-auto rounded-3xl bg-white p-4 flex items-center justify-center">
             <img src="https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1.svg" alt="Green Party emblem" class="w-full h-full object-contain" onerror="this.style.display='none'" />
           </div>
-          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white">The Movement</h1>
+          <h1 id="movement-heading" class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white">The Movement</h1>
           <p class="text-base sm:text-lg text-white/85 max-w-2xl mx-auto">
             We are more than a political party—we are a movement powered by people like you, working together to build a better Canada for people and the planet.
           </p>
@@ -432,9 +436,10 @@
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div class="text-xs font-bold uppercase tracking-widest text-wwf-forest">localStorage Persisted</div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-wwf-pine mt-1">Live Organizing Dashboard</h2>
+            <h2 id="dash-heading" class="text-3xl sm:text-4xl font-extrabold text-wwf-pine mt-1">Live Organizing Dashboard</h2>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-open-drawer="sgi" class="px-4 py-2 rounded-full bg-wwf-mist border border-wwf-pine/20 text-wwf-pine text-xs font-semibold cursor-pointer">Inspect 2023-59012</button>
             <button type="button" id="dash-export-btn" class="px-4 py-2 rounded-full bg-wwf-pine hover:bg-wwf-forest text-white text-xs font-semibold cursor-pointer">Export JSON</button>
             <button type="button" id="dash-reset-btn" class="px-4 py-2 rounded-full bg-white border border-wwf-pine/25 text-wwf-pine hover:bg-wwf-mist text-xs font-semibold cursor-pointer">Reset</button>
           </div>
@@ -450,8 +455,9 @@
           </div>
           <div class="rounded-2xl bg-white border border-wwf-pine/15 p-6 shadow-xs">
             <div class="text-xs font-semibold text-wwf-muted uppercase">Saved Riding</div>
-            <div id="dash-riding" class="text-lg font-bold text-wwf-pine mt-2">Not set yet</div>
+            <div id="dash-riding" class="text-lg font-bold text-wwf-pine mt-2">Saanich—Gulf Islands</div>
             <div id="dash-pledges" class="text-xs font-semibold text-wwf-forest mt-2">Pledges: $0 CAD (0)</div>
+            <div id="dash-eda-summary" class="text-xs text-wwf-muted mt-1">EDA Signups: 0 · Drawer RSVPs: 0</div>
           </div>
         </div>
       </div>
@@ -462,7 +468,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
         <div>
           <div class="text-xs font-bold uppercase tracking-widest text-wwf-forest">Dispatches</div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-wwf-pine mt-1">News and Press Releases</h2>
+          <h2 id="news-heading" class="text-3xl sm:text-4xl font-extrabold text-wwf-pine mt-1">News and Press Releases</h2>
         </div>
         <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </div>
@@ -473,7 +479,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
         <div>
           <div class="text-xs font-bold uppercase tracking-widest text-wwf-forest">Town Halls</div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-wwf-pine mt-1">Events &amp; Town Halls</h2>
+          <h2 id="events-heading" class="text-3xl sm:text-4xl font-extrabold text-wwf-pine mt-1">Events &amp; Town Halls</h2>
         </div>
         <div id="events-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
       </div>
@@ -488,9 +494,9 @@
           <p class="text-xs sm:text-sm text-white/80">Get concise policy dispatches, town-hall invites, and action alerts—no clutter.</p>
         </div>
         <form id="prefooter-signup-form" class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
-          <input type="email" required placeholder="Email Address" class="px-4 py-2.5 rounded-full bg-white text-wwf-ink text-sm w-full sm:w-52 focus:outline-none" />
-          <input type="text" maxlength="7" placeholder="Postal Code" class="px-3.5 py-2.5 rounded-full bg-white text-wwf-ink text-sm uppercase w-full sm:w-28 focus:outline-none" />
-          <button type="submit" class="px-5 py-2.5 rounded-full bg-wwf-leaf hover:bg-wwf-forest text-white text-sm font-semibold shrink-0 transition-colors cursor-pointer">
+          <input type="email" required placeholder="Email Address" class="px-4 py-2.5 rounded-xl bg-white text-wwf-ink text-sm w-full sm:w-52 focus:outline-none" />
+          <input type="text" maxlength="7" placeholder="Postal Code" class="px-3.5 py-2.5 rounded-xl bg-white text-wwf-ink text-sm uppercase w-full sm:w-28 focus:outline-none" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-wwf-leaf hover:bg-wwf-forest text-white text-sm font-semibold shrink-0 transition-colors cursor-pointer">
             Sign Up
           </button>
         </form>
@@ -512,6 +518,7 @@
           <h3 class="font-bold text-wwf-pine">Take Action</h3>
           <button type="button" data-route="action" class="block text-wwf-muted hover:text-wwf-forest cursor-pointer">Petitions</button>
           <button type="button" data-open-riding class="block text-wwf-muted hover:text-wwf-forest cursor-pointer">Find Your Riding</button>
+          <button type="button" data-open-drawer="sgi" class="block text-wwf-muted hover:text-wwf-forest cursor-pointer">2023-59012 Drawer</button>
           <button type="button" data-open-contrib class="block text-wwf-muted hover:text-wwf-forest cursor-pointer">Donate</button>
         </div>
         <div class="space-y-2.5">
@@ -526,7 +533,7 @@
         </div>
       </div>
 
-      <div class="border-t border-wwf-pine/15 pt-6 text-center text-xs text-wwf-muted space-y-1">
+      <div class="border-t border-wwf-pine/10 pt-6 text-center text-xs text-wwf-muted space-y-1">
         <div>Authorized by the Chief Agent · Interactive prototype (not an official Elections Canada filing).</div>
         <div class="font-semibold text-wwf-pine">www.greenparty.ca</div>
         <div>© 2026 Civic Green Party Prototype</div>
@@ -534,46 +541,311 @@
     </div>
   </footer>
 
-  <!-- Riding Lookup Modal -->
-  <div id="riding-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-wwf-pine/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="riding-modal-title">
+  <!-- Drawer Backdrop (z-40) -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-40 hidden bg-wwf-pine/55 backdrop-blur-xs" aria-hidden="true"></div>
+
+  <!-- In-App Riding Detail Drawer (#riding-detail-drawer, z-50) -->
+  <aside
+    id="riding-detail-drawer"
+    class="fixed inset-y-0 right-0 z-50 hidden w-full max-w-xl bg-white border-l border-wwf-pine/20 shadow-2xl flex-col"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-riding-title"
+  >
+    <div class="px-6 py-5 bg-wwf-pine text-white flex items-start justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="drawer-slug-badge" class="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold uppercase tracking-wider text-emerald-100">
+            Prototype / Legacy 2023 Slug: 2023-59012
+          </span>
+          <span id="drawer-mapping-pill" class="px-2.5 py-0.5 rounded-full bg-wwf-leaf/30 text-[11px] font-semibold text-white">
+            Primary District
+          </span>
+        </div>
+        <h2 id="drawer-riding-title" class="text-2xl font-extrabold leading-tight">Saanich—Gulf Islands</h2>
+        <p id="drawer-riding-subtitle" class="text-xs text-white/80">British Columbia · Saanich / Sidney</p>
+      </div>
+      <button
+        type="button"
+        id="close-drawer-btn"
+        class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold cursor-pointer shrink-0"
+        aria-label="Close riding detail drawer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="p-6 overflow-y-auto space-y-5 flex-1">
+      <div class="rounded-2xl bg-wwf-surface border border-wwf-pine/15 p-4 space-y-2 text-xs text-wwf-muted">
+        <div class="font-bold text-wwf-pine uppercase tracking-wider text-[11px]">Redistribution &amp; Slug Verification Note</div>
+        <p id="drawer-slug-note">
+          Keyed to 2023-59012 as a prototype/legacy 2023 representation-order slug. Elections Canada redistribution IDs can differ from legacy slugs (for example, 59029 appears in 2025 results snapshots), so verify final district boundaries before filing.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="rounded-2xl bg-white border border-wwf-pine/15 p-4 space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-wwf-muted">Local EDA &amp; MP Context</div>
+          <div id="drawer-mp-name" class="text-sm font-extrabold text-wwf-pine">Elizabeth May</div>
+          <p id="drawer-mp-note" class="text-xs text-wwf-muted">Re-elected April 28, 2025 (31,199 votes, ~39.1%); Parliamentary Leader following Mike Morrice becoming GPC leader on Nov 14, 2026.</p>
+          <div class="pt-2 flex flex-wrap gap-3 text-xs font-semibold">
+            <a id="drawer-eda-link" href="https://sgi.edagreens.ca/" target="_blank" rel="noopener noreferrer" class="text-wwf-forest hover:underline">Saanich—Gulf Islands EDA ↗</a>
+            <a id="drawer-hoc-link" href="https://www.ourcommons.ca/members/en/elizabeth-may(2897)" target="_blank" rel="noopener noreferrer" class="text-wwf-pine hover:underline">House of Commons ↗</a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-wwf-surface border border-wwf-pine/15 p-4 space-y-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-wwf-muted">Town Hall &amp; Readiness</div>
+          <div id="drawer-townhall-title" class="text-sm font-extrabold text-wwf-pine">Coastal Grid &amp; Housing Town Hall · Hybrid</div>
+          <p id="drawer-townhall-meta" class="text-xs text-wwf-muted">Sidney &amp; Livestream · EN/FR brief</p>
+          <div id="drawer-fsa-list" class="pt-2 text-xs font-bold text-wwf-forest">FSAs: V8L, V8M, V8S, V0S</div>
+        </div>
+      </div>
+
+      <!-- Embedded EDA Volunteer Signup (Save / Edit / Clear) -->
+      <form id="drawer-volunteer-form" class="rounded-2xl bg-wwf-mist/70 border border-wwf-pine/15 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-wwf-pine">EDA Volunteer Signup</h3>
+          <span id="drawer-volunteer-badge" class="px-2.5 py-0.5 rounded-full bg-white text-wwf-pine text-[11px] font-bold">Not signed up</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="drawer-vol-name" type="text" required placeholder="Your name" class="px-3 py-2 rounded-xl bg-white border border-wwf-pine/20 text-xs" />
+          <input id="drawer-vol-email" type="email" required placeholder="you@example.ca" class="px-3 py-2 rounded-xl bg-white border border-wwf-pine/20 text-xs" />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="submit" id="drawer-vol-submit-btn" class="flex-1 py-2.5 rounded-xl bg-wwf-pine hover:bg-wwf-forest text-white text-xs font-bold transition-colors cursor-pointer">
+            Join EDA Volunteer Desk
+          </button>
+          <button type="button" id="drawer-vol-clear-btn" class="hidden px-4 py-2.5 rounded-xl bg-white hover:bg-wwf-surface border border-wwf-pine/25 text-wwf-pine text-xs font-bold transition-colors cursor-pointer">
+            Clear Signup
+          </button>
+        </div>
+      </form>
+
+      <!-- Embedded Actions: Town Hall RSVP + Donate -->
+      <div class="flex flex-wrap gap-3">
+        <button
+          type="button"
+          id="drawer-rsvp-btn"
+          class="flex-1 px-4 py-3 rounded-xl bg-wwf-surface hover:bg-wwf-mist border border-wwf-pine/25 text-wwf-pine text-xs font-bold transition-colors cursor-pointer"
+        >
+          RSVP to Town Hall
+        </button>
+        <button
+          type="button"
+          id="drawer-donate-btn"
+          class="flex-1 px-4 py-3 rounded-xl bg-wwf-leaf hover:bg-wwf-forest text-white text-xs font-bold transition-colors cursor-pointer"
+        >
+          Donate to Riding
+        </button>
+      </div>
+
+      <!-- Secondary Official Link -->
+      <div class="pt-3 border-t border-wwf-pine/15 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <span class="text-wwf-muted">Secondary external reference:</span>
+        <a
+          id="drawer-official-link"
+          href="https://www.greenparty.ca/en/riding/2023-59012"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-wwf-pine hover:text-wwf-forest underline"
+        >
+          Official GPC Profile (2023-59012) ↗
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Riding Lookup Modal (z-50) -->
+  <div id="riding-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-wwf-pine/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="riding-modal-title">
     <div class="w-full max-w-md rounded-3xl bg-white p-6 sm:p-7 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 id="riding-modal-title" class="text-xl font-bold text-wwf-pine">Find Your Riding</h3>
-        <button type="button" id="close-riding-modal" class="px-3 py-1 rounded-full bg-wwf-surface text-xs font-semibold text-wwf-pine cursor-pointer">Close</button>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-wwf-forest">Prototype FSA Index</span>
+          <h3 id="riding-modal-title" class="text-xl font-extrabold text-wwf-pine">Find Your Riding</h3>
+        </div>
+        <button type="button" id="close-riding-modal" class="w-9 h-9 rounded-xl bg-wwf-mist text-wwf-pine font-bold cursor-pointer" aria-label="Close riding modal">✕</button>
       </div>
-      <input id="riding-search-input" type="text" placeholder="Search FSA or riding (V8L, N2H, Kitchener, Saanich)..." class="w-full px-4 py-2.5 rounded-xl bg-wwf-surface border border-wwf-pine/15 text-sm" />
-      <div id="riding-results" class="space-y-2 max-h-60 overflow-y-auto"></div>
+      <input id="riding-search-input" type="text" placeholder="Postal code / FSA (e.g. V8L, V9A, N2H) or riding..." class="w-full px-4 py-2.5 rounded-xl bg-wwf-surface border border-wwf-pine/20 text-sm uppercase focus:outline-none focus:border-wwf-forest" />
+      <p id="riding-modal-hint" class="text-xs text-wwf-muted">Select a riding to save and open its in-app 2023-59012 detail drawer.</p>
+      <div id="riding-results" class="space-y-2 max-h-64 overflow-y-auto"></div>
     </div>
   </div>
 
-  <!-- Contribution / Donation Modal -->
-  <div id="contrib-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-wwf-pine/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="contrib-modal-title">
+  <!-- Contribution Pledge Modal (#contrib-modal, z-[60] so it stacks above the drawer) -->
+  <div id="contrib-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-wwf-pine/65 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="contrib-title">
     <div class="w-full max-w-md rounded-3xl bg-white p-6 sm:p-7 shadow-2xl space-y-5">
-      <div class="flex items-center justify-between">
-        <h3 id="contrib-modal-title" class="text-xl font-bold text-wwf-pine">Donate to Civic Green</h3>
-        <button type="button" id="close-contrib-modal" class="px-3 py-1 rounded-full bg-wwf-surface text-xs font-semibold text-wwf-pine cursor-pointer">Close</button>
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div id="contrib-riding-context" class="text-[11px] font-bold uppercase tracking-wider text-wwf-forest">Tax-Creditable Prototype · 2023-59012</div>
+          <h3 id="contrib-title" class="text-xl font-extrabold text-wwf-pine">Support Local Organizing</h3>
+        </div>
+        <button type="button" id="close-contrib-btn" class="w-9 h-9 rounded-xl bg-wwf-mist text-wwf-pine font-bold cursor-pointer" aria-label="Close contribution modal">✕</button>
       </div>
-      <div class="grid grid-cols-4 gap-2 text-sm font-bold">
-        <button type="button" data-contrib-preset="5" class="contrib-preset py-2.5 rounded-xl bg-wwf-surface text-wwf-pine hover:bg-wwf-mist cursor-pointer">$5</button>
-        <button type="button" data-contrib-preset="15" class="contrib-preset py-2.5 rounded-xl bg-wwf-surface text-wwf-pine hover:bg-wwf-mist cursor-pointer">$15</button>
-        <button type="button" data-contrib-preset="25" class="contrib-preset py-2.5 rounded-xl bg-wwf-pine text-white cursor-pointer">$25</button>
-        <button type="button" data-contrib-preset="50" class="contrib-preset py-2.5 rounded-xl bg-wwf-surface text-wwf-pine hover:bg-wwf-mist cursor-pointer">$50</button>
+      <div class="grid grid-cols-4 gap-2">
+        <button type="button" data-amt="15" class="contrib-amt py-2.5 rounded-xl border border-wwf-pine/20 text-sm font-bold text-wwf-pine cursor-pointer">$15</button>
+        <button type="button" data-amt="35" class="contrib-amt py-2.5 rounded-xl bg-wwf-pine text-white text-sm font-bold cursor-pointer">$35</button>
+        <button type="button" data-amt="75" class="contrib-amt py-2.5 rounded-xl border border-wwf-pine/20 text-sm font-bold text-wwf-pine cursor-pointer">$75</button>
+        <button type="button" data-amt="150" class="contrib-amt py-2.5 rounded-xl border border-wwf-pine/20 text-sm font-bold text-wwf-pine cursor-pointer">$150</button>
       </div>
       <form id="contrib-form" class="space-y-3">
-        <input id="contrib-amount" type="number" min="1" value="25" required class="w-full px-4 py-2.5 rounded-xl bg-wwf-surface border border-wwf-pine/15 text-sm font-semibold" />
-        <button type="submit" class="w-full py-3 rounded-full bg-wwf-forest hover:bg-wwf-pine text-white text-sm font-semibold cursor-pointer">Record Simulated Pledge</button>
-        <p id="contrib-status" class="text-xs font-semibold text-wwf-forest min-h-[1rem]"></p>
+        <input id="contrib-name" type="text" required placeholder="Full legal name (Elections Canada prototype)" class="w-full px-4 py-2.5 rounded-xl bg-wwf-surface border border-wwf-pine/20 text-sm" />
+        <input id="contrib-postal" type="text" required maxlength="7" placeholder="Postal code (e.g. V8L 1A1)" class="w-full px-4 py-2.5 rounded-xl bg-wwf-surface border border-wwf-pine/20 text-sm uppercase" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-wwf-forest hover:bg-wwf-pine text-white text-sm font-bold cursor-pointer">
+          Record Pledge (<span id="contrib-btn-amt">$35</span> CAD)
+        </button>
       </form>
-      <p class="text-[11px] text-wwf-muted border-t border-wwf-pine/10 pt-3">
-        Prototype simulation only. Official contributions are subject to Elections Canada eligibility and limits.
-      </p>
     </div>
   </div>
 
   <script>
-    (function () {
-      const STORAGE_KEY = 'civic_green_spa_wwf_v1';
-      const BASE_SIGNATURES = 18420;
+    (() => {
+      const STORAGE_KEY = 'civic_green_spa_conservation_v1';
+
+      // 12 Costed Federal Planks for Our Plan
+      const PLAN_PLANKS = [
+        { id: 'coop-housing', pillar: 'housing', cost: '$4.2B / yr', title: '100,000 Non-Market & Co-op Homes', summary: 'Dedicated federal capital and low-cost land trusts for permanent community-owned housing.', audiences: ['Renters', 'First-Time Buyers', 'Municipalities'], levers: ['CMHC co-op acquisition fund', 'Federal surplus land transfer'], guardrails: ['50-year affordability covenants', 'Annual PBO cost audit'] },
+        { id: 'renter-shield', pillar: 'housing', cost: 'Federal Framework', title: 'National Renoviction & Price-Gouging Shield', summary: 'Tie federal infrastructure transfers to tenant protections and corporate REIT transparency.', audiences: ['Tenants', 'Seniors', 'Students'], levers: ['Transfer-payment conditions', 'Beneficial ownership registry'], guardrails: ['Small-landlord exemption tiers', 'Provincial consultation pact'] },
+        { id: 'east-west-grid', pillar: 'climate', cost: '$6.8B / yr', title: 'East–West Clean Grid Interties', summary: 'High-voltage transmission corridors linking hydro, wind, and solar across provinces.', audiences: ['Grid Operators', 'Trades', 'Rural Communities'], levers: ['Canada Infrastructure Bank bonds', 'Streamlined corridor permits'], guardrails: ['FPIC co-development agreements', 'Domestic cable procurement'] },
+        { id: 'heat-pump-retrofit', pillar: 'climate', cost: '$2.4B / yr', title: 'Zero-Upfront Heat Pump & Envelope Program', summary: 'Direct-install electrification for cold-climate homes with bill-neutral repayment.', audiences: ['Homeowners', 'Rural Households', 'HVAC Apprentices'], levers: ['Interest-free utility on-bill financing', 'Bulk procurement rebates'], guardrails: ['Income-indexed grants first', 'Verified COP performance floor'] },
+        { id: 'coastal-watersheds', pillar: 'climate', cost: '$1.1B / yr', title: 'Coastal Watersheds & Marine Protection', summary: 'Fund kelp restoration, eelgrass sanctuaries, and working-waterfront transition grants.', audiences: ['Coastal Ridings', 'Fishers', 'Conservationists'], levers: ['DFO habitat restoration fund', 'Community stewardship leases'], guardrails: ['No displacement of small harbours', 'Science-led monitoring'] },
+        { id: 'billionaire-wealth-tax', pillar: 'tax', cost: '+$14.5B rev', title: 'Progressive Net-Worth & Excess Profit Levy', summary: 'Modest annual surtax on ultra-high net worth above $50M and windfall fossil margins.', audiences: ['Working Families', 'Small Business', 'Health Systems'], levers: ['CRA valuation schedules', 'Minimum corporate tax floor'], guardrails: ['Zero impact on primary homes', 'Ring-fenced social transfers'] },
+        { id: 'loophole-closure', pillar: 'tax', cost: '+$5.2B rev', title: 'Offshore Havens & Stock-Buyback Parity', summary: 'Close tax-haven treaty leakage and align equity-compensation rules with wage earners.', audiences: ['Tax Fairness Advocates', 'Public Services', 'Workers'], levers: ['Automatic treaty reporting', 'Buyback excise parity'], guardrails: ['R&D credit protection', 'Clear transition window'] },
+        { id: 'pharmacare-dental', pillar: 'tax', cost: '$3.9B / yr', title: 'Universal Preventative Care & Mental Health', summary: 'Expand essential prescriptions, dental diagnostics, and community crisis clinics.', audiences: ['Families', 'Gig Workers', 'Caregivers'], levers: ['Bulk formulary purchasing', 'Direct provincial top-ups'], guardrails: ['Generic-first stewardship', 'Multi-year fiscal cap'] },
+        { id: 'rural-transit', pillar: 'housing', cost: '$1.9B / yr', title: 'Intercity Rail & Ferry Electrification', summary: 'Restore reliable regional rail corridors and low-emission coastal ferry connections.', audiences: ['Island & Valley Ridings', 'Commuters', 'Accessibility Advocates'], levers: ['VIA & marine fleet recapitalization', 'Unified regional passes'], guardrails: ['On-time service KPIs', 'Accessible station standards'] },
+        { id: 'nature-positive-agri', pillar: 'climate', cost: '$1.5B / yr', title: 'Regenerative Soil & Young Farmer Mentorship', summary: 'Reward cover cropping, hedgerows, and generational farm transfers with multi-year contracts.', audiences: ['Farmers', 'Agronomists', 'Food Banks'], levers: ['Crop-insurance risk sharing', 'Land-access tax credits'], guardrails: ['Voluntary producer enrollment', 'Streamlined paperwork'] },
+        { id: 'civic-democracy', pillar: 'tax', cost: '$0.2B / yr', title: 'Proportional Representation & Citizens Assemblies', summary: 'Replace winner-take-all distortions with regional proportional ballots and binding policy juries.', audiences: ['Voters in Swing Ridings', 'Youth', 'Civic Groups'], levers: ['National Citizens Assembly', 'Lowered youth voting access'], guardrails: ['Independent boundary commission', 'Bilingual civic explainers'] },
+        { id: 'clean-industrial-pact', pillar: 'climate', cost: '$3.1B / yr', title: 'Green Steel, Cement & Union Apprenticeships', summary: 'Buy-clean public procurement paired with prevailing-wage training guarantees.', audiences: ['Steelworkers', 'Builders', 'Procurement Officers'], levers: ['Federal green-procurement mandate', 'Apprenticeship wage top-ups'], guardrails: ['Milestone-based disbursements', 'Local content verification'] },
+      ];
+
+      // 6 Global Green Values
+      const MOVEMENT_VALUES = [
+        { key: 'ecology', title: 'Ecological Wisdom', desc: 'Keep human activity inside planetary boundaries—protecting watersheds, forests, and biodiversity.' },
+        { key: 'justice', title: 'Social Justice', desc: 'Guarantee housing, healthcare, and dignified livelihoods so no community is left behind.' },
+        { key: 'democracy', title: 'Participatory Democracy', desc: 'Empower citizens through electoral reform, transparent governance, and local EDA organizing.' },
+        { key: 'nonviolence', title: 'Nonviolence', desc: 'Advance human rights, reconciliation, and cooperative diplomacy at home and abroad.' },
+        { key: 'sustainability', title: 'Sustainability', desc: 'Build a circular, costed economy that serves present needs without mortgaging future generations.' },
+        { key: 'diversity', title: 'Respect for Diversity', desc: 'Uphold Indigenous sovereignty, bilingualism, gender equity, and inclusive communities.' },
+      ];
+
+      const PETITIONS = [
+        { id: 'grid', title: 'Clean Grid Act', target: '25,000', base: 18420, desc: 'Mandate east–west transmission interties and cut household heating bills.' },
+        { id: 'housing', title: 'Homes Before Speculators', target: '15,000', base: 11290, desc: 'Expand co-op housing financing and curb corporate bulk buy-ups.' },
+        { id: 'tax', title: 'Fair Billionaire Contribution', target: '20,000', base: 14850, desc: 'Close offshore tax loopholes and fund universal preventative care.' },
+      ];
+
+      const NEWS = [
+        { date: 'Nov 2026', title: 'Mike Morrice Sets Out Costed Affordability & Clean Grid Mandate', tag: 'Leadership' },
+        { date: 'Oct 2026', title: 'Coastal Ridings Call for Resilient Inter-Island & Rail Links', tag: 'Infrastructure' },
+        { date: 'Sep 2026', title: 'Parliamentary Green Caucus Releases Co-op Housing Blueprint', tag: 'Housing' },
+        { date: 'Aug 2026', title: 'Tax Fairness Brief: Closing Excess-Margin Gaps Without Hurting Main Street', tag: 'Economy' },
+      ];
+
+      const EVENTS = [
+        { id: 'ev-sgi', title: 'Saanich—Gulf Islands Coastal Town Hall', date: 'Jan 18, 2027', loc: 'Sidney & Livestream (2023-59012)' },
+        { id: 'ev-kw', title: 'Kitchener Centre Affordability Assembly', date: 'Jan 25, 2027', loc: 'Kitchener, ON' },
+        { id: 'ev-mtl', title: 'Assemblée Climat & Logement Coopératif', date: 'Feb 04, 2027', loc: 'Montréal, QC (EN/FR)' },
+      ];
+
+      // Riding dataset keyed to 2023-59012 prototype slug with explicit non-SGI mapping flags
+      const RIDINGS = [
+        {
+          id: 'sgi',
+          slug: '2023-59012',
+          isPrimarySlug: true,
+          name: 'Saanich—Gulf Islands',
+          province: 'British Columbia',
+          city: 'Saanich / Sidney',
+          fsa: ['V8L', 'V8M', 'V8S', 'V0S'],
+          eda: 'Saanich—Gulf Islands EDA',
+          edaUrl: 'https://sgi.edagreens.ca/',
+          hocUrl: 'https://www.ourcommons.ca/members/en/elizabeth-may(2897)',
+          officialUrl: 'https://www.greenparty.ca/en/riding/2023-59012',
+          mpName: 'Elizabeth May',
+          mpNote: 'Re-elected April 28, 2025 (31,199 votes, ~39.1%); Parliamentary Leader following Mike Morrice becoming GPC leader on Nov 14, 2026.',
+          townHall: 'Coastal Grid & Housing Town Hall · Hybrid',
+        },
+        {
+          id: 'vic',
+          slug: '2023-59012',
+          isPrimarySlug: false,
+          name: 'Victoria',
+          province: 'British Columbia',
+          city: 'Victoria / Oak Bay',
+          fsa: ['V8N', 'V8P', 'V8R', 'V8T', 'V8V', 'V8W', 'V9A'],
+          eda: 'Victoria Green EDA',
+          edaUrl: 'https://sgi.edagreens.ca/',
+          hocUrl: 'https://www.ourcommons.ca/members/en/elizabeth-may(2897)',
+          officialUrl: 'https://www.greenparty.ca/en/riding/2023-59012',
+          mpName: 'Regional BC Desk (Prototype)',
+          mpNote: 'Mapped to the 2023-59012 prototype slug; verify exact Elections Canada redistribution ID before publication.',
+          townHall: 'Non-Market Housing Assembly · Victoria',
+        },
+        {
+          id: 'ess',
+          slug: '2023-59012',
+          isPrimarySlug: false,
+          name: 'Esquimalt—Saanich—Sooke',
+          province: 'British Columbia',
+          city: 'Langford / Sooke',
+          fsa: ['V9B', 'V9C', 'V9E', 'V9Z'],
+          eda: 'ESS Riding Desk',
+          edaUrl: 'https://sgi.edagreens.ca/',
+          hocUrl: 'https://www.ourcommons.ca/members/en/elizabeth-may(2897)',
+          officialUrl: 'https://www.greenparty.ca/en/riding/2023-59012',
+          mpName: 'West Shore Organizing Desk (Prototype)',
+          mpNote: 'Uses prototype 2023-59012 drawer fallback; verify Elections Canada redistribution boundaries.',
+          townHall: 'West Shore Transit & Watersheds Forum',
+        },
+        {
+          id: 'kw',
+          slug: '2023-59012',
+          isPrimarySlug: false,
+          name: 'Kitchener Centre',
+          province: 'Ontario',
+          city: 'Kitchener, ON',
+          fsa: ['N2H', 'N2G', 'N2M'],
+          eda: 'Kitchener Centre EDA',
+          edaUrl: 'https://www.greenparty.ca/en/find-your-riding',
+          hocUrl: 'https://www.greenparty.ca/en/find-your-riding',
+          officialUrl: 'https://www.greenparty.ca/en/riding/2023-59012',
+          mpName: 'Kitchener Civic Desk (Prototype)',
+          mpNote: 'Placeholder slug mapping for SPA drawer testing; confirm official Ontario riding profile.',
+          townHall: 'Affordability & Civic Renewal Town Hall',
+        },
+        {
+          id: 'mtl',
+          slug: '2023-59012',
+          isPrimarySlug: false,
+          name: 'Laurier—Sainte-Marie',
+          province: 'Quebec',
+          city: 'Montréal, QC',
+          fsa: ['H2L', 'H2X', 'H2K'],
+          eda: 'ADC Laurier—Sainte-Marie',
+          edaUrl: 'https://www.greenparty.ca/en/find-your-riding',
+          hocUrl: 'https://www.greenparty.ca/en/find-your-riding',
+          officialUrl: 'https://www.greenparty.ca/en/riding/2023-59012',
+          mpName: 'Bureau Vert Montréal (Prototype)',
+          mpNote: 'Placeholder slug mapping for SPA drawer testing; verify Élections Canada district code.',
+          townHall: 'Assemblée Logement & Mobilité',
+        },
+        {
+          id: 'tor',
+          slug: '2023-59012',
+          isPrimarySlug: false,
+          name: 'Toronto—Danforth',
+          province: 'Ontario',
+          city: 'Toronto, ON',
+          fsa: ['M4J', 'M4K', 'M4L', 'M4M'],
+          eda: 'Toronto—Danforth EDA',
+          edaUrl: 'https://www.greenparty.ca/en/find-your-riding',
+          hocUrl: 'https://www.greenparty.ca/en/find-your-riding',
+          officialUrl: 'https://www.greenparty.ca/en/riding/2023-59012',
+          mpName: 'East End Grid Desk (Prototype)',
+          mpNote: 'Placeholder slug mapping for SPA drawer testing; verify official riding profile.',
+          townHall: 'Renter Rights & Clean Grid Briefing',
+        },
+      ];
 
       const COPY = {
         en: {
@@ -583,6 +855,8 @@
           explorePlan: 'Explore Our Plan',
           findRiding: 'Find Your Riding',
           movementEyebrow: 'Six Global Pillars · Grassroots Canada',
+          slugPrefix: 'Prototype / Legacy 2023 Slug',
+          slugNote: 'Keyed to 2023-59012 as a prototype/legacy 2023 representation-order slug. Elections Canada redistribution IDs can differ from legacy slugs (for example, 59029 appears in 2025 results snapshots), so verify final district boundaries before filing.',
         },
         fr: {
           utility: 'Autorisé par l’agent principal · Prototype interactif · www.greenparty.ca',
@@ -591,199 +865,165 @@
           explorePlan: 'Explorer notre plan',
           findRiding: 'Trouver ma circonscription',
           movementEyebrow: 'Six piliers mondiaux · Mouvement citoyen au Canada',
+          slugPrefix: 'Prototype / Slug 2023 hérité',
+          slugNote: 'Associé à 2023-59012 comme identifiant prototype de représentation 2023. Les codes d’Élections Canada peuvent différer (p. ex. 59029 dans certains aperçus 2025) ; vérifiez les limites officielles.',
         },
       };
 
-      const PLANKS = [
-        { id: 'housing-coops', pillar: 'housing', label: 'Housing', title: 'Non-Market Co-op Acquisition Fund', summary: 'Protect existing rentals from buyouts and expand co-op ownership.' },
-        { id: 'housing-trusts', pillar: 'housing', label: 'Housing', title: 'Public Land Trusts for Affordable Builds', summary: 'Unlock federal surplus parcels for permanent affordability covenants.' },
-        { id: 'housing-renters', pillar: 'housing', label: 'Housing', title: 'National Renter Bill of Rights', summary: 'Tie federal housing transfers to anti-renoviction protections.' },
-        { id: 'housing-rural', pillar: 'housing', label: 'Housing', title: 'Northern & Rural Housing Compact', summary: 'Modular cold-climate housing with Indigenous and municipal partners.' },
-        { id: 'grid-corridors', pillar: 'climate', label: 'Clean Grid', title: 'East–West Clean Electricity Corridors', summary: 'Connect provincial hydro, wind, and solar hubs across Canada.' },
-        { id: 'grid-heatpumps', pillar: 'climate', label: 'Clean Grid', title: 'Cold-Climate Heat Pump Retrofits', summary: 'Cut winter heating bills with upfront grants and skilled trades.' },
-        { id: 'grid-subsidies', pillar: 'climate', label: 'Clean Grid', title: 'End Fossil Fuel Subsidies', summary: 'Redirect public capital into clean grid reliability and storage.' },
-        { id: 'grid-watersheds', pillar: 'climate', label: 'Clean Grid', title: 'Watershed & Biodiversity Corridors', summary: 'Safeguard drinking water basins and coastal ecosystems.' },
-        { id: 'tax-billionaire', pillar: 'tax', label: 'Fair Taxation', title: 'Close Billionaire Tax Deferrals', summary: 'End offshore shelter loopholes and strengthen minimum taxes.' },
-        { id: 'tax-registry', pillar: 'tax', label: 'Fair Taxation', title: 'Public Beneficial Ownership Registry', summary: 'Increase transparency on shell companies and speculative holdings.' },
-        { id: 'tax-smallbiz', pillar: 'tax', label: 'Fair Taxation', title: 'Protect Working Farms & Main Street', summary: 'Exempt family farms, trades, and small co-ops from wealth surtaxes.' },
-        { id: 'tax-credits', pillar: 'tax', label: 'Fair Taxation', title: 'Kitchen-Table Affordability Credits', summary: 'Expand refundable relief for groceries, transit, and care.' },
-      ];
-
-      const MOVEMENT_VALUES = [
-        { key: 'ecology', title: 'Ecological Wisdom', desc: 'Respect planetary boundaries, watersheds, and biodiversity.' },
-        { key: 'justice', title: 'Social Justice', desc: 'Guarantee housing, healthcare, and reconciliation with Indigenous Peoples.' },
-        { key: 'democracy', title: 'Participatory Democracy', desc: 'Advance proportional representation and open civic budgets.' },
-        { key: 'nonviolence', title: 'Nonviolence', desc: 'Build peaceful communities and cooperative diplomacy.' },
-        { key: 'sustainability', title: 'Sustainability', desc: 'Align long-term prosperity with clean energy systems.' },
-        { key: 'diversity', title: 'Respect for Diversity', desc: 'Protect bilingualism, equity, and human rights.' },
-      ];
-
-      const PETITIONS = [
-        { id: 'pet-1', title: 'Stop Speculative Buyouts: Fund Non-Market Housing Co-ops', base: 7120 },
-        { id: 'pet-2', title: 'Build an East–West Clean Electricity Grid by 2035', base: 6450 },
-        { id: 'pet-3', title: 'Close Billionaire Tax Deferrals & Require Public Reporting', base: 4850 },
-      ];
-
-      const NEWS = [
-        { tag: 'Policy', date: 'Dec 2026', title: 'Costed Memo: Non-Market Co-ops Stabilize Rents', body: 'Federal acquisition compacts preserve affordable supply without displacing residents.' },
-        { tag: 'Climate', date: 'Dec 2026', title: 'East–West Corridors Cut Winter Peak Costs', body: 'Inter-provincial transmission lowers household electricity volatility.' },
-        { tag: 'Field', date: 'Nov 2026', title: 'Riding Desks Expand EN/FR Canvass Playbooks', body: 'Local EDAs coordinate bilingual phonebanks and community briefings.' },
-        { tag: 'Economy', date: 'Nov 2026', title: 'Closing Deferral Gaps While Protecting Small Farms', body: 'Targeted tax guardrails separate extreme wealth from working producers.' },
-      ];
-
-      const EVENTS = [
-        { id: 'ev-1', date: 'Jan 22 · 19:00 ET', title: 'National Housing & Co-op Town Hall', location: 'Hybrid · Ottawa & Stream' },
-        { id: 'ev-2', date: 'Feb 05 · 18:30 PT', title: 'Clean Grid & Coastal Resilience Briefing', location: 'Saanich & Victoria Hub' },
-        { id: 'ev-3', date: 'Feb 19 · 19:30 ET', title: 'Bilingual Riding Canvass & Data Launch', location: 'Kitchener Centre & Online' },
-      ];
-
-      const RIDINGS = [
-        { name: 'Saanich—Gulf Islands (BC)', fsa: 'V8L, V8M, V0S' },
-        { name: 'Kitchener Centre (ON)', fsa: 'N2H, N2G, N2M' },
-        { name: 'Victoria (BC)', fsa: 'V8W, V8V, V9A' },
-        { name: 'Laurier—Sainte-Marie (QC)', fsa: 'H2L, H2X, H2K' },
-      ];
-
-      let state = loadState();
-      let lang = 'en';
-      let activePlanFilter = 'all';
-      let activeMovementFilter = 'all';
+      const defaultState = () => ({
+        route: 'home',
+        riding: 'Saanich—Gulf Islands',
+        signedPetitions: [],
+        rsvps: [],
+        pledges: [],
+        edaVolunteers: {},
+        townHallRsvps: {},
+      });
 
       function loadState() {
         try {
-          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-          if (raw) {
-            return {
-              route: raw.route || 'home',
-              signed: Array.isArray(raw.signed) ? raw.signed : [],
-              rsvps: Array.isArray(raw.rsvps) ? raw.rsvps : [],
-              riding: raw.riding || null,
-              pledgeTotal: Number(raw.pledgeTotal) || 0,
-              pledgeCount: Number(raw.pledgeCount) || 0,
-            };
-          }
-        } catch (err) {
-          console.warn('State load error:', err);
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState(),
+            ...parsed,
+            signedPetitions: Array.isArray(parsed.signedPetitions) ? parsed.signedPetitions : [],
+            rsvps: Array.isArray(parsed.rsvps) ? parsed.rsvps : [],
+            pledges: Array.isArray(parsed.pledges) ? parsed.pledges : [],
+            edaVolunteers: parsed.edaVolunteers && typeof parsed.edaVolunteers === 'object' ? parsed.edaVolunteers : {},
+            townHallRsvps: parsed.townHallRsvps && typeof parsed.townHallRsvps === 'object' ? parsed.townHallRsvps : {},
+          };
+        } catch (_err) {
+          return defaultState();
         }
-        return { route: 'home', signed: [], rsvps: [], riding: null, pledgeTotal: 0, pledgeCount: 0 };
       }
+
+      let state = loadState();
+      let currentLang = 'en';
+      let activePlanFilter = 'all';
+      let activeMovementFilter = 'all';
+      let currentRiding = RIDINGS.find((r) => r.name === state.riding) || RIDINGS[0];
+      let selectedPledgeAmount = 35;
+      let lastDrawerTrigger = null;
 
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          console.warn('State save error:', err);
+        } catch (_err) {
+          // Ignore storage quota errors in restricted frames
         }
       }
 
-      function showToast(msg) {
-        const banner = document.getElementById('app-toast');
-        document.getElementById('app-toast-msg').textContent = msg;
-        banner.classList.remove('hidden');
+      function showToast(message) {
+        const toast = document.getElementById('app-toast');
+        const msg = document.getElementById('app-toast-msg');
+        if (!toast || !msg) return;
+        msg.textContent = message;
+        toast.classList.remove('hidden');
       }
 
+      function syncRidingHash(ridingId) {
+        try {
+          const nextHash = `#riding=${encodeURIComponent(ridingId)}`;
+          if (window.location.hash !== nextHash) {
+            history.replaceState(null, '', nextHash);
+          }
+        } catch (_err) {
+          // Ignore history API restrictions
+        }
+      }
+
+      // Route switching + active white .glass-active pill state
       function setRoute(route) {
-        state.route = route;
+        const validRoutes = ['home', 'plan', 'action', 'movement', 'dashboard', 'news', 'events'];
+        const nextRoute = validRoutes.includes(route) ? route : 'home';
+        state.route = nextRoute;
         saveState();
+
         document.querySelectorAll('.view-section').forEach((sec) => {
-          sec.classList.toggle('hidden', sec.id !== `view-${route}`);
+          sec.classList.toggle('hidden', sec.id !== `view-${nextRoute}`);
         });
+
         document.querySelectorAll('.nav-btn').forEach((btn) => {
-          const active = btn.getAttribute('data-route') === route;
-          btn.classList.toggle('glass-active', active);
-          btn.setAttribute('aria-current', active ? 'page' : 'false');
+          const isMatch = btn.getAttribute('data-route') === nextRoute;
+          btn.classList.toggle('glass-active', isMatch);
         });
+
+        const mobileNav = document.getElementById('mobile-nav');
+        if (mobileNav) mobileNav.classList.add('hidden');
         closeDropdowns();
-        document.getElementById('mobile-nav').classList.add('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function closeDropdowns() {
-        ['action', 'connect'].forEach((name) => {
-          document.getElementById(`${name}-dropdown-menu`).classList.add('hidden');
-          document.getElementById(`${name}-dropdown-btn`).setAttribute('aria-expanded', 'false');
-          document.getElementById(`${name}-chevron`).classList.remove('rotate-180');
+        ['action', 'connect'].forEach((prefix) => {
+          const menu = document.getElementById(`${prefix}-dropdown-menu`);
+          const btn = document.getElementById(`${prefix}-dropdown-btn`);
+          const chev = document.getElementById(`${prefix}-chevron`);
+          if (menu) menu.classList.add('hidden');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+          if (chev) chev.classList.remove('rotate-180');
         });
       }
 
-      function setupDropdown(name) {
-        const btn = document.getElementById(`${name}-dropdown-btn`);
-        const menu = document.getElementById(`${name}-dropdown-menu`);
-        const chev = document.getElementById(`${name}-chevron`);
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const willOpen = menu.classList.contains('hidden');
-          closeDropdowns();
-          if (willOpen) {
-            menu.classList.remove('hidden');
-            btn.setAttribute('aria-expanded', 'true');
-            chev.classList.add('rotate-180');
-          }
-        });
-      }
-
-      function applyLang(nextLang) {
-        lang = nextLang;
-        document.documentElement.lang = nextLang;
-        document.getElementById('utility-notice').textContent = COPY[nextLang].utility;
-        document.querySelectorAll('[data-i18n]').forEach((el) => {
-          const k = el.getAttribute('data-i18n');
-          if (COPY[nextLang][k]) el.textContent = COPY[nextLang][k];
-        });
-        const enBtn = document.getElementById('lang-en');
-        const frBtn = document.getElementById('lang-fr');
-        enBtn.className = nextLang === 'en' ? 'px-2.5 py-1 text-xs font-bold rounded-full bg-wwf-pine text-white cursor-pointer' : 'px-2.5 py-1 text-xs font-bold rounded-full text-wwf-muted hover:text-wwf-pine cursor-pointer';
-        frBtn.className = nextLang === 'fr' ? 'px-2.5 py-1 text-xs font-bold rounded-full bg-wwf-pine text-white cursor-pointer' : 'px-2.5 py-1 text-xs font-bold rounded-full text-wwf-muted hover:text-wwf-pine cursor-pointer';
-      }
-
+      // Plan rendering & brief drawer
       function renderPlanPlanks() {
-        const list = activePlanFilter === 'all' ? PLANKS : PLANKS.filter((p) => p.pillar === activePlanFilter);
-        document.getElementById('plan-planks-grid').innerHTML = list.map((p) => `
-          <article class="rounded-3xl bg-white border border-wwf-pine/15 p-6 flex flex-col justify-between gap-4 shadow-xs">
-            <div class="space-y-2">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-wwf-forest">${p.label}</div>
-              <h3 class="text-lg font-bold text-wwf-pine">${p.title}</h3>
-              <p class="text-sm text-wwf-muted">${p.summary}</p>
+        const grid = document.getElementById('plan-planks-grid');
+        if (!grid) return;
+        const filtered = activePlanFilter === 'all'
+          ? PLAN_PLANKS
+          : PLAN_PLANKS.filter((p) => p.pillar === activePlanFilter);
+
+        grid.innerHTML = filtered.map((plank) => `
+          <article class="rounded-3xl bg-white border border-wwf-pine/15 p-6 shadow-xs flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-wwf-mist text-wwf-pine text-[11px] font-bold uppercase">${plank.pillar}</span>
+                <span class="text-xs font-extrabold text-wwf-forest">${plank.cost}</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-wwf-pine">${plank.title}</h3>
+              <p class="text-sm text-wwf-muted leading-relaxed">${plank.summary}</p>
             </div>
-            <button type="button" data-plank-id="${p.id}" class="open-brief-btn w-fit px-4 py-2 rounded-full bg-wwf-mist hover:bg-wwf-pine hover:text-white text-wwf-pine text-xs font-semibold transition-colors cursor-pointer">
-              Open Brief →
+            <button type="button" data-plank-id="${plank.id}" class="open-plank-btn w-full py-2.5 rounded-xl bg-wwf-surface hover:bg-wwf-pine hover:text-white border border-wwf-pine/15 text-xs font-bold text-wwf-pine transition-colors cursor-pointer">
+              Open Policy Brief
             </button>
           </article>
         `).join('');
 
-        document.querySelectorAll('.open-brief-btn').forEach((btn) => {
+        grid.querySelectorAll('.open-plank-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const plank = PLANKS.find((x) => x.id === btn.getAttribute('data-plank-id'));
+            const plank = PLAN_PLANKS.find((p) => p.id === btn.getAttribute('data-plank-id'));
             if (!plank) return;
-            document.getElementById('plan-brief-kicker').textContent = `${plank.label} · Policy Brief`;
+            const drawer = document.getElementById('plan-brief-drawer');
+            document.getElementById('plan-brief-kicker').textContent = `${plank.pillar.toUpperCase()} · ${plank.cost}`;
             document.getElementById('plan-brief-title').textContent = plank.title;
-            document.getElementById('plan-brief-audiences').innerHTML = `
-              <div class="rounded-2xl bg-wwf-surface p-4"><div class="text-xs font-bold text-wwf-pine">Renters &amp; Families</div><p class="text-xs text-wwf-muted mt-1">Lower monthly carrying costs and stronger tenure security.</p></div>
-              <div class="rounded-2xl bg-wwf-surface p-4"><div class="text-xs font-bold text-wwf-pine">Municipalities &amp; EDAs</div><p class="text-xs text-wwf-muted mt-1">Predictable federal co-funding with local planning control.</p></div>
-              <div class="rounded-2xl bg-wwf-surface p-4"><div class="text-xs font-bold text-wwf-pine">Workers &amp; Trades</div><p class="text-xs text-wwf-muted mt-1">Prevailing wages and apprenticeship pathways.</p></div>
-            `;
-            document.getElementById('plan-brief-levers').innerHTML = `
-              <li>Federal-provincial-municipal housing &amp; grid compacts</li>
-              <li>CMHC and public-bank concessional lending</li>
-            `;
-            document.getElementById('plan-brief-guardrails').innerHTML = `
-              <li>Permanent affordability covenants &amp; annual audits</li>
-              <li>Transparent Parliamentary Budget Office costing notes</li>
-            `;
-            document.getElementById('plan-brief-drawer').classList.remove('hidden');
-            document.getElementById('plan-brief-drawer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            document.getElementById('plan-brief-audiences').innerHTML = plank.audiences.map((a) => `
+              <div class="rounded-2xl bg-wwf-surface border border-wwf-pine/10 p-4">
+                <div class="text-[11px] font-bold uppercase text-wwf-forest">Audience Callout</div>
+                <div class="text-sm font-extrabold text-wwf-pine mt-1">${a}</div>
+              </div>
+            `).join('');
+            document.getElementById('plan-brief-levers').innerHTML = plank.levers.map((l) => `<li>${l}</li>`).join('');
+            document.getElementById('plan-brief-guardrails').innerHTML = plank.guardrails.map((g) => `<li>${g}</li>`).join('');
+            drawer.classList.remove('hidden');
+            drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           });
         });
       }
 
+      // Movement values filter
       function renderMovement() {
         const bar = document.getElementById('movement-filter-bar');
-        const keys = ['all', ...MOVEMENT_VALUES.map((v) => v.key)];
-        bar.innerHTML = keys.map((k) => {
-          const active = activeMovementFilter === k;
-          const label = k === 'all' ? 'All 6 Pillars' : MOVEMENT_VALUES.find((v) => v.key === k).title;
-          return `<button type="button" data-mv="${k}" class="mv-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${active ? 'glass-active' : 'bg-wwf-surface border border-wwf-pine/15 text-wwf-ink'}">${label}</button>`;
-        }).join('');
+        const grid = document.getElementById('movement-grid');
+        if (!bar || !grid) return;
+
+        const pills = [{ key: 'all', label: 'All 6 Pillars' }, ...MOVEMENT_VALUES.map((v) => ({ key: v.key, label: v.title }))];
+        bar.innerHTML = pills.map((p) => `
+          <button type="button" data-mv="${p.key}" class="mv-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${activeMovementFilter === p.key ? 'glass-active' : 'bg-wwf-surface border border-wwf-pine/15 text-wwf-ink'}">
+            ${p.label}
+          </button>
+        `).join('');
+
         bar.querySelectorAll('.mv-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             activeMovementFilter = btn.getAttribute('data-mv');
@@ -791,78 +1031,100 @@
           });
         });
 
-        const items = activeMovementFilter === 'all' ? MOVEMENT_VALUES : MOVEMENT_VALUES.filter((v) => v.key === activeMovementFilter);
-        document.getElementById('movement-grid').innerHTML = items.map((v) => `
-          <div class="rounded-2xl bg-wwf-surface border border-wwf-pine/12 p-5 space-y-1.5">
-            <div class="text-xs font-bold uppercase tracking-wider text-wwf-forest">Global Pillar</div>
-            <h3 class="text-lg font-bold text-wwf-pine">${v.title}</h3>
+        const visible = activeMovementFilter === 'all'
+          ? MOVEMENT_VALUES
+          : MOVEMENT_VALUES.filter((v) => v.key === activeMovementFilter);
+
+        grid.innerHTML = visible.map((v) => `
+          <div class="rounded-2xl bg-wwf-surface border border-wwf-pine/12 p-5 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-wwf-forest">Pillar</div>
+            <h3 class="text-base font-extrabold text-wwf-pine">${v.title}</h3>
             <p class="text-sm text-wwf-muted">${v.desc}</p>
           </div>
         `).join('');
       }
 
+      // Petitions
       function renderPetitions() {
-        document.getElementById('petitions-list').innerHTML = PETITIONS.map((pet) => {
-          const signed = state.signed.includes(pet.id);
+        const list = document.getElementById('petitions-list');
+        if (!list) return;
+        list.innerHTML = PETITIONS.map((p) => {
+          const signed = state.signedPetitions.includes(p.id);
+          const count = p.base + (signed ? 1 : 0);
           return `
-            <div class="rounded-3xl bg-white border border-wwf-pine/15 p-6 flex flex-col justify-between gap-4 shadow-xs">
+            <article class="rounded-3xl bg-white border border-wwf-pine/15 p-6 shadow-xs flex flex-col justify-between gap-4">
               <div class="space-y-2">
-                <div class="text-xs font-bold uppercase tracking-wider text-wwf-forest">Federal Petition</div>
-                <h3 class="text-lg font-bold text-wwf-pine">${pet.title}</h3>
-                <div class="text-xs font-semibold text-wwf-muted tabular-nums">${(pet.base + (signed ? 1 : 0)).toLocaleString()} signatures</div>
+                <div class="text-xs font-bold uppercase tracking-wider text-wwf-forest">Goal: ${p.target}</div>
+                <h3 class="text-xl font-extrabold text-wwf-pine">${p.title}</h3>
+                <p class="text-sm text-wwf-muted">${p.desc}</p>
+                <div class="text-sm font-extrabold text-wwf-pine tabular-nums pt-1">${count.toLocaleString()} signatures</div>
               </div>
-              <button type="button" data-pet="${pet.id}" class="pet-sign-btn px-5 py-2.5 rounded-full text-xs font-semibold cursor-pointer ${signed ? 'bg-wwf-leaf text-white' : 'bg-wwf-pine hover:bg-wwf-forest text-white'}">
-                ${signed ? 'Signed ✓' : 'Sign Petition'}
+              <button type="button" data-pet-id="${p.id}" class="pet-sign-btn w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer ${signed ? 'bg-wwf-pine text-white' : 'bg-wwf-leaf hover:bg-wwf-forest text-white'}">
+                ${signed ? 'Signed ✓ (Undo)' : 'Sign Petition'}
               </button>
-            </div>
+            </article>
           `;
         }).join('');
 
-        document.querySelectorAll('.pet-sign-btn').forEach((btn) => {
+        list.querySelectorAll('.pet-sign-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-pet');
-            if (!state.signed.includes(id)) {
-              state.signed.push(id);
-              saveState();
-              renderPetitions();
-              updateDashboard();
-              showToast('Petition signature recorded locally.');
+            const id = btn.getAttribute('data-pet-id');
+            if (state.signedPetitions.includes(id)) {
+              state.signedPetitions = state.signedPetitions.filter((x) => x !== id);
+            } else {
+              state.signedPetitions.push(id);
             }
+            saveState();
+            renderPetitions();
+            updateDashboard();
+            showToast('Petition signature state saved.');
           });
         });
       }
 
+      // Newsroom
       function renderNews() {
-        document.getElementById('news-grid').innerHTML = NEWS.map((n) => `
-          <article class="rounded-3xl bg-white border border-wwf-pine/15 p-6 space-y-2 shadow-xs">
-            <div class="text-xs font-bold uppercase tracking-wider text-wwf-forest">${n.tag} · ${n.date}</div>
-            <h3 class="text-xl font-bold text-wwf-pine">${n.title}</h3>
-            <p class="text-sm text-wwf-muted">${n.body}</p>
+        const grid = document.getElementById('news-grid');
+        if (!grid) return;
+        grid.innerHTML = NEWS.map((n) => `
+          <article class="rounded-3xl bg-white border border-wwf-pine/15 p-6 shadow-xs space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold text-wwf-forest">
+              <span>${n.tag}</span>
+              <span class="text-wwf-muted">${n.date}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-wwf-pine">${n.title}</h3>
           </article>
         `).join('');
       }
 
+      // Events
       function renderEvents() {
-        document.getElementById('events-grid').innerHTML = EVENTS.map((ev) => {
-          const going = state.rsvps.includes(ev.id);
+        const grid = document.getElementById('events-grid');
+        if (!grid) return;
+        grid.innerHTML = EVENTS.map((ev) => {
+          const rsvped = state.rsvps.includes(ev.id);
           return `
-            <div class="rounded-3xl bg-white border border-wwf-pine/15 p-6 flex flex-col justify-between gap-4 shadow-xs">
+            <article class="rounded-3xl bg-white border border-wwf-pine/15 p-6 shadow-xs flex flex-col justify-between gap-4">
               <div class="space-y-1.5">
-                <div class="text-xs font-bold uppercase tracking-wider text-wwf-forest">${ev.date}</div>
-                <h3 class="text-lg font-bold text-wwf-pine">${ev.title}</h3>
-                <p class="text-xs text-wwf-muted">${ev.location}</p>
+                <div class="text-xs font-bold text-wwf-forest">${ev.date}</div>
+                <h3 class="text-lg font-extrabold text-wwf-pine">${ev.title}</h3>
+                <p class="text-xs text-wwf-muted">${ev.loc}</p>
               </div>
-              <button type="button" data-ev="${ev.id}" class="ev-rsvp-btn px-4 py-2 rounded-full text-xs font-semibold cursor-pointer ${going ? 'bg-wwf-leaf text-white' : 'bg-wwf-mist text-wwf-pine hover:bg-wwf-pine hover:text-white'}">
-                ${going ? 'Going ✓' : 'RSVP to Town Hall'}
+              <button type="button" data-ev-id="${ev.id}" class="ev-rsvp-btn w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer ${rsvped ? 'bg-wwf-pine text-white' : 'bg-wwf-mist text-wwf-pine hover:bg-wwf-forest hover:text-white'}">
+                ${rsvped ? 'RSVP Confirmed ✓' : 'RSVP to Town Hall'}
               </button>
-            </div>
+            </article>
           `;
         }).join('');
 
-        document.querySelectorAll('.ev-rsvp-btn').forEach((btn) => {
+        grid.querySelectorAll('.ev-rsvp-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-ev');
-            state.rsvps = state.rsvps.includes(id) ? state.rsvps.filter((x) => x !== id) : [...state.rsvps, id];
+            const id = btn.getAttribute('data-ev-id');
+            if (state.rsvps.includes(id)) {
+              state.rsvps = state.rsvps.filter((x) => x !== id);
+            } else {
+              state.rsvps.push(id);
+            }
             saveState();
             renderEvents();
             updateDashboard();
@@ -871,175 +1133,467 @@
         });
       }
 
-      function renderRidings(query = '') {
-        const q = query.trim().toLowerCase();
-        const matches = RIDINGS.filter((r) => !q || r.name.toLowerCase().includes(q) || r.fsa.toLowerCase().includes(q));
-        document.getElementById('riding-results').innerHTML = matches.map((r) => `
-          <button type="button" data-riding-name="${r.name}" class="riding-pick w-full text-left p-3 rounded-xl bg-wwf-surface hover:bg-wwf-mist flex items-center justify-between cursor-pointer">
+      // Riding Detail Drawer (#riding-detail-drawer) with backdrop & focus restoration
+      function openRidingDrawer(riding, triggerEl) {
+        const r = riding || currentRiding || RIDINGS[0];
+        currentRiding = r;
+        state.riding = r.name;
+        saveState();
+        syncRidingHash(r.id);
+
+        if (triggerEl && triggerEl instanceof HTMLElement) {
+          lastDrawerTrigger = triggerEl;
+        }
+
+        const slug = r.slug || '2023-59012';
+        const t = COPY[currentLang] || COPY.en;
+
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+        const setHref = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.href = val;
+        };
+
+        setText('drawer-slug-badge', `${t.slugPrefix}: ${slug}`);
+        setText('drawer-mapping-pill', r.isPrimarySlug ? 'Primary District' : 'Prototype mapping');
+        setText('drawer-riding-title', r.name);
+        setText('drawer-riding-subtitle', `${r.province} · ${r.city}`);
+        setText('drawer-slug-note', t.slugNote);
+        setText('drawer-mp-name', r.mpName || 'Local Green Desk');
+        setText('drawer-mp-note', r.mpNote || '');
+        setHref('drawer-eda-link', r.edaUrl || 'https://sgi.edagreens.ca/');
+        setHref('drawer-hoc-link', r.hocUrl || 'https://www.ourcommons.ca/members/en/elizabeth-may(2897)');
+        setHref('drawer-official-link', r.officialUrl || 'https://www.greenparty.ca/en/riding/2023-59012');
+        setText('drawer-townhall-title', r.townHall || 'Riding Town Hall');
+        setText('drawer-fsa-list', `FSAs: ${r.fsa.join(', ')}`);
+
+        const volEntry = state.edaVolunteers[r.id];
+        const volBadge = document.getElementById('drawer-volunteer-badge');
+        const volName = document.getElementById('drawer-vol-name');
+        const volEmail = document.getElementById('drawer-vol-email');
+        const volSubmit = document.getElementById('drawer-vol-submit-btn');
+        const volClear = document.getElementById('drawer-vol-clear-btn');
+
+        if (volEntry) {
+          if (volBadge) volBadge.textContent = `Signed up: ${volEntry.name}`;
+          if (volName) volName.value = volEntry.name;
+          if (volEmail) volEmail.value = volEntry.email;
+          if (volSubmit) volSubmit.textContent = 'Update EDA Signup';
+          if (volClear) volClear.classList.remove('hidden');
+        } else {
+          if (volBadge) volBadge.textContent = 'Not signed up';
+          if (volSubmit) volSubmit.textContent = 'Join EDA Volunteer Desk';
+          if (volClear) volClear.classList.add('hidden');
+        }
+
+        const isRsvped = Boolean(state.townHallRsvps[r.id]);
+        const rsvpBtn = document.getElementById('drawer-rsvp-btn');
+        if (rsvpBtn) {
+          rsvpBtn.textContent = isRsvped ? 'Town Hall RSVP Confirmed ✓' : 'RSVP to Town Hall';
+          rsvpBtn.className = isRsvped
+            ? 'flex-1 px-4 py-3 rounded-xl bg-wwf-pine text-white text-xs font-bold transition-colors cursor-pointer'
+            : 'flex-1 px-4 py-3 rounded-xl bg-wwf-surface hover:bg-wwf-mist border border-wwf-pine/25 text-wwf-pine text-xs font-bold transition-colors cursor-pointer';
+        }
+
+        const backdrop = document.getElementById('drawer-backdrop');
+        const drawer = document.getElementById('riding-detail-drawer');
+        if (backdrop) backdrop.classList.remove('hidden');
+        if (drawer) {
+          drawer.classList.remove('hidden');
+          drawer.classList.add('flex');
+        }
+        updateDashboard();
+      }
+
+      function closeRidingDrawer() {
+        const backdrop = document.getElementById('drawer-backdrop');
+        const drawer = document.getElementById('riding-detail-drawer');
+        if (drawer) {
+          drawer.classList.add('hidden');
+          drawer.classList.remove('flex');
+        }
+        if (backdrop) backdrop.classList.add('hidden');
+        if (lastDrawerTrigger && typeof lastDrawerTrigger.focus === 'function') {
+          lastDrawerTrigger.focus();
+          lastDrawerTrigger = null;
+        }
+      }
+
+      // Riding Lookup Modal (#riding-modal)
+      function openRidingModal(triggerEl) {
+        if (triggerEl && triggerEl instanceof HTMLElement) lastDrawerTrigger = triggerEl;
+        renderRidingModalList('');
+        const modal = document.getElementById('riding-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeRidingModal() {
+        const modal = document.getElementById('riding-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      function renderRidingModalList(query) {
+        const q = (query || '').trim().toLowerCase();
+        const fsaToken = q.replace(/[^a-z0-9]/g, '').slice(0, 3);
+        const matches = RIDINGS.filter((r) =>
+          !q ||
+          r.name.toLowerCase().includes(q) ||
+          r.province.toLowerCase().includes(q) ||
+          r.fsa.some((code) => code.toLowerCase().includes(q) || (fsaToken.length === 3 && code.toLowerCase() === fsaToken))
+        );
+        const list = matches.length ? matches : RIDINGS;
+        const container = document.getElementById('riding-results');
+        if (!container) return;
+
+        container.innerHTML = list.map((r) => `
+          <div class="p-3 rounded-xl bg-wwf-surface border border-wwf-pine/12 flex items-center justify-between gap-2">
             <div>
               <div class="text-sm font-bold text-wwf-pine">${r.name}</div>
-              <div class="text-xs text-wwf-muted">FSA: ${r.fsa}</div>
+              <div class="text-xs text-wwf-muted">FSA: ${r.fsa.join(', ')} · ${r.slug}</div>
             </div>
-            <span class="text-xs font-bold text-wwf-forest">Save</span>
-          </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-save-riding="${r.id}" class="px-2.5 py-1.5 rounded-lg bg-white border border-wwf-pine/20 text-[11px] font-bold text-wwf-pine hover:bg-wwf-mist cursor-pointer">Save</button>
+              <button type="button" data-inspect-riding="${r.id}" class="px-2.5 py-1.5 rounded-lg bg-wwf-pine text-white text-[11px] font-bold hover:bg-wwf-forest cursor-pointer">Inspect</button>
+            </div>
+          </div>
         `).join('');
 
-        document.querySelectorAll('.riding-pick').forEach((btn) => {
+        container.querySelectorAll('[data-save-riding]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            state.riding = btn.getAttribute('data-riding-name');
+            const found = RIDINGS.find((r) => r.id === btn.getAttribute('data-save-riding')) || RIDINGS[0];
+            currentRiding = found;
+            state.riding = found.name;
             saveState();
+            syncRidingHash(found.id);
             updateDashboard();
+            showToast(`Saved riding: ${found.name}`);
+          });
+        });
+
+        container.querySelectorAll('[data-inspect-riding]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const found = RIDINGS.find((r) => r.id === btn.getAttribute('data-inspect-riding')) || RIDINGS[0];
             closeRidingModal();
-            showToast(`Saved riding: ${state.riding}`);
+            openRidingDrawer(found, btn);
           });
         });
       }
 
-      function updateDashboard() {
-        const sigs = BASE_SIGNATURES + state.signed.length;
-        document.getElementById('home-kpi-petitions').textContent = sigs.toLocaleString();
-        document.getElementById('home-kpi-events').textContent = String(EVENTS.length);
-        document.getElementById('home-kpi-news').textContent = String(NEWS.length);
-        document.getElementById('dash-signatures').textContent = sigs.toLocaleString();
-        document.getElementById('dash-rsvps').textContent = String(state.rsvps.length);
-        document.getElementById('dash-riding').textContent = state.riding || 'Not set yet';
-        document.getElementById('dash-pledges').textContent = `Pledges: $${state.pledgeTotal} CAD (${state.pledgeCount})`;
-      }
-
-      function openRidingModal() {
-        document.getElementById('riding-modal').classList.remove('hidden');
-        document.getElementById('riding-modal').classList.add('flex');
-        renderRidings(document.getElementById('riding-search-input').value);
-      }
-
-      function closeRidingModal() {
-        document.getElementById('riding-modal').classList.add('hidden');
-        document.getElementById('riding-modal').classList.remove('flex');
-      }
-
-      function openContribModal(amount = 25) {
-        setContribPreset(amount);
-        document.getElementById('contrib-status').textContent = '';
-        document.getElementById('contrib-modal').classList.remove('hidden');
-        document.getElementById('contrib-modal').classList.add('flex');
+      // Contribution Pledge Modal (#contrib-modal, z-[60])
+      function openContribModal(amountOverride) {
+        if (typeof amountOverride === 'number') {
+          selectedPledgeAmount = amountOverride;
+          syncContribAmtButtons();
+        }
+        const ctx = document.getElementById('contrib-riding-context');
+        if (ctx) {
+          ctx.textContent = `Tax-Creditable Prototype · ${currentRiding.name} (${currentRiding.slug || '2023-59012'})`;
+        }
+        const modal = document.getElementById('contrib-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
       }
 
       function closeContribModal() {
-        document.getElementById('contrib-modal').classList.add('hidden');
-        document.getElementById('contrib-modal').classList.remove('flex');
+        const modal = document.getElementById('contrib-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
       }
 
-      function setContribPreset(amt) {
-        document.getElementById('contrib-amount').value = amt;
-        document.querySelectorAll('.contrib-preset').forEach((btn) => {
-          const active = Number(btn.getAttribute('data-contrib-preset')) === Number(amt);
-          btn.className = active
-            ? 'contrib-preset py-2.5 rounded-xl bg-wwf-pine text-white cursor-pointer'
-            : 'contrib-preset py-2.5 rounded-xl bg-wwf-surface text-wwf-pine hover:bg-wwf-mist cursor-pointer';
+      function syncContribAmtButtons() {
+        const btnAmt = document.getElementById('contrib-btn-amt');
+        if (btnAmt) btnAmt.textContent = `$${selectedPledgeAmount}`;
+        document.querySelectorAll('.contrib-amt').forEach((b) => {
+          const amt = Number(b.getAttribute('data-amt'));
+          const active = amt === selectedPledgeAmount;
+          b.className = active
+            ? 'contrib-amt py-2.5 rounded-xl bg-wwf-pine text-white text-sm font-bold cursor-pointer'
+            : 'contrib-amt py-2.5 rounded-xl border border-wwf-pine/20 text-sm font-bold text-wwf-pine cursor-pointer';
         });
       }
 
-      // Wire events
-      setupDropdown('action');
-      setupDropdown('connect');
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('#action-dropdown') && !e.target.closest('#connect-dropdown')) {
-          closeDropdowns();
-        }
-      });
+      function updateDashboard() {
+        const totalSigned = PETITIONS.reduce((acc, p) => acc + p.base, 0) + state.signedPetitions.length;
+        const pledgeTotal = state.pledges.reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
+        const edaCount = Object.keys(state.edaVolunteers || {}).length;
+        const drawerRsvpCount = Object.values(state.townHallRsvps || {}).filter(Boolean).length;
 
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+
+        setText('home-kpi-petitions', totalSigned.toLocaleString());
+        setText('home-kpi-events', String(EVENTS.length));
+        setText('home-kpi-news', String(NEWS.length));
+        setText('dash-signatures', totalSigned.toLocaleString());
+        setText('dash-rsvps', String(state.rsvps.length + drawerRsvpCount));
+        setText('dash-riding', state.riding || 'Not set yet');
+        setText('dash-pledges', `Pledges: $${pledgeTotal} CAD (${state.pledges.length})`);
+        setText('dash-eda-summary', `EDA Signups: ${edaCount} · Drawer RSVPs: ${drawerRsvpCount}`);
+      }
+
+      function setLang(nextLang) {
+        currentLang = nextLang === 'fr' ? 'fr' : 'en';
+        const t = COPY[currentLang] || COPY.en;
+        document.documentElement.lang = currentLang;
+
+        const util = document.getElementById('utility-notice');
+        if (util) util.textContent = t.utility;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key && t[key]) el.textContent = t[key];
+        });
+
+        const enBtn = document.getElementById('lang-en');
+        const frBtn = document.getElementById('lang-fr');
+        if (enBtn && frBtn) {
+          if (currentLang === 'fr') {
+            frBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-full bg-wwf-pine text-white cursor-pointer';
+            enBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-full text-wwf-muted hover:text-wwf-pine cursor-pointer';
+          } else {
+            enBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-full bg-wwf-pine text-white cursor-pointer';
+            frBtn.className = 'px-2.5 py-1 text-xs font-bold rounded-full text-wwf-muted hover:text-wwf-pine cursor-pointer';
+          }
+        }
+
+        const drawer = document.getElementById('riding-detail-drawer');
+        if (drawer && !drawer.classList.contains('hidden')) {
+          openRidingDrawer(currentRiding);
+        }
+      }
+
+      // Event bindings
       document.querySelectorAll('[data-route]').forEach((el) => {
         el.addEventListener('click', () => setRoute(el.getAttribute('data-route')));
       });
       document.querySelectorAll('[data-open-riding]').forEach((el) => {
-        el.addEventListener('click', () => { closeDropdowns(); openRidingModal(); });
+        el.addEventListener('click', (e) => openRidingModal(e.currentTarget));
+      });
+      document.querySelectorAll('[data-open-drawer]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          const id = el.getAttribute('data-open-drawer');
+          const found = RIDINGS.find((r) => r.id === id) || RIDINGS[0];
+          openRidingDrawer(found, e.currentTarget);
+        });
       });
       document.querySelectorAll('[data-open-contrib]').forEach((el) => {
-        el.addEventListener('click', () => { closeDropdowns(); openContribModal(25); });
+        el.addEventListener('click', () => openContribModal());
       });
       document.querySelectorAll('[data-pledge-amt]').forEach((el) => {
         el.addEventListener('click', () => openContribModal(Number(el.getAttribute('data-pledge-amt')) || 25));
       });
 
-      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-        document.getElementById('mobile-nav').classList.toggle('hidden');
-      });
-      document.getElementById('app-toast-close').addEventListener('click', () => {
-        document.getElementById('app-toast').classList.add('hidden');
-      });
-      document.getElementById('lang-en').addEventListener('click', () => applyLang('en'));
-      document.getElementById('lang-fr').addEventListener('click', () => applyLang('fr'));
-
-      document.getElementById('plan-filter-bar').addEventListener('click', (e) => {
-        const btn = e.target.closest('.plan-filter-btn');
-        if (!btn) return;
-        activePlanFilter = btn.getAttribute('data-plan-filter');
-        document.querySelectorAll('.plan-filter-btn').forEach((b) => {
-          const on = b === btn;
-          b.className = on
-            ? 'plan-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold glass-active cursor-pointer'
-            : 'plan-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-wwf-pine/15 text-wwf-ink cursor-pointer';
+      // Dropdown toggles
+      ['action', 'connect'].forEach((prefix) => {
+        const btn = document.getElementById(`${prefix}-dropdown-btn`);
+        const menu = document.getElementById(`${prefix}-dropdown-menu`);
+        const chev = document.getElementById(`${prefix}-chevron`);
+        if (!btn || !menu) return;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = menu.classList.contains('hidden');
+          closeDropdowns();
+          if (willOpen) {
+            menu.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+            if (chev) chev.classList.add('rotate-180');
+          }
         });
-        renderPlanPlanks();
       });
-      document.getElementById('close-plan-brief').addEventListener('click', () => {
-        document.getElementById('plan-brief-drawer').classList.add('hidden');
-      });
+      document.addEventListener('click', closeDropdowns);
 
-      document.getElementById('close-riding-modal').addEventListener('click', closeRidingModal);
-      document.getElementById('riding-search-input').addEventListener('input', (e) => renderRidings(e.target.value));
-
-      document.getElementById('close-contrib-modal').addEventListener('click', closeContribModal);
-      document.querySelectorAll('.contrib-preset').forEach((btn) => {
-        btn.addEventListener('click', () => setContribPreset(Number(btn.getAttribute('data-contrib-preset'))));
+      document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+        document.getElementById('mobile-nav')?.classList.toggle('hidden');
       });
-      document.getElementById('contrib-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const amt = Math.max(1, Number(document.getElementById('contrib-amount').value) || 25);
-        state.pledgeTotal += amt;
-        state.pledgeCount += 1;
-        saveState();
-        updateDashboard();
-        document.getElementById('contrib-status').textContent = `Simulated $${amt} CAD pledge saved.`;
-        showToast(`Simulated $${amt} CAD pledge recorded.`);
+      document.getElementById('lang-en')?.addEventListener('click', () => setLang('en'));
+      document.getElementById('lang-fr')?.addEventListener('click', () => setLang('fr'));
+      document.getElementById('app-toast-close')?.addEventListener('click', () => {
+        document.getElementById('app-toast')?.classList.add('hidden');
       });
-
-      document.getElementById('prefooter-signup-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        showToast('Subscribed to Civic Green EN/FR updates.');
-        e.target.reset();
-      });
-      document.getElementById('scroll-top-btn').addEventListener('click', () => {
+      document.getElementById('scroll-top-btn')?.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      document.getElementById('dash-export-btn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      // Plan filters
+      document.querySelectorAll('.plan-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePlanFilter = btn.getAttribute('data-plan-filter') || 'all';
+          document.querySelectorAll('.plan-filter-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('glass-active', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-wwf-pine/15', !active);
+          });
+          renderPlanPlanks();
+        });
+      });
+      document.getElementById('close-plan-brief')?.addEventListener('click', () => {
+        document.getElementById('plan-brief-drawer')?.classList.add('hidden');
+      });
+
+      // Drawer controls
+      document.getElementById('close-drawer-btn')?.addEventListener('click', closeRidingDrawer);
+      document.getElementById('drawer-backdrop')?.addEventListener('click', closeRidingDrawer);
+
+      document.getElementById('drawer-volunteer-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('drawer-vol-name')?.value.trim();
+        const email = document.getElementById('drawer-vol-email')?.value.trim();
+        if (!name || !email) return;
+        state.edaVolunteers[currentRiding.id] = { name, email, slug: currentRiding.slug || '2023-59012' };
+        saveState();
+        openRidingDrawer(currentRiding);
+        showToast(`EDA volunteer signup saved for ${currentRiding.name}.`);
+      });
+
+      document.getElementById('drawer-vol-clear-btn')?.addEventListener('click', () => {
+        delete state.edaVolunteers[currentRiding.id];
+        const nameEl = document.getElementById('drawer-vol-name');
+        const emailEl = document.getElementById('drawer-vol-email');
+        if (nameEl) nameEl.value = '';
+        if (emailEl) emailEl.value = '';
+        saveState();
+        openRidingDrawer(currentRiding);
+        showToast(`Cleared EDA volunteer signup for ${currentRiding.name}.`);
+      });
+
+      document.getElementById('drawer-rsvp-btn')?.addEventListener('click', () => {
+        const next = !Boolean(state.townHallRsvps[currentRiding.id]);
+        state.townHallRsvps[currentRiding.id] = next;
+        saveState();
+        openRidingDrawer(currentRiding);
+        showToast(next ? `Town hall RSVP confirmed for ${currentRiding.name}.` : `Town hall RSVP removed for ${currentRiding.name}.`);
+      });
+
+      document.getElementById('drawer-donate-btn')?.addEventListener('click', () => {
+        openContribModal();
+      });
+
+      // Riding modal controls
+      document.getElementById('close-riding-modal')?.addEventListener('click', closeRidingModal);
+      document.getElementById('riding-modal')?.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeRidingModal();
+      });
+      document.getElementById('riding-search-input')?.addEventListener('input', (e) => {
+        renderRidingModalList(e.target.value);
+      });
+
+      // Contribution modal controls
+      document.getElementById('close-contrib-btn')?.addEventListener('click', closeContribModal);
+      document.getElementById('contrib-modal')?.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeContribModal();
+      });
+      document.querySelectorAll('.contrib-amt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedPledgeAmount = Number(btn.getAttribute('data-amt')) || 35;
+          syncContribAmtButtons();
+        });
+      });
+      document.getElementById('contrib-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contrib-name')?.value.trim();
+        const postal = document.getElementById('contrib-postal')?.value.trim().toUpperCase();
+        if (!name || !postal) return;
+        state.pledges.push({
+          amount: selectedPledgeAmount,
+          riding: currentRiding.name,
+          slug: currentRiding.slug || '2023-59012',
+          postal,
+        });
+        saveState();
+        updateDashboard();
+        closeContribModal();
+        showToast(`Recorded $${selectedPledgeAmount} CAD pledge for ${currentRiding.name}.`);
+      });
+
+      // Dashboard export & reset (clears edaVolunteers & townHallRsvps too)
+      document.getElementById('dash-export-btn')?.addEventListener('click', () => {
+        const payload = JSON.stringify(state, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'civic-green-spa-dashboard.json';
+        a.download = 'civic-green-organizing-state.json';
         a.click();
         URL.revokeObjectURL(url);
-        showToast('Exported dashboard JSON.');
+        showToast('Exported organizing dashboard JSON.');
       });
-      document.getElementById('dash-reset-btn').addEventListener('click', () => {
-        state = { route: state.route, signed: [], rsvps: [], riding: null, pledgeTotal: 0, pledgeCount: 0 };
+
+      document.getElementById('dash-reset-btn')?.addEventListener('click', () => {
+        state = defaultState();
+        currentRiding = RIDINGS[0];
         saveState();
         renderPetitions();
         renderEvents();
         updateDashboard();
-        showToast('Dashboard reset.');
+        const drawer = document.getElementById('riding-detail-drawer');
+        if (drawer && !drawer.classList.contains('hidden')) {
+          openRidingDrawer(currentRiding);
+        }
+        showToast('Reset all localStorage organizing data, EDA signups, and RSVPs.');
       });
 
-      // Initial render
+      // Pre-footer signup
+      document.getElementById('prefooter-signup-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Subscribed to riding & platform updates (prototype).');
+        e.currentTarget.reset();
+      });
+
+      // Escape key: close contribution modal first, then riding detail drawer, then riding modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const contrib = document.getElementById('contrib-modal');
+        const drawer = document.getElementById('riding-detail-drawer');
+        const ridingModal = document.getElementById('riding-modal');
+
+        if (contrib && !contrib.classList.contains('hidden')) {
+          closeContribModal();
+          return;
+        }
+        if (drawer && !drawer.classList.contains('hidden')) {
+          closeRidingDrawer();
+          return;
+        }
+        if (ridingModal && !ridingModal.classList.contains('hidden')) {
+          closeRidingModal();
+        }
+      });
+
+      // Initial render + #riding=<id> hash check
       renderPlanPlanks();
       renderMovement();
       renderPetitions();
       renderNews();
       renderEvents();
+      syncContribAmtButtons();
       updateDashboard();
       setRoute(state.route);
+
+      const hashMatch = window.location.hash.match(/^#riding=(.+)$/);
+      if (hashMatch) {
+        const targetId = decodeURIComponent(hashMatch[1]);
+        const matched = RIDINGS.find((r) => r.id === targetId);
+        if (matched) {
+          openRidingDrawer(matched);
+        }
+      }
     })();
   </script>
 </body>
