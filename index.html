@@ -230,22 +230,19 @@
     </section>
 
     <!-- VIEW 2: OUR PLAN (Filters + Cards + Expandable Policy Briefs) -->
-    </section>
-
-    <!-- VIEW 3: OUR PLAN (Filters + Cards + Expandable Policy Briefs) -->
     <section id="view-plan" class="view-section hidden">
       <div class="civic-grid border-b border-slatex-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="planTitle">Our Plan: Costed, scannable federal commitments.</h1>
-          <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-3xl" data-i18n="planSubhead">Filter by pillar, open any plank brief for audience callouts and funding guardrails, or switch to EN/FR.</p>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slatex-950" data-i18n="planTitle">Our Plan</h1>
+          <p class="mt-4 text-base sm:text-lg text-slatex-600 max-w-3xl" data-i18n="planSubhead">All 12 federal platform planks from greenparty.ca — filter by pillar or open any brief for details.</p>
         </div>
       </div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <div class="flex flex-wrap gap-2">
-          <button type="button" data-filter="all" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-civic-800 text-white" data-i18n="filterAll">All Pillars</button>
-          <button type="button" data-filter="housing" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="filterHousing">Housing</button>
-          <button type="button" data-filter="climate" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="filterClimate">Clean Grid</button>
-          <button type="button" data-filter="tax" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="filterTax">Fair Taxation</button>
+          <button type="button" data-filter="all" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-civic-800 text-white" data-i18n="filterAll">All Pillars (12)</button>
+          <button type="button" data-filter="housing" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="filterHousing">Housing & Care</button>
+          <button type="button" data-filter="climate" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="filterClimate">Climate & Economy</button>
+          <button type="button" data-filter="tax" class="filter-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slatex-700 border border-slatex-200" data-i18n="filterTax">Justice & Democracy</button>
         </div>
 
         <div id="planks-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
@@ -451,14 +448,14 @@
   <section class="mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="rounded-3xl bg-civic-900 text-white p-7 sm:p-10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
       <div class="max-w-xl">
-        <div class="text-xs font-semibold uppercase tracking-wider text-civic-100" data-i18n="signupKicker">Stay Updated · EN/FR</div>
-        <h2 class="text-2xl sm:text-3xl font-bold mt-1" data-i18n="signupTitle">Sign up for riding & platform updates</h2>
-        <p class="text-sm text-white/85 mt-2" data-i18n="signupSubhead">Get concise policy dispatches, town-hall invites, and action alerts—no clutter.</p>
+        <div class="text-xs font-semibold uppercase tracking-wider text-civic-100" data-i18n="signupKicker">● Green Party · EN/FR</div>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-1" data-i18n="signupTitle">Do you share the same values?</h2>
+        <p class="text-sm text-white/85 mt-2" data-i18n="signupSubhead">When we come together, there is nothing we can’t achieve. Join the movement.</p>
       </div>
       <form id="footer-signup-form" class="w-full lg:w-auto flex flex-col sm:flex-row gap-3">
-        <input type="email" id="footer-signup-email" required placeholder="you@example.ca" class="px-4 py-3 rounded-xl bg-white text-slatex-900 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-civic-500" />
-        <input type="text" id="footer-signup-postal" maxlength="7" placeholder="V8P 1A1" class="px-4 py-3 rounded-xl bg-white text-slatex-900 text-sm uppercase font-semibold w-full sm:w-32 focus:outline-none focus:ring-2 focus:ring-civic-500" />
-        <button type="submit" class="px-6 py-3 rounded-xl bg-civic-500 hover:bg-civic-600 text-white font-semibold text-sm transition-colors shrink-0" data-i18n="signupBtn">Sign Up</button>
+        <input type="email" id="footer-signup-email" required placeholder="Email Address" class="px-4 py-3 rounded-xl bg-white text-slatex-900 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-civic-500" />
+        <input type="text" id="footer-signup-postal" maxlength="7" placeholder="Postal Code" class="px-4 py-3 rounded-xl bg-white text-slatex-900 text-sm uppercase font-semibold w-full sm:w-32 focus:outline-none focus:ring-2 focus:ring-civic-500" />
+        <button type="submit" class="px-6 py-3 rounded-xl bg-civic-500 hover:bg-civic-600 text-white font-semibold text-sm transition-colors shrink-0" data-i18n="signupBtn">Support This</button>
       </form>
     </div>
     <div id="footer-signup-feedback" class="hidden mt-3 rounded-xl bg-civic-50 border border-civic-200 px-4 py-3 text-sm text-civic-950"></div>
@@ -468,14 +465,16 @@
   <footer class="mt-8 border-t border-slatex-200 bg-white/80 backdrop-blur">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slatex-500">
       <div class="space-y-1">
-        <p data-i18n="footerLegal">Authorized by the Chief Agent · Interactive prototype (not an official Elections Canada filing).</p>
+        <p class="text-slatex-600 font-medium" data-i18n="landAck">The Green Party of Canada is located within the shared, unceded, ancestral territories of the First Nations, Inuit and Métis peoples.</p>
         <p>
+          <span data-i18n="footerLegal">Authorized by the Green Party of Canada Fund, Chief Agent for the Green Party of Canada.</span>
+          <span class="mx-2 text-slatex-300">|</span>
           <a href="https://www.greenparty.ca" target="_blank" rel="noopener noreferrer" class="font-semibold text-civic-800 hover:underline">www.greenparty.ca</a>
           <span class="mx-2 text-slatex-300">|</span>
           <span>PO Box 997, Station B, Ottawa, ON K1P 5R1, Canada</span>
         </p>
       </div>
-      <p class="shrink-0" data-i18n="footerCopyright">© 2026 Civic Green Party Prototype</p>
+      <p class="shrink-0" data-i18n="footerCopyright">© 2025 Green Party of Canada</p>
     </div>
   </footer>
 
@@ -535,9 +534,14 @@
         {
           id: 'housing',
           pillar: 'housing',
-          tag: { en: 'Housing · Federal + Co-op', fr: 'Logement · Fédéral + Coops' },
-          title: { en: 'Non-Market Housing & Renter Shield', fr: 'Logement hors marché et protection locative' },
-          summary: { en: 'Dedicated federal capital for co-ops, public land lock-ins, and tenant protection standards.', fr: 'Capitaux fédéraux dédiés aux coopératives, verrouillage foncier public et protection des locataires.' },
+          url: 'https://www.greenparty.ca/en/our-plans/affordable-housing',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Livello_11.svg',
+          tag: { en: 'Our Plan', fr: 'Notre plan' },
+          title: { en: 'Affordable Housing', fr: 'Logement abordable' },
+          summary: {
+            en: 'We will make the largest investment in public housing since the 1970s, and clamp down on big investors driving up prices.',
+            fr: 'Nous ferons le plus grand investissement en logement public depuis les années 1970 et freinerons les grands investisseurs.'
+          },
           brief: {
             kicker: { en: 'Policy Brief · /en/our-plans/affordable-housing', fr: 'Note · /fr/nos-plans/logement-abordable' },
             audiences: [
@@ -558,9 +562,14 @@
         {
           id: 'grid',
           pillar: 'climate',
-          tag: { en: 'Clean Grid · Inter-Provincial', fr: 'Réseau propre · Interprovincial' },
-          title: { en: 'East-West Clean Grid & Heat-Pump Parity', fr: 'Réseau propre est-ouest et parité thermopompes' },
-          summary: { en: 'Inter-provincial transmission corridors and upfront rebates for winter bills.', fr: 'Corridors de transport interprovinciaux et remises directes pour l’hiver.' },
+          url: 'https://www.greenparty.ca/en/our-plans/climate-action',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1-3.svg',
+          tag: { en: 'Our Plan', fr: 'Notre plan' },
+          title: { en: 'Climate Action', fr: 'Action climatique' },
+          summary: {
+            en: 'We will protect our kids and communities by cutting fossil fuel pollution and making Canada a world leader in clean energy.',
+            fr: 'Nous protégerons nos enfants et nos communautés en réduisant la pollution fossile et en bâtissant l’énergie propre.'
+          },
           brief: {
             kicker: { en: 'Policy Brief · /en/our-plans/climate-action', fr: 'Note · /fr/nos-plans/action-climatique' },
             audiences: [
@@ -581,9 +590,14 @@
         {
           id: 'taxation',
           pillar: 'tax',
-          tag: { en: 'Fair Taxation · Revenue Offsets', fr: 'Fiscalité équitable · Recettes' },
-          title: { en: 'Fair Taxation & Offshore Enforcement', fr: 'Fiscalité équitable et lutte extraterritoriale' },
-          summary: { en: 'Close loopholes and fund housing, pharmacare, and clean-grid offsets.', fr: 'Fermer les échappatoires et financer logement, assurance-médicaments et réseau.' },
+          url: 'https://www.greenparty.ca/en/our-plans/fair-taxation',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Fair-Taxation.svg',
+          tag: { en: 'Our Plan', fr: 'Notre plan' },
+          title: { en: 'Fair Taxation', fr: 'Fiscalité équitable' },
+          summary: {
+            en: 'We will close unfair tax loopholes and take action to ensure the ultra-rich and big corporations pay their fair share.',
+            fr: 'Nous fermerons les échappatoires fiscales injustes pour que les ultra-riches et grandes entreprises paient leur juste part.'
+          },
           brief: {
             kicker: { en: 'Policy Brief · /en/our-plans/fair-taxation', fr: 'Note · /fr/nos-plans/fiscalite-equitable' },
             audiences: [
@@ -600,6 +614,114 @@
               { en: 'Protects retirement savings and primary-residence exemptions.', fr: 'Préserve l’épargne-retraite et l’exemption de résidence principale.' },
             ],
           },
+        },
+        {
+          id: 'peace',
+          pillar: 'tax',
+          url: 'https://www.greenparty.ca/en/our-plans/peace-security',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1.svg',
+          tag: { en: 'Our Plan', fr: 'Notre plan' },
+          title: { en: 'Peace & Security', fr: 'Paix et sécurité' },
+          summary: {
+            en: "We will protect Canadians from today's threats, strengthen our self-reliance, and continue to work for global peace.",
+            fr: 'Nous protégerons les Canadien·nes face aux menaces actuelles et travaillerons pour la paix mondiale.'
+          }
+        },
+        {
+          id: 'health',
+          pillar: 'housing',
+          url: 'https://www.greenparty.ca/en/our-plans/health-care',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Layer_12.svg',
+          tag: { en: 'Our Plan', fr: 'Notre plan' },
+          title: { en: 'More Health Care', fr: 'Plus de soins de santé' },
+          summary: {
+            en: 'We will strengthen universal health care and expand coverage to include medicines, mental health, and more dental care.',
+            fr: 'Nous renforcerons la santé universelle en élargissant la couverture aux médicaments, à la santé mentale et aux soins dentaires.'
+          }
+        },
+        {
+          id: 'economy',
+          pillar: 'climate',
+          url: 'https://www.greenparty.ca/en/our-plans/green-economy',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/01/Layer_13.svg',
+          tag: { en: 'Our Plan', fr: 'Notre plan' },
+          title: { en: 'Green Economy', fr: 'Économie verte' },
+          summary: {
+            en: 'We will invest deeply in Canadian innovation, create good jobs in clean industries, and make sure no worker is left behind.',
+            fr: 'Nous investirons dans l’innovation canadienne et les emplois propres sans laisser personne de côté.'
+          }
+        },
+        {
+          id: 'democracy',
+          pillar: 'tax',
+          url: 'https://www.greenparty.ca/en/our-plans/strong-democracy',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/whne-to-vote.svg',
+          tag: { en: 'Our Plan', fr: 'Notre plan' },
+          title: { en: 'Strong Democracy', fr: 'Démocratie forte' },
+          summary: {
+            en: 'We will rebuild trust in government, and strengthen democracy by updating our voting system so every vote counts.',
+            fr: 'Nous rétablirons la confiance et réformerons le mode de scrutin afin que chaque vote compte.'
+          }
+        },
+        {
+          id: 'caring',
+          pillar: 'housing',
+          url: 'https://www.greenparty.ca/en/our-plans/caring-for-canadians',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Layer_1.svg',
+          tag: { en: 'Our Plan', fr: 'Notre plan' },
+          title: { en: 'Caring for Canadians', fr: 'Prendre soin des gens' },
+          summary: {
+            en: 'We will create better support for Canadians at every stage of life, because we know caring for each other makes us stronger.',
+            fr: 'Nous créerons de meilleurs soutiens à chaque étape de la vie.'
+          }
+        },
+        {
+          id: 'hate',
+          pillar: 'tax',
+          url: 'https://www.greenparty.ca/en/our-plans/stop-the-hate',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Livello_1-2.svg',
+          tag: { en: 'Our Plan', fr: 'Notre plan' },
+          title: { en: 'Stop The Hate', fr: 'Stopper la haine' },
+          summary: {
+            en: 'We will fight all forms of hate and discrimination to make Canada a safer and more welcoming place for everyone.',
+            fr: 'Nous combattrons toute forme de haine et de discrimination.'
+          }
+        },
+        {
+          id: 'emergency',
+          pillar: 'climate',
+          url: 'https://www.greenparty.ca/en/our-plans/emergency-preparedness',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Layer_1-1.svg',
+          tag: { en: 'Our Plan', fr: 'Notre plan' },
+          title: { en: 'Emergency Preparedness', fr: 'Préparation aux urgences' },
+          summary: {
+            en: 'We will prepare for climate disasters, pandemics, and other crises before they happen, not just react after they strike.',
+            fr: 'Nous nous préparerons aux catastrophes climatiques et aux crises avant qu’elles ne surviennent.'
+          }
+        },
+        {
+          id: 'disability',
+          pillar: 'housing',
+          url: 'https://www.greenparty.ca/en/our-plans/disability-justice',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Layer_1-2.svg',
+          tag: { en: 'Our Plan', fr: 'Notre plan' },
+          title: { en: 'Disability Justice', fr: 'Justice pour les personnes handicapées' },
+          summary: {
+            en: 'We will ensure financial security for people with disabilities, and break down barriers to participation in all parts of life.',
+            fr: 'Nous assurerons la sécurité financière et l’élimination des obstacles.'
+          }
+        },
+        {
+          id: 'indigenous',
+          pillar: 'tax',
+          url: 'https://www.greenparty.ca/en/our-plans/indigenous-reconciliation',
+          img: 'https://cdn.greenparty.ca/wp-content/uploads/2025/02/Layer_1-3.svg',
+          tag: { en: 'Our Plan', fr: 'Notre plan' },
+          title: { en: 'Indigenous Reconciliation', fr: 'Réconciliation autochtone' },
+          summary: {
+            en: 'We will respect Indigenous rights, support Indigenous sovereignty, and act on the Calls to Action and the Calls for Justice.',
+            fr: 'Nous respecterons les droits et la souveraineté autochtones et agirons sur les appels à l’action et à la justice.'
+          }
         },
       ];
 
@@ -804,6 +926,10 @@
       function openBrief(id) {
         const plank = PLANKS.find((p) => p.id === id);
         if (!plank) return;
+        if (!plank.brief) {
+          window.open(plank.url || 'https://www.greenparty.ca/en/our-plan', '_blank', 'noopener');
+          return;
+        }
         setRoute('plan');
         const drawer = document.getElementById('policy-brief-drawer');
         document.getElementById('brief-kicker').textContent = plank.brief.kicker[lang];
@@ -832,11 +958,16 @@
         grid.innerHTML = items.map((p) => `
           <article class="bg-white rounded-3xl border border-slatex-200 p-6 flex flex-col justify-between">
             <div>
-              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-civic-50 text-civic-800 border border-civic-100">${p.tag[lang]}</span>
+              <div class="flex items-start justify-between gap-3">
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-civic-50 text-civic-800 border border-civic-100">${p.tag[lang]}</span>
+                ${p.img ? `<img src="${p.img}" alt="" class="w-12 h-12 object-contain shrink-0" loading="lazy" onerror="this.style.display='none'" />` : ''}
+              </div>
               <h2 class="text-lg font-bold text-slatex-950 mt-4">${p.title[lang]}</h2>
               <p class="text-sm text-slatex-600 mt-2">${p.summary[lang]}</p>
             </div>
-            <button type="button" data-open-brief="${p.id}" class="mt-6 w-full py-2.5 rounded-xl bg-civic-700 hover:bg-civic-800 text-white text-xs font-semibold">${lang === 'en' ? 'Open Policy Brief' : 'Ouvrir la fiche'}</button>
+            <div class="mt-6 flex items-center gap-2">
+              <button type="button" data-open-brief="${p.id}" class="flex-1 py-2.5 rounded-xl bg-civic-700 hover:bg-civic-800 text-white text-xs font-semibold">${p.brief ? (lang === 'en' ? 'Open Policy Brief' : 'Ouvrir la fiche') : (lang === 'en' ? 'Learn More ↗' : 'En savoir plus ↗')}</button>
+            </div>
           </article>
         `).join('');
         grid.querySelectorAll('[data-open-brief]').forEach((btn) => btn.addEventListener('click', () => openBrief(btn.getAttribute('data-open-brief'))));
