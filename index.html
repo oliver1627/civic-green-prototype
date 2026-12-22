@@ -97,6 +97,25 @@
       .view-animate {
         animation: none;
       }
+      .float-card {
+        animation: none;
+      }
+    }
+    /* Compact floating sign-up dock */
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+    .float-card {
+      animation: gentleFloat 6s ease-in-out infinite;
+      box-shadow:
+        0 20px 40px -18px rgba(11, 29, 23, 0.55),
+        0 8px 18px -10px rgba(15, 23, 42, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
   </style>
 </head>
@@ -123,8 +142,35 @@
         <button type="button" data-route="home" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routeHome">Home</button>
         <button type="button" data-route="plan" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routePlan">Our Plan</button>
         <button type="button" data-route="movement" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routeMovement">The Movement</button>
-        <button type="button" data-route="action" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routeAction">Take Action</button>
-        <button type="button" data-route="volunteer" class="route-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all" data-i18n="routeVolunteer">Volunteer</button>
+
+        <!-- Take Action Dropdown -->
+        <div class="relative" id="action-dropdown">
+          <button
+            type="button"
+            id="action-dropdown-btn"
+            aria-expanded="false"
+            aria-haspopup="true"
+            class="px-3.5 py-2 rounded-full text-xs font-semibold text-slatex-700 hover:text-slatex-950 hover:bg-white/60 transition-all inline-flex items-center gap-1"
+          >
+            <span data-i18n="routeAction">Take Action</span>
+            <svg class="w-3.5 h-3.5 transition-transform duration-200" id="action-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div
+            id="action-dropdown-menu"
+            role="menu"
+            class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white/95 backdrop-blur-xl border border-white/80 shadow-xl p-2 z-50"
+          >
+            <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-civic-700" data-i18n="routeAction">Take Action</div>
+            <button type="button" role="menuitem" data-open-contrib class="action-item w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="donateBtn">Donate</button>
+            <button type="button" role="menuitem" data-route="action" class="action-item w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="actionPetitions">Sign Our Petitions</button>
+            <button type="button" role="menuitem" data-route="volunteer" class="action-item w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="routeVolunteer">Volunteer</button>
+            <a role="menuitem" href="https://www.greenparty.ca/en/membership" target="_blank" rel="noopener noreferrer" class="action-item block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="actionMember">Become a Member</a>
+            <button type="button" role="menuitem" data-open-riding class="action-item w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="lookupRidingBtn">Find Your Riding</button>
+            <a role="menuitem" href="https://www.greenparty.ca/en/become-a-candidate" target="_blank" rel="noopener noreferrer" class="action-item block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-800 hover:bg-civic-50 hover:text-civic-900 transition-colors" data-i18n="actionCandidate">Become a Candidate</a>
+          </div>
+        </div>
 
         <!-- Let's Connect Dropdown -->
         <div class="relative" id="connect-dropdown">
@@ -185,8 +231,15 @@
           <button type="button" data-route="home" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeHome">Home</button>
           <button type="button" data-route="plan" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routePlan">Our Plan</button>
           <button type="button" data-route="movement" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeMovement">The Movement</button>
-          <button type="button" data-route="action" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeAction">Take Action</button>
-          <button type="button" data-route="volunteer" class="route-btn text-left px-3 py-2.5 rounded-xl hover:bg-white/60" data-i18n="routeVolunteer">Volunteer</button>
+          <div class="pt-3 mt-2 border-t border-slatex-200/70">
+            <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-civic-700" data-i18n="routeAction">Take Action</div>
+            <button type="button" data-open-contrib class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="donateBtn">Donate</button>
+            <button type="button" data-route="action" class="route-btn w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="actionPetitions">Sign Our Petitions</button>
+            <button type="button" data-route="volunteer" class="route-btn w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="routeVolunteer">Volunteer</button>
+            <a href="https://www.greenparty.ca/en/membership" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="actionMember">Become a Member</a>
+            <button type="button" data-open-riding class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="lookupRidingBtn">Find Your Riding</button>
+            <a href="https://www.greenparty.ca/en/become-a-candidate" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="actionCandidate">Become a Candidate</a>
+          </div>
           <div class="pt-3 mt-2 border-t border-slatex-200/70">
             <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-civic-700" data-i18n="navConnect">Let's Connect</div>
             <button type="button" data-route="news" class="route-btn w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:bg-white/60" data-i18n="routeNews">News</button>
@@ -556,17 +609,17 @@
   </main>
 
   <!-- Quick Sign-Up Section Before Footer -->
-  <section class="mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="rounded-3xl bg-civic-900 text-white p-7 sm:p-10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-      <div class="max-w-xl">
-        <div class="text-xs font-semibold uppercase tracking-wider text-civic-100" data-i18n="signupKicker">● Green Party · EN/FR</div>
-        <h2 class="text-2xl sm:text-3xl font-bold mt-1" data-i18n="signupTitle">Do you share the same values?</h2>
-        <p class="text-sm text-white/85 mt-2" data-i18n="signupSubhead">When we come together, there is nothing we can’t achieve. Join the movement.</p>
+  <section class="mt-14 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="float-card rounded-2xl bg-civic-950/95 border border-white/15 text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="max-w-md">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-civic-100" data-i18n="signupKicker">● Green Party · EN/FR</div>
+        <h2 class="text-lg sm:text-xl font-bold mt-0.5 leading-snug" data-i18n="signupTitle">Do you share the same values?</h2>
+        <p class="text-xs text-white/80 mt-1" data-i18n="signupSubhead">When we come together, there is nothing we can’t achieve. Join the movement.</p>
       </div>
-      <form id="footer-signup-form" class="w-full lg:w-auto flex flex-col sm:flex-row gap-3">
-        <input type="email" id="footer-signup-email" required placeholder="Email Address" class="px-4 py-3 rounded-xl bg-white text-slatex-900 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-civic-500" />
-        <input type="text" id="footer-signup-postal" maxlength="7" placeholder="Postal Code" class="px-4 py-3 rounded-xl bg-white text-slatex-900 text-sm uppercase font-semibold w-full sm:w-32 focus:outline-none focus:ring-2 focus:ring-civic-500" />
-        <button type="submit" class="px-6 py-3 rounded-xl bg-civic-500 hover:bg-civic-600 text-white font-semibold text-sm transition-colors shrink-0" data-i18n="signupBtn">Support This</button>
+      <form id="footer-signup-form" class="w-full lg:w-auto flex flex-col sm:flex-row gap-2.5">
+        <input type="email" id="footer-signup-email" required placeholder="Email Address" class="px-3.5 py-2.5 rounded-xl bg-white text-slatex-900 text-xs sm:text-sm w-full sm:w-52 focus:outline-none focus:ring-2 focus:ring-civic-500" />
+        <input type="text" id="footer-signup-postal" maxlength="7" placeholder="Postal Code" class="px-3.5 py-2.5 rounded-xl bg-white text-slatex-900 text-xs sm:text-sm uppercase font-semibold w-full sm:w-28 focus:outline-none focus:ring-2 focus:ring-civic-500" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-civic-500 hover:bg-civic-600 text-white font-semibold text-xs sm:text-sm transition-colors shrink-0" data-i18n="signupBtn">Support This</button>
       </form>
     </div>
     <div id="footer-signup-feedback" class="hidden mt-3 rounded-xl bg-civic-50 border border-civic-200 px-4 py-3 text-sm text-civic-950"></div>
@@ -953,6 +1006,7 @@
           brandName: 'Civic Green Party',
           routeHome: 'Home', routePlan: 'Our Plan', routeMovement: 'The Movement', routeNews: 'News', routeEvents: 'Events', routeAction: 'Take Action', routeVolunteer: 'Volunteer', routeDashboard: 'Dashboard',
           navConnect: "Let's Connect", connectMembership: 'Membership and Donation Check', connectCareers: 'Careers', connectSocialPolicy: 'Social Policy', connectContact: 'Contact Us',
+          actionPetitions: 'Sign Our Petitions', actionMember: 'Become a Member', actionCandidate: 'Become a Candidate',
           dashKicker: 'Live Hub Snapshot · EN/FR',
           dashTitle: 'Campaign & EDA Dashboard',
           dashSubhead: 'Track live petition signatures, event RSVPs, policy briefs, and simulated CiviCRM contributions across the connected hub.',
@@ -991,6 +1045,7 @@
           brandName: 'Parti vert civique',
           routeHome: 'Accueil', routePlan: 'Notre plan', routeMovement: 'Le mouvement', routeNews: 'Actualités', routeEvents: 'Événements', routeAction: 'Passer à l’action', routeVolunteer: 'Bénévolat', routeDashboard: 'Tableau de bord',
           navConnect: 'Restons connectés', connectMembership: 'Vérification d’adhésion et de don', connectCareers: 'Carrières', connectSocialPolicy: 'Politique sociale', connectContact: 'Nous joindre',
+          actionPetitions: 'Signer nos pétitions', actionMember: 'Devenir membre', actionCandidate: 'Devenir candidat·e',
           dashKicker: 'Aperçu en direct · EN/FR',
           dashTitle: 'Tableau de bord de campagne',
           dashSubhead: 'Suivez les signatures, inscriptions aux événements, notes politiques et contributions CiviCRM simulées.',
@@ -1469,6 +1524,12 @@
       const connectChevron = document.getElementById('connect-chevron');
       const connectWrap = document.getElementById('connect-dropdown');
 
+      // Take Action Dropdown
+      const actionBtn = document.getElementById('action-dropdown-btn');
+      const actionMenu = document.getElementById('action-dropdown-menu');
+      const actionChevron = document.getElementById('action-chevron');
+      const actionWrap = document.getElementById('action-dropdown');
+
       function setConnectOpen(open) {
         if (!connectBtn || !connectMenu) return;
         connectMenu.classList.toggle('hidden', !open);
@@ -1476,20 +1537,42 @@
         if (connectChevron) connectChevron.classList.toggle('rotate-180', open);
       }
 
+      function setActionOpen(open) {
+        if (!actionBtn || !actionMenu) return;
+        actionMenu.classList.toggle('hidden', !open);
+        actionBtn.setAttribute('aria-expanded', String(open));
+        if (actionChevron) actionChevron.classList.toggle('rotate-180', open);
+      }
+
       if (connectBtn) {
         connectBtn.addEventListener('click', (e) => {
           e.stopPropagation();
+          setActionOpen(false);
           setConnectOpen(connectMenu.classList.contains('hidden'));
+        });
+      }
+      if (actionBtn) {
+        actionBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setConnectOpen(false);
+          setActionOpen(actionMenu.classList.contains('hidden'));
         });
       }
       document.querySelectorAll('.connect-item').forEach((item) => {
         item.addEventListener('click', () => setConnectOpen(false));
       });
+      document.querySelectorAll('.action-item').forEach((item) => {
+        item.addEventListener('click', () => setActionOpen(false));
+      });
       document.addEventListener('click', (e) => {
         if (connectWrap && !connectWrap.contains(e.target)) setConnectOpen(false);
+        if (actionWrap && !actionWrap.contains(e.target)) setActionOpen(false);
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') setConnectOpen(false);
+        if (e.key === 'Escape') {
+          setConnectOpen(false);
+          setActionOpen(false);
+        }
       });
 
       applyLang();
