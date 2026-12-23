@@ -15,7 +15,7 @@
           fontFamily: {
             sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
           },
-          colors: {F
+          colors: {
             wwf: {
               ground: '#FFFFFF',
               surface: '#F5F7F6',
@@ -43,12 +43,11 @@
   </script>
   <style>
 
-.wwf-hero-band {
-  background:
-    radial-gradient(circle at 85% 18%, rgba(78, 159, 61, 0.22), transparent 44%),
-    linear-gradient(135deg, #0D3B2E 0%, #134A3A 62%, #1D5E38 100%);
-}
-
+    .wwf-hero-band {
+      background:
+        radial-gradient(circle at 85% 18%, rgba(78, 159, 61, 0.22), transparent 44%),
+        linear-gradient(135deg, #0D3B2E 0%, #134A3A 62%, #1D5E38 100%);
+    }
     .glass-pill {
       background: rgba(245, 247, 246, 0.92);
       -webkit-backdrop-filter: blur(12px);
@@ -86,6 +85,15 @@
   </style>
 </head>
 <body class="bg-wwf-surface text-wwf-ink font-sans antialiased selection:bg-wwf-forest selection:text-white">
+  <!-- Conservation Top Utility Strip -->
+  <div class="bg-wwf-pine text-white text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <span id="utility-notice" class="text-white/85">Authorized by the Chief Agent · Interactive prototype · www.greenparty.ca</span>
+      <div class="flex items-center gap-3">
+        <button type="button" data-open-contrib class="px-3 py-0.5 rounded-full bg-wwf-leaf hover:bg-wwf-forest text-white font-semibold cursor-pointer">Donate</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Sticky Navigation Header -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-wwf-pine/15">
@@ -228,19 +236,19 @@
             </div>
           </div>
 
-<div class="lg:col-span-5">
-  <img
-    src="./mike.png"
-    alt="Mike Morrice, leader of the Green Party of Canada"
-    class="w-full max-h-[430px] object-cover object-top"
-    style="-webkit-mask-image: linear-gradient(to bottom, black 68%, transparent 100%); mask-image: linear-gradient(to bottom, black 68%, transparent 100%);"
-    onerror="this.src='https://placehold.co/600x640/0D3B2E/FFFFFF?text=Mike+Morrice'"
-  />
-</div>
-</div>
+          <div class="lg:col-span-5">
+            <img
+              src="./mike.png"
+              alt="Mike Morrice, leader of the Green Party of Canada"
+              class="w-full max-h-[430px] object-cover object-top"
+              style="-webkit-mask-image: linear-gradient(to bottom, black 68%, transparent 100%); mask-image: linear-gradient(to bottom, black 68%, transparent 100%);"
+              onerror="this.src='https://placehold.co/600x640/0D3B2E/FFFFFF?text=Mike+Morrice'"
+            />
+          </div>
         </div>
       </div>
-<!-- PASTE THE CENTERED FIND YOUR RIDING STRIP HERE -->
+
+      <!-- Centered Find Your Riding Strip -->
       <div class="bg-white border-b border-wwf-pine/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-center">
           <button
@@ -253,7 +261,7 @@
           </button>
         </div>
       </div>
-      
+
       <!-- Impact Strip + Quick Highlights -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
