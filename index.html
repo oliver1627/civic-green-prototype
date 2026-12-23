@@ -85,16 +85,19 @@
   </style>
 </head>
 <body class="bg-wwf-surface text-wwf-ink font-sans antialiased selection:bg-wwf-forest selection:text-white">
-  <!-- Conservation Top Utility Strip -->
-  <div class="bg-wwf-pine text-white text-xs border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-      <span id="utility-notice" class="text-white/85">Authorized by the Chief Agent · Interactive prototype · www.greenparty.ca</span>
-      <div class="flex items-center gap-3">
-        <button type="button" data-open-riding class="text-emerald-200 hover:text-white font-semibold cursor-pointer">Find Your Riding</button>
-        <button type="button" data-open-contrib class="px-3 py-0.5 rounded-full bg-wwf-leaf hover:bg-wwf-forest text-white font-semibold cursor-pointer">Donate</button>
+<!-- Centered Find Your Riding Strip -->
+      <div class="bg-white border-b border-wwf-pine/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-center">
+          <button
+            type="button"
+            data-open-riding
+            class="px-7 py-3 rounded-full bg-wwf-pine hover:bg-wwf-forest text-white text-sm font-semibold inline-flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
+          >
+            <span data-i18n="findRiding">Find Your Riding</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
-    </div>
-  </div>
 
   <!-- Sticky Navigation Header -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-wwf-pine/15">
