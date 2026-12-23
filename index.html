@@ -195,6 +195,31 @@
     .delay-5 { transition-delay: 0.38s; }
     .delay-6 { transition-delay: 0.46s; }
 
+    /* Animate every page view & its child cards on route change */
+    .view-section.view-enter {
+      animation: page-fade-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .view-section.view-enter .card-anim {
+      opacity: 0;
+      animation: card-rise-in 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .view-section.view-enter .card-anim:nth-child(1) { animation-delay: 0.04s; }
+    .view-section.view-enter .card-anim:nth-child(2) { animation-delay: 0.10s; }
+    .view-section.view-enter .card-anim:nth-child(3) { animation-delay: 0.16s; }
+    .view-section.view-enter .card-anim:nth-child(4) { animation-delay: 0.22s; }
+    .view-section.view-enter .card-anim:nth-child(5) { animation-delay: 0.28s; }
+    .view-section.view-enter .card-anim:nth-child(6) { animation-delay: 0.34s; }
+    .view-section.view-enter .card-anim:nth-child(n+7) { animation-delay: 0.38s; }
+
+    @keyframes page-fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes card-rise-in {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     /* Respect reduced-motion preferences */
     @media (prefers-reduced-motion: reduce) {
       #page-preloader,
@@ -203,12 +228,15 @@
       .preloader-leaf,
       .preloader-bar-fill,
       .anim-fade-up,
-      .anim-fade-scale {
+      .anim-fade-scale,
+      .view-section.view-enter,
+      .view-section.view-enter .card-anim {
         animation: none !important;
         transition: none !important;
       }
       .anim-fade-up,
-      .anim-fade-scale {
+      .anim-fade-scale,
+      .view-section.view-enter .card-anim {
         opacity: 1 !important;
         transform: none !important;
       }
@@ -1093,6 +1121,17 @@
         }
       }
 
+      // Replay entrance animation for whichever view is active
+      function triggerViewAnimation(section) {
+        if (!section) return;
+        section.querySelectorAll('article, .rounded-2xl, .rounded-3xl').forEach((el) => {
+          el.classList.add('card-anim');
+        });
+        section.classList.remove('view-enter');
+        void section.offsetWidth; // Force reflow to replay animation cleanly
+        section.classList.add('view-enter');
+      }
+
       // Route switching + active white .glass-active pill state
       function setRoute(route) {
         const validRoutes = ['home', 'plan', 'action', 'movement', 'dashboard', 'news', 'events'];
@@ -1101,7 +1140,9 @@
         saveState();
 
         document.querySelectorAll('.view-section').forEach((sec) => {
-          sec.classList.toggle('hidden', sec.id !== `view-${nextRoute}`);
+          const isActive = sec.id === `view-${nextRoute}`;
+          sec.classList.toggle('hidden', !isActive);
+          if (isActive) triggerViewAnimation(sec);
         });
 
         document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -1168,6 +1209,8 @@
             drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           });
         });
+
+        if (state.route === 'plan') triggerViewAnimation(document.getElementById('view-plan'));
       }
 
       // Movement values filter
@@ -1201,6 +1244,8 @@
             <p class="text-sm text-wwf-muted">${v.desc}</p>
           </div>
         `).join('');
+
+        if (state.route === 'movement') triggerViewAnimation(document.getElementById('view-movement'));
       }
 
       // Petitions
