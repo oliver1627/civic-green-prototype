@@ -82,9 +82,68 @@
     .float-card {
       box-shadow: 0 18px 36px -18px rgba(13, 59, 46, 0.28);
     }
+    /* Page Preloader Overlay */
+    #page-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: linear-gradient(135deg, #0D3B2E 0%, #134A3A 62%, #1D5E38 100%);
+      color: #FFFFFF;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #page-preloader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-ring {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 9999px;
+      display: grid;
+      place-items: center;
+    }
+    .preloader-ring::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 3px solid rgba(255, 255, 255, 0.16);
+      border-top-color: #4E9F3D;
+      animation: preloader-spin 0.9s linear infinite;
+    }
+    .preloader-leaf {
+      animation: preloader-pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes preloader-spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes preloader-pulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.85; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
   </style>
 </head>
 <body class="bg-wwf-surface text-wwf-ink font-sans antialiased selection:bg-wwf-forest selection:text-white">
+  <!-- Page Preloader -->
+  <div id="page-preloader" role="status" aria-live="polite" aria-label="Loading Civic Green Party">
+    <div class="preloader-ring">
+      <svg class="preloader-leaf w-7 h-7 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3C7.5 7.2 5 11.2 5 14.5a7 7 0 0014 0C19 11.2 16.5 7.2 12 3z" />
+      </svg>
+    </div>
+    <div class="text-center">
+      <div class="text-sm font-extrabold tracking-tight">Civic Green Party</div>
+      <div class="text-xs text-emerald-200/80 mt-0.5">Loading platform…</div>
+    </div>
+  </div>
+
   <!-- Conservation Top Utility Strip -->
   <div class="bg-wwf-pine text-white text-xs border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -1605,6 +1664,20 @@
         if (matched) {
           openRidingDrawer(matched);
         }
+      }
+
+      // Dismiss preloader cleanly after assets load (with a fallback safety timer)
+      const hidePreloader = () => {
+        const preloader = document.getElementById('page-preloader');
+        if (!preloader || preloader.classList.contains('is-hidden')) return;
+        preloader.classList.add('is-hidden');
+        setTimeout(() => preloader.remove(), 500);
+      };
+      if (document.readyState === 'complete') {
+        setTimeout(hidePreloader, 350);
+      } else {
+        window.addEventListener('load', () => setTimeout(hidePreloader, 350), { once: true });
+        setTimeout(hidePreloader, 2500);
       }
     })();
   </script>
